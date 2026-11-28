@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    chat,
     education,
     general,
     interventions,
@@ -21,3 +22,4 @@ api_router.include_router(recommendations.router)
 api_router.include_router(interventions.router)
 api_router.include_router(resources.router)
 api_router.include_router(sustainability.router)
+api_router.include_router(chat.router)

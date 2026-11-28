@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { LoadingState } from './components/common';
+import { EduImpactChatbot } from './components/common/EduImpactChatbot';
 import { FilterProvider } from './context/FilterContext';
 import { AppLayout } from './layouts/AppLayout';
 
@@ -74,6 +75,7 @@ export function App() {
             </Route>
           </Routes>
         </Suspense>
+        <EduImpactChatbot />
       </BrowserRouter>
     </FilterProvider>
   );

@@ -232,3 +232,19 @@ export interface InterventionPlanResponse {
   assumptions: string[];
   allocations: InterventionAllocationRow[];
 }
+
+export interface ChatActionLink {
+  label: string;
+  to: string;
+}
+
+export interface ChatRequest {
+  message: string;
+  countryIso3?: string;
+}
+
+export interface ChatResponse {
+  reply: string;
+  suggestedQuestions: string[];
+  actions: ChatActionLink[];
+}

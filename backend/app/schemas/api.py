@@ -422,3 +422,21 @@ class InterventionPlanResponse(BaseModel):
     climatePrioritySharePercent: float
     assumptions: List[str]
     allocations: List[InterventionAllocationRow]
+
+
+# ---------------- CHATBOT ASSISTANT ----------------
+
+class ChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=600)
+    countryIso3: Optional[str] = None
+
+
+class ChatActionLink(BaseModel):
+    label: str
+    to: str
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    suggestedQuestions: List[str] = Field(default_factory=list)
+    actions: List[ChatActionLink] = Field(default_factory=list)

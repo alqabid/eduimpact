@@ -98,3 +98,15 @@ def test_interventions_overview_and_plan_endpoints(client: TestClient):
     assert pdata["estimatedStudentsReached"] == 30000
     assert pdata["estimatedSingleUseSetsAvoided"] == 20000
     assert len(pdata["assumptions"]) >= 3
+
+
+def test_chat_assistant_endpoint(client: TestClient):
+    res = client.post("/api/v1/chat", json={"message": "Analyze Nigeria"})
+    assert res.status_code == 200
+    data = res.json()["data"]
+    assert "Nigeria" in data["reply"]
+    assert "NGA" in data["reply"]
+
+    res_ml = client.post("/api/v1/chat", json={"message": "How accurate is the ML model?"})
+    assert res_ml.status_code == 200
+    assert "0.9888" in res_ml.json()["data"]["reply"]

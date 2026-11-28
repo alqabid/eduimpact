@@ -3,6 +3,8 @@ import type {
   AllocationSimulationRequest,
   AllocationSimulationResult,
   ApiResponse,
+  ChatRequest,
+  ChatResponse,
   Country,
   GenderModuleResponse,
   InterventionPlanRequest,
@@ -174,5 +176,9 @@ export const eduImpactApi = {
     req: InterventionPlanRequest
   ): Promise<ApiResponse<InterventionPlanResponse>> {
     return wrapLive(apiClient.post('/interventions/plan', req));
+  },
+
+  askAssistant(req: ChatRequest): Promise<ApiResponse<ChatResponse>> {
+    return wrapLive(apiClient.post('/chat', req));
   },
 };
