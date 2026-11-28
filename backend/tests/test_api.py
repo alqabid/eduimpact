@@ -54,3 +54,19 @@ def test_unavailable_datasets_and_predictions_endpoints(client: TestClient):
     )
     assert pred.status_code == 200
     assert len(pred.json()["data"]["vulnerabilityRankings"]) >= 1
+
+
+def test_cors_allows_vercel_origins_and_rejects_others(client: TestClient):
+    headers = {"Access-Control-Request-Method": "GET"}
+    ok = client.options(
+        "/api/v1/countries",
+        headers={**headers, "Origin": "https://eduimpact-abc123.vercel.app"},
+    )
+    assert ok.status_code == 200
+    assert ok.headers["access-control-allow-origin"] == "https://eduimpact-abc123.vercel.app"
+
+    bad = client.options(
+        "/api/v1/countries",
+        headers={**headers, "Origin": "https://evil.example.com"},
+    )
+    assert bad.status_code == 400

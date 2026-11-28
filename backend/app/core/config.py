@@ -16,6 +16,9 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = "postgresql+psycopg2://postgres:postgres@localhost:5432/eduimpact"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # Regex for additional allowed origins (Vercel production + preview deployments).
+    # Set to an empty string to disable.
+    CORS_ORIGIN_REGEX: str = r"https://[a-zA-Z0-9-]+\.vercel\.app"
 
     ARTIFACTS_DIR: Path = Path("./artifacts")
     RAW_DATA_DIR: Path = Path("./data/raw")
