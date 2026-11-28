@@ -329,7 +329,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Staggered Soft-Fade Editorial Showcase Matching Uploaded Reference */}
+        {/* Workflow showcase cards */}
         <section className="animate-fade-up stagger-3 mt-20">
           <div className="mx-auto mb-12 max-w-xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">

@@ -37,7 +37,7 @@ export function MethodologyPage() {
     <div>
       <PageHeader
         title="Analytical Methodology"
-        description="Definitions, indicator formulas, measurement boundaries, and epistemic safeguards governing EduImpact analytics."
+        description="Definitions, indicator formulas, measurement boundaries, and data integrity rules behind EduImpact analytics."
         dataSourceType="REPORTED"
         badgeText="Methodology Specification"
       />

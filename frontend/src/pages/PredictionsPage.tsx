@@ -142,7 +142,7 @@ export function PredictionsPage() {
     <div>
       <PageHeader
         title="AI Predictions & Vulnerability Analysis"
-        description="Inspect backend-served forecasts from externally trained Colab models alongside deterministic statistical vulnerability scoring."
+        description="Inspect out-of-school forecasts alongside a weighted vulnerability index."
         dataSourceType={
           modelType === 'education_vulnerability'
             ? 'STATISTICAL_SCORING'
@@ -395,7 +395,7 @@ export function PredictionsPage() {
       {/* Statistical Vulnerability Scoring Section */}
       <ChartContainer
         title="Education Vulnerability Analysis (Statistical Scoring)"
-        subtitle="Deterministic composite index (0–100) combining Access, Gender Parity, and Learning Quality deficits"
+        subtitle="Weighted composite index (0–100) combining Access, Gender Parity, and Learning Quality deficits"
         rightSlot={
           <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
             <ShieldAlert className="h-3.5 w-3.5 text-[#0f2442]" />
