@@ -16,7 +16,6 @@ import {
   ChartContainer,
   DataTable,
   ErrorState,
-  InfoBanner,
   LoadingState,
   MetricStrip,
   PageHeader,
@@ -100,10 +99,10 @@ export function PredictionsPage() {
               : r.riskTier === 'Moderate'
                 ? 'bg-sky-100 text-sky-800'
                 : r.riskTier === 'Low'
-                  ? 'bg-emerald-100 text-emerald-800'
+                  ? 'border border-slate-200 bg-slate-100 text-slate-800'
                   : 'bg-slate-100 text-slate-600';
         return (
-          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${cls}`}>
+          <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${cls}`}>
             {r.riskTier}
           </span>
         );
@@ -160,10 +159,31 @@ export function PredictionsPage() {
         }
       />
 
-      <InfoBanner tone="warning" title="Forecasts vs. Official Statistics">
-        {meta?.disclaimer ??
-          'Model predictions are future statistical estimates with uncertainty intervals, never official reported statistics.'}
-      </InfoBanner>
+      <div className="bento-card animate-fade-up mb-6 grid grid-cols-1 overflow-hidden md:grid-cols-12">
+        <div className="relative h-44 md:col-span-5 md:h-auto">
+          <img
+            src="/images/banner-forecasting.jpg"
+            alt="Education researchers reviewing statistical forecasts"
+            className="h-full w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent md:bg-gradient-to-l md:from-white md:via-white/35 md:to-transparent"
+          />
+        </div>
+        <div className="flex flex-col justify-center p-5 md:col-span-7 md:p-6">
+          <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+            Transparent Forecasting
+          </p>
+          <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-950">
+            Separate Historical Facts from Statistical Estimates
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            {meta?.disclaimer ??
+              'Model predictions are future statistical estimates with uncertainty intervals, never official reported statistics.'}
+          </p>
+        </div>
+      </div>
 
       {/* Model & Country Controls */}
       <div className="bento-card mb-6 grid grid-cols-1 gap-4 p-4 sm:grid-cols-3">

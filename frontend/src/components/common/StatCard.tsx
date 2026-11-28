@@ -46,7 +46,7 @@ export function StatCard({
           {value}
         </span>
         {badge && (
-          <span className="rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-emerald-700">
+          <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-slate-700 uppercase">
             {badge}
           </span>
         )}
@@ -82,7 +82,7 @@ export function MetricStrip({ items }: { items: MetricStripItem[] }) {
               {item.label}
             </span>
             {item.badge && (
-              <span className="rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-emerald-700">
+              <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-slate-700 uppercase">
                 {item.badge}
               </span>
             )}

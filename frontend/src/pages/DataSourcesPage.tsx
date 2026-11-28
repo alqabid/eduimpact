@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, Database } from 'lucide-react';
+import { Database } from 'lucide-react';
 import { PageHeader } from '../components/common';
 
 const CORE_DATASETS = [
@@ -74,9 +74,8 @@ export function DataSourcesPage() {
           {CORE_DATASETS.map((ds) => (
             <div key={ds.name} className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm font-semibold text-slate-900">{ds.name}</h3>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                  <CheckCircle2 className="h-3 w-3" />
+                <h3 className="text-sm font-semibold text-slate-950">{ds.name}</h3>
+                <span className="shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
                   {ds.status}
                 </span>
               </div>
@@ -107,8 +106,7 @@ export function DataSourcesPage() {
                   Module: <span className="font-medium text-slate-800">{ds.module}</span> — {ds.notes}
                 </p>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1 self-start rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 sm:self-center">
-                <Clock className="h-3 w-3" />
+              <span className="shrink-0 self-start rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 sm:self-center">
                 {ds.status}
               </span>
             </div>
@@ -116,8 +114,8 @@ export function DataSourcesPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h2 className="text-base font-semibold text-slate-900">
+      <div className="bento-card animate-fade-up p-5 sm:p-6">
+        <h2 className="text-base font-semibold text-slate-950">
           FastAPI Backend REST API Contract
         </h2>
         <p className="mt-1 text-xs text-slate-500">
@@ -131,6 +129,8 @@ export function DataSourcesPage() {
             'GET /api/v1/education/gender',
             'GET /api/v1/education/learning',
             'GET /api/v1/education/retention',
+            'GET /api/v1/interventions',
+            'POST /api/v1/interventions/plan',
             'POST /api/v1/predictions/out-of-school',
             'GET /api/v1/recommendations',
             'GET /api/v1/resources',

@@ -26,6 +26,10 @@ const METHODOLOGY_SECTIONS = [
     title: '6. Missing & Unavailable Data Policy',
     body: 'Not every country reports every indicator for every year. Missing observations are explicitly displayed as "Unavailable" and shaded in neutral slate on the world map—never coerced to zero or imputed silently.',
   },
+  {
+    title: '7. Matched SDG 12 Interventions & ND-GAIN Climate Urgency',
+    body: 'EduImpact joins education indicators with University of Notre Dame ND-GAIN Vulnerability and Readiness scores (1995–2024) by ISO-3. Primary-to-secondary drop-off is computed transparently as a cross-sectional NER proxy, and reusable kit allocations state all 3-year reuse assumptions explicitly.',
+  },
 ];
 
 export function MethodologyPage() {
@@ -38,11 +42,11 @@ export function MethodologyPage() {
         badgeText="Methodology Specification"
       />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {METHODOLOGY_SECTIONS.map((sec) => (
           <section
             key={sec.title}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+            className="bento-card animate-fade-up p-6"
           >
             <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
               <FileText className="h-4 w-4 text-[#0f2442]" />

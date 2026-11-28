@@ -408,7 +408,7 @@ export function AppLayout() {
             />
           </div>
 
-          <div className="relative z-10">
+          <div className="relative z-10 mx-auto max-w-6xl">
             {selectedCountryObj && (
               <div className="mb-4 flex items-center justify-between rounded-2xl border border-white/80 bg-white/85 px-4 py-2 text-xs shadow-md backdrop-blur-md">
                 <span className="font-medium text-neutral-800">
