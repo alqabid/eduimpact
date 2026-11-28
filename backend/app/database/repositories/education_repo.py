@@ -24,6 +24,18 @@ class EducationRepository:
             stmt = stmt.where(Entity.code == code.upper())
         return list(self.db.scalars(stmt).all())
 
+    def get_available_years_by_entity(self) -> Dict[int, List[int]]:
+        stmt = (
+            select(EducationObservation.entity_id, EducationObservation.year)
+            .where(EducationObservation.value.is_not(None))
+            .distinct()
+            .order_by(EducationObservation.entity_id.asc(), EducationObservation.year.asc())
+        )
+        years_map: Dict[int, List[int]] = {}
+        for ent_id, yr in self.db.execute(stmt).all():
+            years_map.setdefault(int(ent_id), []).append(int(yr))
+        return years_map
+
     def get_entity_by_code(self, code: str) -> Optional[Entity]:
         stmt = select(Entity).where(Entity.code == code.upper())
         return self.db.scalar(stmt)
@@ -40,11 +52,35 @@ class EducationRepository:
         )
         return list(self.db.scalars(stmt).all())
 
+    def get_available_years_by_entity(self) -> Dict[int, List[int]]:
+        stmt = (
+            select(EducationObservation.entity_id, EducationObservation.year)
+            .where(EducationObservation.value.is_not(None))
+            .distinct()
+            .order_by(EducationObservation.entity_id.asc(), EducationObservation.year.asc())
+        )
+        years_map: Dict[int, List[int]] = {}
+        for ent_id, yr in self.db.execute(stmt).all():
+            years_map.setdefault(int(ent_id), []).append(int(yr))
+        return years_map
+
     def list_indicators(self, category: Optional[str] = None) -> List[Indicator]:
         stmt = select(Indicator).order_by(Indicator.category.asc(), Indicator.indicator_code.asc())
         if category:
             stmt = stmt.where(Indicator.category == category)
         return list(self.db.scalars(stmt).all())
+
+    def get_available_years_by_entity(self) -> Dict[int, List[int]]:
+        stmt = (
+            select(EducationObservation.entity_id, EducationObservation.year)
+            .where(EducationObservation.value.is_not(None))
+            .distinct()
+            .order_by(EducationObservation.entity_id.asc(), EducationObservation.year.asc())
+        )
+        years_map: Dict[int, List[int]] = {}
+        for ent_id, yr in self.db.execute(stmt).all():
+            years_map.setdefault(int(ent_id), []).append(int(yr))
+        return years_map
 
     def get_observations(
         self,

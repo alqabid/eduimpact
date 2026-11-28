@@ -1,8 +1,9 @@
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy.orm import Session
 
+from app.core.cache import api_cache
 from app.database.connection import get_db
 from app.database.repositories.education_repo import EducationRepository
 from app.schemas.api import (
@@ -19,12 +20,18 @@ router = APIRouter(prefix="/interventions", tags=["Matched Interventions & SDG 1
 
 @router.get("", response_model=ApiResponse[InterventionsOverviewResponse])
 def get_interventions_overview(
+    response: Response,
     country: Optional[str] = Query(default=None),
     year: Optional[int] = Query(default=None),
     db: Session = Depends(get_db),
 ):
-    repo = EducationRepository(db)
-    res = InterventionEngineService(repo).get_overview(country_code=country, year=year)
+    response.headers["Cache-Control"] = "public, max-age=300"
+    res = api_cache.get_or_set(
+        (id(db.get_bind()), "interventions", (country or "ALL").upper(), year),
+        lambda: InterventionEngineService(EducationRepository(db)).get_overview(
+            country_code=country, year=year
+        ),
+    )
     return ApiResponse(
         data=res,
         meta=ApiMeta(

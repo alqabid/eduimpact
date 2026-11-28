@@ -1,9 +1,10 @@
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.core.cache import api_cache
 from app.core.config import settings
 from app.database.connection import get_db
 from app.database.repositories.education_repo import EducationRepository
@@ -56,27 +57,37 @@ def get_coverage(db: Session = Depends(get_db)):
 
 @router.get("/countries", response_model=ApiResponse[List[CountryOut]])
 def list_countries(
+    response: Response,
     entity_type: str = Query(default="country", description="Filter: country | region | aggregate | all"),
     limit: int = Query(default=250, ge=1, le=500),
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
 ):
-    repo = EducationRepository(db)
-    entities = repo.list_entities(entity_type=entity_type)[offset : offset + limit]
-    results: List[CountryOut] = []
-    for ent in entities:
-        iso_num, default_reg = get_country_geo_metadata(ent.code)
-        years = repo.get_available_years_for_entity(ent.id)
-        results.append(
-            CountryOut(
-                iso3=ent.code or "",
-                isoNumeric=ent.iso_numeric or iso_num,
-                name=ent.name,
-                region=ent.region or default_reg,
-                incomeGroup=ent.income_group or "Not classified",
-                availableYears=years,
+    response.headers["Cache-Control"] = "public, max-age=300"
+
+    def _load() -> List[CountryOut]:
+        repo = EducationRepository(db)
+        entities = repo.list_entities(entity_type=entity_type)[offset : offset + limit]
+        years_by_entity = repo.get_available_years_by_entity()
+        results: List[CountryOut] = []
+        for ent in entities:
+            iso_num, default_reg = get_country_geo_metadata(ent.code)
+            results.append(
+                CountryOut(
+                    iso3=ent.code or "",
+                    isoNumeric=ent.iso_numeric or iso_num,
+                    name=ent.name,
+                    region=ent.region or default_reg,
+                    incomeGroup=ent.income_group or "Not classified",
+                    availableYears=years_by_entity.get(ent.id, []),
+                )
             )
-        )
+        return results
+
+    results = api_cache.get_or_set(
+        (id(db.get_bind()), "countries", entity_type, limit, offset),
+        _load,
+    )
     return ApiResponse(
         data=results,
         meta=ApiMeta(dataSourceType="REPORTED", sourceLabel="EduImpact Entity Registry"),

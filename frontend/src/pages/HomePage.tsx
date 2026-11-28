@@ -12,9 +12,10 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { EduImpactLogo } from '../components/common';
+import { eduImpactApi } from '../services/eduImpactApi';
 
 const ADVANTAGES = [
   {
@@ -91,6 +92,12 @@ export function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [slideOffset, setSlideOffset] = useState(0);
   const navigate = useNavigate();
+
+  // Quietly wake the hosted API and prime the country cache while visitors read the homepage.
+  useEffect(() => {
+    void eduImpactApi.getHealth().catch(() => undefined);
+    void eduImpactApi.getCountries().catch(() => undefined);
+  }, []);
 
   const handleQuickExplore = (e: React.FormEvent) => {
     e.preventDefault();
@@ -357,6 +364,7 @@ export function HomePage() {
                     <img
                       src={card.image}
                       alt={card.title}
+                      loading="lazy"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div
