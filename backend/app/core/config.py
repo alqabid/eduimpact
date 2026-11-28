@@ -1,3 +1,4 @@
+import json
 import logging
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
 
     DATABASE_URL: str = "postgresql+psycopg2://postgres:postgres@localhost:5432/eduimpact"
-    CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     ARTIFACTS_DIR: Path = Path("./artifacts")
     RAW_DATA_DIR: Path = Path("./data/raw")
@@ -37,12 +38,17 @@ class Settings(BaseSettings):
                 return v.replace("postgresql://", "postgresql+psycopg2://", 1)
         return v
 
-    @field_validator("CORS_ORIGINS", mode="before")
-    @classmethod
-    def parse_cors_origins(cls, v):
-        if isinstance(v, str):
-            return [origin.strip() for origin in v.split(",") if origin.strip()]
-        return v
+    @property
+    def cors_origins_list(self) -> List[str]:
+        raw = self.CORS_ORIGINS.strip()
+        if raw.startswith("["):
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, list):
+                    return [str(o).strip() for o in parsed if str(o).strip()]
+            except json.JSONDecodeError:
+                pass
+        return [origin.strip() for origin in raw.split(",") if origin.strip()]
 
 
 settings = Settings()
