@@ -1,9 +1,3 @@
-databases:
-  - name: eduimpact-db
-    databaseName: eduimpact
-    user: eduimpact_user
-    plan: free
-
 services:
   - type: web
     name: eduimpact-api
@@ -21,9 +15,7 @@ services:
       - key: LOG_LEVEL
         value: INFO
       - key: DATABASE_URL
-        fromDatabase:
-          name: eduimpact-db
-          property: connectionString
+        sync: false
       - key: CORS_ORIGINS
         value: http://localhost:5173
       - key: ARTIFACTS_DIR
