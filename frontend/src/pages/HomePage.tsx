@@ -49,7 +49,7 @@ const ADVANTAGES = [
 
 const CAROUSEL_SLIDES = [
   {
-    image: '/images/edu-access.jpg',
+    image: '/images/slide-access.jpg',
     tag: '01 · Global Context',
     title: '200 Years of Access — and What Comes Next',
     description:
@@ -58,7 +58,7 @@ const CAROUSEL_SLIDES = [
     to: '/overview',
   },
   {
-    image: '/images/edu-learning.jpg',
+    image: '/images/slide-matched.jpg',
     tag: '02 · Matched Intelligence',
     title: 'Match Each Country to the Right Intervention',
     description:
@@ -67,7 +67,7 @@ const CAROUSEL_SLIDES = [
     to: '/intelligence/priorities',
   },
   {
-    image: '/images/edu-sdg12.jpg',
+    image: '/images/slide-sdg12.jpg',
     tag: '03 · SDG 12 Planner',
     title: 'Allocate Reusable Kits & Climate Curricula',
     description:
@@ -76,7 +76,7 @@ const CAROUSEL_SLIDES = [
     to: '/sustainability/resources',
   },
   {
-    image: '/images/edu-parity.jpg',
+    image: '/images/slide-retention.jpg',
     tag: '04 · Retention & Parity',
     title: 'Close Secondary Drop-offs & Gender Gaps',
     description:
