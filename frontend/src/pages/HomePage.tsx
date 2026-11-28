@@ -10,7 +10,6 @@ import {
   Menu,
   Search,
   ShieldCheck,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -208,7 +207,7 @@ export function HomePage() {
         <section className="relative grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="animate-fade-up pb-8 lg:col-span-7 lg:pb-16">
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs">
-              <Sparkles className="h-3.5 w-3.5 text-slate-900" />
+              <span className="h-1.5 w-1.5 rounded-full bg-slate-900" />
               SDG 4 Education Quality &amp; SDG 12 Resource Efficiency
             </div>
 
@@ -281,14 +280,9 @@ export function HomePage() {
 
             {/* Clean Message Strip Directly Below Cutout (No Covering Face/Body) */}
             <div className="relative z-30 -mt-5 w-full max-w-[430px] rounded-2xl border border-slate-200/90 bg-white/95 px-5 py-3.5 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] backdrop-blur-md">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-950">
-                  Matched Bottleneck Intelligence
-                </span>
-                <span className="rounded-full border border-emerald-800/20 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900">
-                  Live PostgreSQL
-                </span>
-              </div>
+              <span className="text-xs font-bold text-slate-950">
+                Matched Bottleneck Intelligence
+              </span>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 Every country is matched to its primary need—Access, Retention, Quality, or
                 Gender—before allocating reusable kits.
