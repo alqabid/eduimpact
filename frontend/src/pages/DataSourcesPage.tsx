@@ -26,14 +26,20 @@ const CORE_DATASETS = [
     measurement: 'Standardized ISO 3166-1 country registry for cross-dataset joins.',
     status: 'Core Schema Ready',
   },
+  {
+    name: 'ND-GAIN Country Index (University of Notre Dame)',
+    indicators: 'Climate Vulnerability (0–1) and Adaptation Readiness (0–1) across 1995–2024.',
+    measurement: 'Joined by ISO-3 to education countries to compute climate-resilience urgency for SDG 12 targeting.',
+    status: 'Integrated Live',
+  },
 ];
 
 const SUPPLEMENTARY_DATASETS = [
   {
     name: 'Completion, Transition & Dropout Dataset',
     module: 'Retention Analysis',
-    status: 'Pending Integration',
-    notes: 'Requires primary/secondary completion rates, transition rates, and grade-level dropout telemetry.',
+    status: 'Proxy Active (NER Drop-off)',
+    notes: 'Cohort completion/dropout telemetry is not yet ingested; EduImpact transparently surfaces a Primary-to-Secondary NER drop-off proxy in the interim.',
   },
   {
     name: 'School Resource & Textbook Inventory Feed',

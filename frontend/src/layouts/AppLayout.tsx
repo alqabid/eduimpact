@@ -89,8 +89,6 @@ const SECTION_SUBNAVS: { prefix: string; title: string; items: SubNavItem[] }[] 
     title: 'SDG 12',
     items: [
       { label: 'SDG 12 Planner', to: '/sustainability/resources', icon: <BarChart3 className="h-3.5 w-3.5" /> },
-      { label: 'Reusable Materials', to: '/sustainability/materials', icon: <Leaf className="h-3.5 w-3.5" /> },
-      { label: 'SDG 12.8.1 Education', to: '/sustainability/education', icon: <Globe2 className="h-3.5 w-3.5" /> },
     ],
   },
   {
