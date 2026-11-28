@@ -1,5 +1,4 @@
 import {
-  Activity,
   Award,
   BarChart3,
   BrainCircuit,
@@ -14,7 +13,6 @@ import {
   RotateCcw,
   Scale,
   Search,
-  Server,
   Target,
   Users,
   X,
@@ -121,8 +119,6 @@ export function AppLayout() {
     setSelectedYear,
     availableYears,
     countries,
-    mockMode,
-    toggleMockMode,
     resetFilters,
   } = useFilters();
 
@@ -283,34 +279,6 @@ export function AppLayout() {
               </button>
             )}
           </div>
-
-          {/* Glassy Black Primary Action Pill */}
-          <button
-            type="button"
-            onClick={() => toggleMockMode(!mockMode)}
-            title={
-              mockMode
-                ? 'Demonstration Sample Mode. Click to switch to Live FastAPI.'
-                : 'FastAPI Live Mode. Click to switch to Demo Mode.'
-            }
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-white shadow-md backdrop-blur-md transition-all ${
-              mockMode
-                ? 'bg-neutral-950/90 shadow-black/15 hover:bg-neutral-900'
-                : 'bg-teal-800/95 shadow-teal-900/20 hover:bg-teal-900'
-            }`}
-          >
-            {mockMode ? (
-              <>
-                <Activity className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Demo API</span>
-              </>
-            ) : (
-              <>
-                <Server className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">FastAPI Live</span>
-              </>
-            )}
-          </button>
         </div>
       </header>
 

@@ -59,8 +59,8 @@ export function DataSourcesPage() {
   return (
     <div>
       <PageHeader
-        title="Data Sources & Architecture"
-        description="Inventory of core education datasets, supplementary SDG 12 feeds, and FastAPI backend integration contracts."
+        title="Data Sources & Citations"
+        description="Inventory of core education datasets, ND-GAIN climate resilience scores, and supplementary SDG 12 feeds."
         dataSourceType="REPORTED"
         badgeText="Reference Documentation"
       />
@@ -109,39 +109,6 @@ export function DataSourcesPage() {
               <span className="shrink-0 self-start rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 sm:self-center">
                 {ds.status}
               </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="bento-card animate-fade-up p-5 sm:p-6">
-        <h2 className="text-base font-semibold text-slate-950">
-          FastAPI Backend REST API Contract
-        </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Configured via <code className="rounded bg-slate-100 px-1 py-0.5">VITE_API_BASE_URL</code>
-        </p>
-        <div className="mt-3 grid grid-cols-1 gap-2 font-mono text-xs sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            'GET /api/v1/overview',
-            'GET /api/v1/countries',
-            'GET /api/v1/education/access',
-            'GET /api/v1/education/gender',
-            'GET /api/v1/education/learning',
-            'GET /api/v1/education/retention',
-            'GET /api/v1/interventions',
-            'POST /api/v1/interventions/plan',
-            'POST /api/v1/predictions/out-of-school',
-            'GET /api/v1/recommendations',
-            'GET /api/v1/resources',
-            'POST /api/v1/resources/allocation',
-            'GET /api/v1/sustainability',
-          ].map((endpoint) => (
-            <div
-              key={endpoint}
-              className="rounded border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700"
-            >
-              {endpoint}
             </div>
           ))}
         </div>
