@@ -4,6 +4,9 @@ import { LoadingState } from './components/common';
 import { FilterProvider } from './context/FilterContext';
 import { AppLayout } from './layouts/AppLayout';
 
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then((m) => ({ default: m.HomePage }))
+);
 const GlobalOverviewPage = lazy(() =>
   import('./pages/GlobalOverviewPage').then((m) => ({ default: m.GlobalOverviewPage }))
 );
@@ -52,8 +55,9 @@ export function App() {
       <BrowserRouter>
         <Suspense fallback={<LoadingState message="Loading workspace view..." />}>
           <Routes>
+            <Route path="/" element={<HomePage />} />
             <Route element={<AppLayout />}>
-              <Route path="/" element={<GlobalOverviewPage />} />
+              <Route path="/overview" element={<GlobalOverviewPage />} />
               <Route path="/education/access" element={<EducationAccessPage />} />
               <Route path="/education/gender" element={<GenderEqualityPage />} />
               <Route path="/education/learning" element={<LearningQualityPage />} />

@@ -6,6 +6,7 @@ import {
   Database,
   GitBranch,
   Globe2,
+  Home,
   Leaf,
   Lightbulb,
   Menu,
@@ -31,7 +32,13 @@ interface RailItem {
 }
 
 const RAIL_ITEMS: RailItem[] = [
-  { label: 'Global Overview', to: '/', icon: <Globe2 className="h-4 w-4" /> },
+  { label: 'Home', to: '/', icon: <Home className="h-4 w-4" /> },
+  {
+    label: 'Global Overview',
+    to: '/overview',
+    matchPrefixes: ['/overview'],
+    icon: <Globe2 className="h-4 w-4" />,
+  },
   {
     label: 'Education Analytics',
     to: '/education/access',
@@ -379,19 +386,26 @@ export function AppLayout() {
           </button>
         </aside>
 
-        {/* Scrollable Workspace Canvas with Visible Softly Blurred Ambient Background */}
-        <main className="relative flex-1 overflow-y-auto bg-neutral-200 p-4 sm:p-6">
-          {/* Visible Ambient Blurred Backdrop (visionOS / Glassmorphism style) */}
+        {/* Scrollable Workspace Canvas with Unified Soft Editorial Pastel Backdrop */}
+        <main className="relative flex-1 overflow-y-auto bg-[#FAFAFC] p-4 sm:p-6">
           <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
           >
-            <img
-              src="/images/edu-ambient-bg.jpg"
-              alt=""
-              className="h-full w-full scale-105 object-cover blur-md brightness-95"
+            <div
+              className="absolute -top-32 right-[-8%] h-[520px] w-[520px] rounded-full opacity-55 blur-3xl"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(216,180,254,0.40) 0%, rgba(167,243,208,0.28) 48%, rgba(250,250,252,0) 75%)',
+              }}
             />
-            <div className="absolute inset-0 bg-neutral-900/10" />
+            <div
+              className="absolute bottom-[-10%] left-[8%] h-[440px] w-[440px] rounded-full opacity-45 blur-3xl"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(191,219,254,0.38) 0%, rgba(250,250,252,0) 72%)',
+              }}
+            />
           </div>
 
           <div className="relative z-10">
