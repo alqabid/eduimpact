@@ -5,6 +5,9 @@ import type {
   ApiResponse,
   Country,
   GenderModuleResponse,
+  InterventionPlanRequest,
+  InterventionPlanResponse,
+  InterventionsOverviewResponse,
   LearningModuleResponse,
   OverviewResponse,
   PredictionRequest,
@@ -158,5 +161,18 @@ export const eduImpactApi = {
   }): Promise<ApiResponse<SustainabilityResponse>> {
     if (useMockMode) return mockApiService.getSustainabilityEducation();
     return wrapLive(apiClient.get('/sustainability', { params }));
+  },
+
+  getInterventions(params: {
+    country?: string;
+    year?: number;
+  }): Promise<ApiResponse<InterventionsOverviewResponse>> {
+    return wrapLive(apiClient.get('/interventions', { params }));
+  },
+
+  buildInterventionPlan(
+    req: InterventionPlanRequest
+  ): Promise<ApiResponse<InterventionPlanResponse>> {
+    return wrapLive(apiClient.post('/interventions/plan', req));
   },
 };

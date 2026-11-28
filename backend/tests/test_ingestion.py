@@ -85,3 +85,29 @@ def test_skip_loaded_resumes_partial_ingestion(tmp_path: Path, db_session: Sessi
     second = import_all_datasets(db_session, raw_dir, skip_loaded=True)
     assert second["basic_edu_share.csv"] == 0
     assert second["learning_adjusted_years.csv"] == 0
+
+
+def test_ndgain_ingestion_attaches_only_to_existing_countries(tmp_path: Path, db_session: Session):
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    (raw_dir / "basic_edu_share.csv").write_text(
+        'Entity,Code,Year,"Share of population with no formal education, 1820-2020","Share of population with some formal education, 1820-2020"\n'
+        "Ghana,GHA,2020,12.5,87.5\n",
+        encoding="utf-8",
+    )
+    (raw_dir / "ndgain_vulnerability.csv").write_text(
+        '"ISO3","Name","2020","2021"\n'
+        '"GHA","Ghana",0.451,0.449\n'
+        '"ZZZ","NoEduCountry",0.500,0.500\n',
+        encoding="utf-8",
+    )
+    (raw_dir / "ndgain_readiness.csv").write_text(
+        '"ISO3","Name","2020","2021"\n'
+        '"GHA","Ghana",0.382,0.385\n',
+        encoding="utf-8",
+    )
+
+    counts = import_all_datasets(db_session, raw_dir)
+    assert counts["ndgain_vulnerability.csv"] == 2
+    assert counts["ndgain_readiness.csv"] == 2
+    assert db_session.scalar(select(Entity).where(Entity.code == "ZZZ")) is None

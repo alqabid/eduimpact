@@ -1,42 +1,75 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { LoadingState } from './components/common';
 import { FilterProvider } from './context/FilterContext';
 import { AppLayout } from './layouts/AppLayout';
-import { DataSourcesPage } from './pages/DataSourcesPage';
-import { EducationAccessPage } from './pages/EducationAccessPage';
-import { EducationPrioritiesPage } from './pages/EducationPrioritiesPage';
-import { GenderEqualityPage } from './pages/GenderEqualityPage';
-import { GlobalOverviewPage } from './pages/GlobalOverviewPage';
-import { LearningQualityPage } from './pages/LearningQualityPage';
-import { MethodologyPage } from './pages/MethodologyPage';
-import { PredictionsPage } from './pages/PredictionsPage';
-import { RecommendationsPage } from './pages/RecommendationsPage';
-import { ResourceAllocationPage } from './pages/ResourceAllocationPage';
-import { RetentionAnalysisPage } from './pages/RetentionAnalysisPage';
-import { ReusableMaterialsPage } from './pages/ReusableMaterialsPage';
-import { SustainabilityEducationPage } from './pages/SustainabilityEducationPage';
+
+const GlobalOverviewPage = lazy(() =>
+  import('./pages/GlobalOverviewPage').then((m) => ({ default: m.GlobalOverviewPage }))
+);
+const EducationAccessPage = lazy(() =>
+  import('./pages/EducationAccessPage').then((m) => ({ default: m.EducationAccessPage }))
+);
+const GenderEqualityPage = lazy(() =>
+  import('./pages/GenderEqualityPage').then((m) => ({ default: m.GenderEqualityPage }))
+);
+const LearningQualityPage = lazy(() =>
+  import('./pages/LearningQualityPage').then((m) => ({ default: m.LearningQualityPage }))
+);
+const RetentionAnalysisPage = lazy(() =>
+  import('./pages/RetentionAnalysisPage').then((m) => ({ default: m.RetentionAnalysisPage }))
+);
+const PredictionsPage = lazy(() =>
+  import('./pages/PredictionsPage').then((m) => ({ default: m.PredictionsPage }))
+);
+const WhereToActPage = lazy(() =>
+  import('./pages/WhereToActPage').then((m) => ({ default: m.WhereToActPage }))
+);
+const RecommendationsPage = lazy(() =>
+  import('./pages/RecommendationsPage').then((m) => ({ default: m.RecommendationsPage }))
+);
+const SDG12PlannerPage = lazy(() =>
+  import('./pages/SDG12PlannerPage').then((m) => ({ default: m.SDG12PlannerPage }))
+);
+const ReusableMaterialsPage = lazy(() =>
+  import('./pages/ReusableMaterialsPage').then((m) => ({ default: m.ReusableMaterialsPage }))
+);
+const SustainabilityEducationPage = lazy(() =>
+  import('./pages/SustainabilityEducationPage').then((m) => ({
+    default: m.SustainabilityEducationPage,
+  }))
+);
+const DataSourcesPage = lazy(() =>
+  import('./pages/DataSourcesPage').then((m) => ({ default: m.DataSourcesPage }))
+);
+const MethodologyPage = lazy(() =>
+  import('./pages/MethodologyPage').then((m) => ({ default: m.MethodologyPage }))
+);
 
 export function App() {
   return (
     <FilterProvider>
       <BrowserRouter>
-        <Routes>
-          <Route element={<AppLayout />}>
-            <Route path="/" element={<GlobalOverviewPage />} />
-            <Route path="/education/access" element={<EducationAccessPage />} />
-            <Route path="/education/gender" element={<GenderEqualityPage />} />
-            <Route path="/education/learning" element={<LearningQualityPage />} />
-            <Route path="/education/retention" element={<RetentionAnalysisPage />} />
-            <Route path="/intelligence/predictions" element={<PredictionsPage />} />
-            <Route path="/intelligence/priorities" element={<EducationPrioritiesPage />} />
-            <Route path="/intelligence/recommendations" element={<RecommendationsPage />} />
-            <Route path="/sustainability/resources" element={<ResourceAllocationPage />} />
-            <Route path="/sustainability/materials" element={<ReusableMaterialsPage />} />
-            <Route path="/sustainability/education" element={<SustainabilityEducationPage />} />
-            <Route path="/info/data-sources" element={<DataSourcesPage />} />
-            <Route path="/info/methodology" element={<MethodologyPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
+        <Suspense fallback={<LoadingState message="Loading workspace view..." />}>
+          <Routes>
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<GlobalOverviewPage />} />
+              <Route path="/education/access" element={<EducationAccessPage />} />
+              <Route path="/education/gender" element={<GenderEqualityPage />} />
+              <Route path="/education/learning" element={<LearningQualityPage />} />
+              <Route path="/education/retention" element={<RetentionAnalysisPage />} />
+              <Route path="/intelligence/predictions" element={<PredictionsPage />} />
+              <Route path="/intelligence/priorities" element={<WhereToActPage />} />
+              <Route path="/intelligence/recommendations" element={<RecommendationsPage />} />
+              <Route path="/sustainability/resources" element={<SDG12PlannerPage />} />
+              <Route path="/sustainability/materials" element={<ReusableMaterialsPage />} />
+              <Route path="/sustainability/education" element={<SustainabilityEducationPage />} />
+              <Route path="/info/data-sources" element={<DataSourcesPage />} />
+              <Route path="/info/methodology" element={<MethodologyPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </FilterProvider>
   );

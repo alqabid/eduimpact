@@ -70,3 +70,31 @@ def test_cors_allows_vercel_origins_and_rejects_others(client: TestClient):
         headers={**headers, "Origin": "https://evil.example.com"},
     )
     assert bad.status_code == 400
+
+
+def test_interventions_overview_and_plan_endpoints(client: TestClient):
+    res = client.get("/api/v1/interventions")
+    assert res.status_code == 200
+    data = res.json()["data"]
+    assert data["countriesAnalysed"] >= 2
+    assert len(data["profiles"]) >= 2
+    # Nigeria in seeded_db has formal=68, lays=4.8, OOSC=4.5M -> should rank above Kenya
+    assert data["profiles"][0]["iso3"] == "NGA"
+    assert data["profiles"][0]["matchedInterventionTitle"]
+
+    plan = client.post(
+        "/api/v1/interventions/plan",
+        json={
+            "reusableKits": 10000,
+            "sustainabilityCurriculaGrants": 2,
+            "focusRegion": "ALL",
+            "targetArchetype": "ALL",
+            "prioritizeClimate": True,
+        },
+    )
+    assert plan.status_code == 200
+    pdata = plan.json()["data"]
+    assert pdata["totalKitsAllocated"] == 10000
+    assert pdata["estimatedStudentsReached"] == 30000
+    assert pdata["estimatedSingleUseSetsAvoided"] == 20000
+    assert len(pdata["assumptions"]) >= 3

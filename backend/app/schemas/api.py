@@ -336,3 +336,89 @@ class SustainabilityResponse(BaseModel):
     datasetAvailable: bool
     availabilityMessage: str
     records: List[Dict[str, Any]] = Field(default_factory=list)
+
+
+# ---------------- MATCHED INTERVENTIONS & SDG 12 PLANNER ----------------
+
+FailureArchetype = Literal[
+    "ACCESS_GAP",
+    "RETENTION_LEAK",
+    "QUALITY_TRAP",
+    "GENDER_BARRIER",
+    "READY_TO_SCALE",
+    "INSUFFICIENT_DATA",
+]
+
+
+class CountryInterventionProfile(BaseModel):
+    iso3: str
+    countryName: str
+    region: str
+    referenceYear: Optional[int] = None
+    failureType: FailureArchetype
+    failureLabel: str
+    efficiencyScore: Optional[float] = None
+    priorityTier: Literal["Critical", "High", "Moderate", "Low", "Insufficient Data"]
+    # Underlying metrics & transparent proxies
+    formalEducationShare: Optional[float] = None
+    ooscTotal: Optional[float] = None
+    primaryNerAvg: Optional[float] = None
+    secondaryNerAvg: Optional[float] = None
+    retentionDropOffPp: Optional[float] = None  # Proxy: primary NER - secondary NER
+    lays: Optional[float] = None
+    lostLearningYears: Optional[float] = None  # 14.0 benchmark - lays
+    primaryGpi: Optional[float] = None
+    secondaryGpi: Optional[float] = None
+    climateVulnerability: Optional[float] = None  # ND-GAIN 0-1 (higher = more vulnerable)
+    climateReadiness: Optional[float] = None  # ND-GAIN 0-1 (higher = more ready)
+    climateUrgencyScore: Optional[float] = None  # 0-100 derived urgency
+    # Matched SDG 12 action
+    matchedInterventionTitle: str
+    matchedInterventionSummary: str
+    whyThisPreventsWaste: str
+    sdgTargets: List[str] = Field(default_factory=list)
+    dataCompletenessPercent: int
+
+
+class InterventionsOverviewResponse(BaseModel):
+    archetypeCounts: Dict[str, int]
+    countriesAnalysed: int
+    ndgainCoverageCount: int
+    methodologySummary: str
+    proxiesAndLimitations: List[str]
+    profiles: List[CountryInterventionProfile]
+
+
+class InterventionPlanRequest(BaseModel):
+    reusableKits: int = Field(default=50000, ge=100, le=5000000)
+    sustainabilityCurriculaGrants: int = Field(default=25, ge=1, le=200)
+    focusRegion: str = "ALL"
+    targetArchetype: str = "ALL"
+    prioritizeClimate: bool = True
+
+
+class InterventionAllocationRow(BaseModel):
+    iso3: str
+    countryName: str
+    region: str
+    failureType: FailureArchetype
+    failureLabel: str
+    efficiencyScore: float
+    climateUrgencyScore: Optional[float] = None
+    allocatedKits: int
+    curriculumGrantAssigned: bool
+    estimatedStudentsReached: int
+    estimatedSingleUseSetsAvoided: int
+    matchedInterventionTitle: str
+
+
+class InterventionPlanResponse(BaseModel):
+    totalKitsAllocated: int
+    totalCurriculaGrantsAssigned: int
+    countriesTargeted: int
+    estimatedStudentsReached: int
+    estimatedSingleUseSetsAvoided: int
+    estimatedPaperSavedKg: float
+    climatePrioritySharePercent: float
+    assumptions: List[str]
+    allocations: List[InterventionAllocationRow]

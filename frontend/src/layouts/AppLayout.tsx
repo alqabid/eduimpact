@@ -80,7 +80,7 @@ const SECTION_SUBNAVS: { prefix: string; title: string; items: SubNavItem[] }[] 
     title: 'Intelligence',
     items: [
       { label: 'AI Predictions', to: '/intelligence/predictions', icon: <BrainCircuit className="h-3.5 w-3.5" /> },
-      { label: 'Priorities', to: '/intelligence/priorities', icon: <Target className="h-3.5 w-3.5" /> },
+      { label: 'Where to Act', to: '/intelligence/priorities', icon: <Target className="h-3.5 w-3.5" /> },
       { label: 'Recommendations', to: '/intelligence/recommendations', icon: <Lightbulb className="h-3.5 w-3.5" /> },
     ],
   },
@@ -88,7 +88,7 @@ const SECTION_SUBNAVS: { prefix: string; title: string; items: SubNavItem[] }[] 
     prefix: '/sustainability/',
     title: 'SDG 12',
     items: [
-      { label: 'Resource Allocation', to: '/sustainability/resources', icon: <BarChart3 className="h-3.5 w-3.5" /> },
+      { label: 'SDG 12 Planner', to: '/sustainability/resources', icon: <BarChart3 className="h-3.5 w-3.5" /> },
       { label: 'Reusable Materials', to: '/sustainability/materials', icon: <Leaf className="h-3.5 w-3.5" /> },
       { label: 'SDG 12.8.1 Education', to: '/sustainability/education', icon: <Globe2 className="h-3.5 w-3.5" /> },
     ],

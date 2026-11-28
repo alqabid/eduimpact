@@ -24,6 +24,8 @@ INDICATOR_CATALOG = [
     ("lays", "Learning-Adjusted Years of Schooling", "Learning quality", "years", "learning_adjusted_years.csv"),
     ("oosc_male_count", "Out-of-school children and youth, male", "Education access", "count", "out_of_school_children.csv"),
     ("oosc_female_count", "Out-of-school children and youth, female", "Education access", "count", "out_of_school_children.csv"),
+    ("ndgain_vulnerability", "ND-GAIN climate vulnerability score (0-1, higher = more vulnerable)", "Climate resilience", "index", "ndgain_vulnerability.csv"),
+    ("ndgain_readiness", "ND-GAIN climate adaptation readiness score (0-1, higher = more ready)", "Climate resilience", "index", "ndgain_readiness.csv"),
 ]
 
 COLUMN_TO_INDICATOR: Dict[str, Tuple[str, str, Optional[str], Optional[str]]] = {
@@ -181,7 +183,100 @@ def import_all_datasets(db: Session, raw_dir: Path, skip_loaded: bool = False) -
             counts[fname] = 0
             continue
         counts[fname] = ingest_csv_file(db, raw_dir / fname, indicators, entity_cache)
+
+    for fname, ind_code in NDGAIN_FILES.items():
+        if skip_loaded and dataset_already_loaded(db, fname):
+            logger.info("Skipping %s: observations already present", fname)
+            counts[fname] = 0
+            continue
+        counts[fname] = ingest_ndgain_file(db, raw_dir / fname, indicators[ind_code], entity_cache)
     return counts
+
+
+# ND-GAIN Country Index (University of Notre Dame), wide format: ISO3, Name, 1995..2024
+NDGAIN_FILES = {
+    "ndgain_vulnerability.csv": "ndgain_vulnerability",
+    "ndgain_readiness.csv": "ndgain_readiness",
+}
+
+
+def ingest_ndgain_file(
+    db: Session,
+    csv_path: Path,
+    indicator: Indicator,
+    entity_cache: Dict[str, Entity],
+    batch_size: int = 1000,
+) -> int:
+    """Ingest a wide-format ND-GAIN CSV. Only attaches scores to countries already present
+    in the education datasets, so the country list is not padded with entities lacking
+    education data."""
+    if not csv_path.is_file():
+        logger.warning("Dataset not found, skipping: %s", csv_path)
+        return 0
+
+    df = pd.read_csv(csv_path)
+    year_cols = [c for c in df.columns if str(c).isdigit()]
+    payloads: List[Dict[str, Any]] = []
+    skipped = 0
+    for row in df.to_dict(orient="records"):
+        code = str(row.get("ISO3") or "").strip().upper()
+        entity = entity_cache.get(code)
+        if entity is None or entity.entity_type != "country":
+            skipped += 1
+            continue
+        for yc in year_cols:
+            num_val = pd.to_numeric(row.get(yc), errors="coerce")
+            if pd.isna(num_val):
+                continue
+            payloads.append(
+                {
+                    "entity_id": entity.id,
+                    "indicator_id": indicator.id,
+                    "year": int(yc),
+                    "value": float(num_val),
+                    "source_dataset": csv_path.name,
+                    "dimension": "total",
+                    "education_level": None,
+                }
+            )
+
+    _upsert_observations(db, payloads, batch_size)
+    db.commit()
+    logger.info(
+        "Ingested %d observations from %s (%d ISO3 codes without education data skipped)",
+        len(payloads), csv_path.name, skipped,
+    )
+    return len(payloads)
+
+
+def _upsert_observations(db: Session, payloads: List[Dict[str, Any]], batch_size: int) -> None:
+    dialect_name = db.bind.dialect.name if db.bind is not None else "sqlite"
+    if dialect_name == "postgresql":
+        for i in range(0, len(payloads), batch_size):
+            chunk = payloads[i : i + batch_size]
+            stmt = pg_insert(EducationObservation).values(chunk)
+            stmt = stmt.on_conflict_do_update(
+                constraint="uq_obs_entity_ind_year_dim_lvl",
+                set_={"value": stmt.excluded.value, "source_dataset": stmt.excluded.source_dataset},
+            )
+            db.execute(stmt)
+        return
+    for item in payloads:
+        existing_obs = db.scalar(
+            select(EducationObservation).where(
+                EducationObservation.entity_id == item["entity_id"],
+                EducationObservation.indicator_id == item["indicator_id"],
+                EducationObservation.year == item["year"],
+                EducationObservation.dimension == item["dimension"],
+                EducationObservation.education_level.is_(None)
+                if item["education_level"] is None
+                else EducationObservation.education_level == item["education_level"],
+            )
+        )
+        if existing_obs:
+            existing_obs.value = item["value"]
+        else:
+            db.add(EducationObservation(**item))
 
 
 def dataset_already_loaded(db: Session, source_file: str) -> bool:
