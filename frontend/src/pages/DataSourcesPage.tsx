@@ -65,7 +65,7 @@ export function DataSourcesPage() {
         badgeText="Reference Documentation"
       />
 
-      <div className="mb-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="bento-card animate-fade-up mb-6 p-5 sm:p-6">
         <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
           <Database className="h-4 w-4 text-[#0f2442]" />
           Core Education Datasets (Initial Scope)
@@ -91,7 +91,7 @@ export function DataSourcesPage() {
         </div>
       </div>
 
-      <div className="mb-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="bento-card animate-fade-up mb-6 p-5 sm:p-6">
         <h2 className="text-base font-semibold text-slate-900">
           Supplementary Datasets (Extensible Modules)
         </h2>

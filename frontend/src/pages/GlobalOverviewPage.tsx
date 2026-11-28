@@ -67,7 +67,7 @@ export function GlobalOverviewPage() {
             {/* Top Floating Badges */}
             <div className="relative z-10 flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 text-[11px] font-semibold backdrop-blur-md">
-                <Globe2 className="h-3.5 w-3.5 text-teal-300" />
+                <Globe2 className="h-3.5 w-3.5 text-emerald-800" />
                 <span>{summary.countriesAnalysed} Countries</span>
               </div>
               <div className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] font-medium text-neutral-600 backdrop-blur-md">
@@ -152,7 +152,7 @@ export function GlobalOverviewPage() {
 
               {spotlightTab === 'overview' && (
                 <div className="mt-5 space-y-3">
-                  <p className="text-xs font-semibold text-teal-300">
+                  <p className="text-xs font-semibold text-emerald-800">
                     Global Education Intelligence Â· {summary.referenceYear}
                   </p>
                   <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
@@ -181,7 +181,7 @@ export function GlobalOverviewPage() {
 
               {spotlightTab === 'sdg12' && (
                 <div className="mt-5 space-y-3">
-                  <p className="text-xs font-semibold text-teal-300">
+                  <p className="text-xs font-semibold text-emerald-800">
                     SDG 12 Â· Responsible Consumption
                   </p>
                   <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
@@ -233,7 +233,7 @@ export function GlobalOverviewPage() {
             </h2>
             <Link
               to="/info/data-sources"
-              className="text-xs font-semibold text-teal-300 hover:underline"
+              className="text-xs font-semibold text-emerald-800 hover:underline"
             >
               Data Sources â†’
             </Link>
@@ -467,7 +467,7 @@ export function GlobalOverviewPage() {
         <div className="glass-black rounded-3xl p-5 text-neutral-950">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold tracking-tight">
-              Global <span className="text-teal-300">Pulse</span>
+              Global <span className="text-emerald-800">Pulse</span>
             </h2>
             <span className="rounded-full border border-neutral-200 bg-neutral-100 px-2.5 py-0.5 font-mono text-[10px] text-neutral-600">
               {summary.referenceYear}
@@ -496,7 +496,7 @@ export function GlobalOverviewPage() {
             </Link>
             <Link
               to="/sustainability/resources"
-              className="rounded-full border border-teal-400/20 bg-teal-500/15 px-2.5 py-1 text-[10px] font-semibold text-teal-300 hover:bg-teal-500/25"
+              className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800 hover:bg-emerald-100"
             >
               + SDG 12
             </Link>
@@ -508,7 +508,7 @@ export function GlobalOverviewPage() {
               <span className="text-[11px] font-semibold text-neutral-700">
                 Formal Education Share
               </span>
-              <span className="rounded-full bg-teal-500/25 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-200">
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-900">
                 5yr Trend
               </span>
             </div>
@@ -610,7 +610,7 @@ export function GlobalOverviewPage() {
                     }
                     className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
                       selectedCountry === item.iso3
-                        ? 'bg-teal-400 text-neutral-950 hover:bg-teal-300'
+                        ? 'bg-neutral-950 text-white hover:bg-neutral-800'
                         : 'bg-white text-neutral-950 hover:bg-neutral-200'
                     }`}
                   >
@@ -620,7 +620,7 @@ export function GlobalOverviewPage() {
               ))}
               <Link
                 to="/intelligence/priorities"
-                className="block pt-1 text-center text-xs font-semibold text-teal-300 hover:underline"
+                className="block pt-1 text-center text-xs font-semibold text-emerald-800 hover:underline"
               >
                 View All Priority Signals â†’
               </Link>
@@ -632,7 +632,7 @@ export function GlobalOverviewPage() {
                 className="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50/90 p-3 transition-colors hover:bg-neutral-100"
               >
                 <div className="flex items-center gap-2.5">
-                  <BrainCircuit className="h-4 w-4 text-teal-300" />
+                  <BrainCircuit className="h-4 w-4 text-emerald-800" />
                   <span className="font-semibold text-neutral-950">Colab ML Forecasts</span>
                 </div>
                 <ArrowRight className="h-3.5 w-3.5 text-neutral-500" />
@@ -642,7 +642,7 @@ export function GlobalOverviewPage() {
                 className="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50/90 p-3 transition-colors hover:bg-neutral-100"
               >
                 <div className="flex items-center gap-2.5">
-                  <Globe2 className="h-4 w-4 text-teal-300" />
+                  <Globe2 className="h-4 w-4 text-emerald-800" />
                   <span className="font-semibold text-neutral-950">Policy Recommendations</span>
                 </div>
                 <ArrowRight className="h-3.5 w-3.5 text-neutral-500" />
@@ -652,7 +652,7 @@ export function GlobalOverviewPage() {
                 className="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50/90 p-3 transition-colors hover:bg-neutral-100"
               >
                 <div className="flex items-center gap-2.5">
-                  <Recycle className="h-4 w-4 text-teal-300" />
+                  <Recycle className="h-4 w-4 text-emerald-800" />
                   <span className="font-semibold text-neutral-950">Reusable Textbooks</span>
                 </div>
                 <ArrowRight className="h-3.5 w-3.5 text-neutral-500" />
@@ -662,7 +662,7 @@ export function GlobalOverviewPage() {
                 className="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50/90 p-3 transition-colors hover:bg-neutral-100"
               >
                 <div className="flex items-center gap-2.5">
-                  <Leaf className="h-4 w-4 text-emerald-300" />
+                  <Leaf className="h-4 w-4 text-emerald-800" />
                   <span className="font-semibold text-neutral-950">SDG 12.8.1 Readiness</span>
                 </div>
                 <ArrowRight className="h-3.5 w-3.5 text-neutral-500" />
@@ -674,4 +674,5 @@ export function GlobalOverviewPage() {
     </div>
   );
 }
+
 

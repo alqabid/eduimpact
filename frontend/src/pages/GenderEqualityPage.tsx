@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -86,7 +86,7 @@ export function GenderEqualityPage() {
       render: (r) => (
         <div>
           <span className="font-semibold text-neutral-950">{r.countryName}</span>
-          <span className="ml-1.5 font-mono text-xs text-neutral-400">{r.iso3}</span>
+          <span className="ml-1.5 font-mono text-xs text-slate-600">{r.iso3}</span>
         </div>
       ),
     },
@@ -103,7 +103,7 @@ export function GenderEqualityPage() {
     },
     {
       key: 'primaryGap',
-      header: 'Primary Gap (F−M)',
+      header: 'Primary Gap (Fâˆ’M)',
       align: 'right',
       sortValue: (r) => r.primaryGenderGap,
       render: (r) => (
@@ -127,9 +127,9 @@ export function GenderEqualityPage() {
         <span
           className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${
             r.primaryGpi === null
-              ? 'bg-white/10 text-neutral-400'
+              ? 'bg-white/10 text-slate-600'
               : r.primaryGpi >= 0.97 && r.primaryGpi <= 1.03
-                ? 'bg-emerald-500/20 text-emerald-300'
+                ? 'bg-emerald-100 text-emerald-800'
                 : 'bg-amber-500/20 text-amber-200'
           }`}
         >
@@ -168,12 +168,12 @@ export function GenderEqualityPage() {
     <div>
       <PageHeader
         title="Gender Equality & Parity Analysis"
-        description="Evaluate gender gaps (Female − Male) and Gender Parity Index (Female ÷ Male) across primary, secondary, and tertiary education."
+        description="Evaluate gender gaps (Female âˆ’ Male) and Gender Parity Index (Female Ã· Male) across primary, secondary, and tertiary education."
         dataSourceType={meta?.dataSourceType ?? 'DEMO_SAMPLE'}
       />
 
       <InfoBanner tone="warning" title="Methodological Integrity: NER vs. GER">
-        <strong>Primary and Secondary Net Enrolment Rates (NER)</strong> measure age-specific participation (0–100%). <strong>Tertiary Gross Enrolment Ratio (GER)</strong> includes students of any age divided by the 5-year post-secondary cohort and can exceed 100%. These two metrics are displayed separately and never averaged together.
+        <strong>Primary and Secondary Net Enrolment Rates (NER)</strong> measure age-specific participation (0â€“100%). <strong>Tertiary Gross Enrolment Ratio (GER)</strong> includes students of any age divided by the 5-year post-secondary cohort and can exceed 100%. These two metrics are displayed separately and never averaged together.
       </InfoBanner>
 
       <MetricStrip
@@ -181,13 +181,13 @@ export function GenderEqualityPage() {
           {
             label: 'Primary GPI (Mean)',
             value: formatRatio(avgPrimaryGpi),
-            badge: 'F ÷ M',
-            subtext: 'Parity band: 0.97 – 1.03',
+            badge: 'F Ã· M',
+            subtext: 'Parity band: 0.97 â€“ 1.03',
           },
           {
             label: 'Primary Gender Gap',
             value: formatSignedPoints(avgPrimaryGap),
-            badge: 'F − M',
+            badge: 'F âˆ’ M',
             subtext: 'Negative indicates female under-enrolment',
           },
           {
@@ -200,7 +200,7 @@ export function GenderEqualityPage() {
             label: 'Tertiary GPI (Mean)',
             value: formatRatio(avgTertiaryGpi),
             badge: 'GER Ratio',
-            subtext: 'Gross ratio — isolated from NER',
+            subtext: 'Gross ratio â€” isolated from NER',
           },
         ]}
       />
@@ -208,7 +208,7 @@ export function GenderEqualityPage() {
       <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ChartContainer
           title="Gender Enrolment Comparison by Level"
-          subtitle={`${levelLabel} · Year ${selectedYear}`}
+          subtitle={`${levelLabel} Â· Year ${selectedYear}`}
           rightSlot={
             <div className="inline-flex rounded-full border border-white/15 bg-black/40 p-0.5 text-xs">
               {(['primary', 'secondary', 'tertiary'] as EducationLevel[]).map((lvl) => (
@@ -253,7 +253,7 @@ export function GenderEqualityPage() {
 
         <ChartContainer
           title="Historical Primary Gender Parity Index (GPI)"
-          subtitle="Longitudinal progression toward the 0.97–1.03 parity band"
+          subtitle="Longitudinal progression toward the 0.97â€“1.03 parity band"
           footerNote="GPI < 0.97 indicates female disadvantage; GPI > 1.03 indicates male disadvantage."
         >
           <div className="h-72 w-full">
@@ -296,3 +296,4 @@ export function GenderEqualityPage() {
     </div>
   );
 }
+

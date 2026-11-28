@@ -1,4 +1,4 @@
-import {
+﻿import {
   Bar,
   BarChart,
   CartesianGrid,
@@ -68,7 +68,7 @@ export function LearningQualityPage() {
       render: (r) => (
         <div>
           <span className="font-semibold text-neutral-950">{r.countryName}</span>
-          <span className="ml-1.5 font-mono text-xs text-neutral-400">{r.iso3}</span>
+          <span className="ml-1.5 font-mono text-xs text-slate-600">{r.iso3}</span>
         </div>
       ),
     },
@@ -84,7 +84,7 @@ export function LearningQualityPage() {
       align: 'right',
       sortValue: (r) => r.lays,
       render: (r) => (
-        <span className="font-semibold text-teal-300">{formatYears(r.lays)}</span>
+        <span className="font-semibold text-emerald-800">{formatYears(r.lays)}</span>
       ),
     },
     {
@@ -119,7 +119,7 @@ export function LearningQualityPage() {
       />
 
       <InfoBanner tone="teal" title="Attendance vs. Learning Outcomes">
-        <strong>School attendance and actual learning outcomes are distinct concepts.</strong> A country can achieve high primary enrolment (&gt;90%) while students only acquire 5–6 learning-adjusted years of schooling due to instructional quality gaps.
+        <strong>School attendance and actual learning outcomes are distinct concepts.</strong> A country can achieve high primary enrolment (&gt;90%) while students only acquire 5â€“6 learning-adjusted years of schooling due to instructional quality gaps.
       </InfoBanner>
 
       <MetricStrip
@@ -197,7 +197,7 @@ export function LearningQualityPage() {
                       <div className="rounded-xl border border-neutral-200 bg-white/95 p-2.5 text-xs text-neutral-950 shadow-lg">
                         <p className="font-semibold">{p.name}</p>
                         <p className="text-neutral-300">Primary NER: {p.enrolment.toFixed(1)}%</p>
-                        <p className="font-medium text-teal-300">LAYS: {p.lays.toFixed(1)} yrs</p>
+                        <p className="font-medium text-emerald-800">LAYS: {p.lays.toFixed(1)} yrs</p>
                       </div>
                     );
                   }}
@@ -243,7 +243,7 @@ export function LearningQualityPage() {
       <div className="mb-6">
         <ChartContainer
           title="Historical Trajectory: Expected Schooling vs. LAYS"
-          subtitle="Gap between total expected years and learning-adjusted years (2019–2023)"
+          subtitle="Gap between total expected years and learning-adjusted years (2019â€“2023)"
         >
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -289,3 +289,4 @@ export function LearningQualityPage() {
     </div>
   );
 }
+

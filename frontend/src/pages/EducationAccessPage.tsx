@@ -1,4 +1,4 @@
-import {
+﻿import {
   Bar,
   BarChart,
   CartesianGrid,
@@ -55,7 +55,7 @@ export function EducationAccessPage() {
       render: (r) => (
         <div>
           <span className="font-semibold text-neutral-950">{r.countryName}</span>
-          <span className="ml-1.5 font-mono text-xs text-neutral-400">{r.iso3}</span>
+          <span className="ml-1.5 font-mono text-xs text-slate-600">{r.iso3}</span>
         </div>
       ),
     },
@@ -95,7 +95,7 @@ export function EducationAccessPage() {
       sortValue: (r) => r.outOfSchoolRatePercent,
       render: (r) =>
         r.schoolAgePopulationDenominator !== null ? (
-          <span className="font-semibold text-teal-300">
+          <span className="font-semibold text-emerald-800">
             {formatPercent(r.outOfSchoolRatePercent)}
           </span>
         ) : (
@@ -162,7 +162,7 @@ export function EducationAccessPage() {
       <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ChartContainer
           title="Historical Out-of-School Population Trend"
-          subtitle="Reported headcounts by gender (2019–2023)"
+          subtitle="Reported headcounts by gender (2019â€“2023)"
         >
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -252,3 +252,4 @@ export function EducationAccessPage() {
     </div>
   );
 }
+
