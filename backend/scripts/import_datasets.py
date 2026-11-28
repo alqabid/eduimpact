@@ -1,9 +1,10 @@
-"""Idempotent CSV ingestion pipeline for PostgreSQL with full data lineage."""
+"""Idempotent, high-speed CSV ingestion pipeline for PostgreSQL with full data lineage."""
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from app.core.config import logger
@@ -26,8 +27,8 @@ INDICATOR_CATALOG = [
 ]
 
 COLUMN_TO_INDICATOR: Dict[str, Tuple[str, str, Optional[str], Optional[str]]] = {
-    "Share of population with no formal education, 1820-2020": ("no_formal_education_share", "basic_edu_share.csv", "total", None),
-    "Share of population with some formal education, 1820-2020": ("formal_education_share", "basic_edu_share.csv", "total", None),
+    "Share of population with no formal education, 1820-2020": ("no_formal_education_share", "basic_edu_share.csv", "total", "all"),
+    "Share of population with some formal education, 1820-2020": ("formal_education_share", "basic_edu_share.csv", "total", "all"),
     "Combined gross enrolment ratio for tertiary education, female": ("ger_tertiary_female", "gender_edu_gap.csv", "female", "tertiary"),
     "Combined gross enrolment ratio for tertiary education, male": ("ger_tertiary_male", "gender_edu_gap.csv", "male", "tertiary"),
     "Combined total net enrolment rate, secondary, male": ("ner_secondary_male", "gender_edu_gap.csv", "male", "secondary"),
@@ -89,13 +90,14 @@ def ingest_csv_file(
     csv_path: Path,
     indicators: Dict[str, Indicator],
     entity_cache: Dict[str, Entity],
+    batch_size: int = 1000,
 ) -> int:
     if not csv_path.is_file():
         logger.warning("Dataset not found, skipping: %s", csv_path)
         return 0
 
     df = pd.read_csv(csv_path).drop_duplicates(subset=["Entity", "Code", "Year"])
-    inserted = 0
+    payloads: List[Dict[str, Any]] = []
 
     for row in df.to_dict(orient="records"):
         ent_name = str(row["Entity"]).strip()
@@ -115,35 +117,49 @@ def ingest_csv_file(
             # Preserve missing values as None (SQL NULL) rather than 0
             clean_val = None if pd.isna(num_val) else float(num_val)
             ind = indicators[ind_code]
+            payloads.append(
+                {
+                    "entity_id": entity.id,
+                    "indicator_id": ind.id,
+                    "year": year_int,
+                    "value": clean_val,
+                    "source_dataset": src_file,
+                    "dimension": dim,
+                    "education_level": lvl,
+                }
+            )
 
+    db.flush()
+    dialect_name = db.bind.dialect.name if db.bind is not None else "sqlite"
+
+    if dialect_name == "postgresql":
+        for i in range(0, len(payloads), batch_size):
+            chunk = payloads[i : i + batch_size]
+            stmt = pg_insert(EducationObservation).values(chunk)
+            stmt = stmt.on_conflict_do_update(
+                constraint="uq_obs_entity_ind_year_dim_lvl",
+                set_={"value": stmt.excluded.value, "source_dataset": stmt.excluded.source_dataset},
+            )
+            db.execute(stmt)
+    else:
+        for item in payloads:
             existing_obs = db.scalar(
                 select(EducationObservation).where(
-                    EducationObservation.entity_id == entity.id,
-                    EducationObservation.indicator_id == ind.id,
-                    EducationObservation.year == year_int,
-                    EducationObservation.dimension == dim,
-                    EducationObservation.education_level == lvl,
+                    EducationObservation.entity_id == item["entity_id"],
+                    EducationObservation.indicator_id == item["indicator_id"],
+                    EducationObservation.year == item["year"],
+                    EducationObservation.dimension == item["dimension"],
+                    EducationObservation.education_level == item["education_level"],
                 )
             )
             if existing_obs:
-                existing_obs.value = clean_val
+                existing_obs.value = item["value"]
             else:
-                db.add(
-                    EducationObservation(
-                        entity_id=entity.id,
-                        indicator_id=ind.id,
-                        year=year_int,
-                        value=clean_val,
-                        source_dataset=src_file,
-                        dimension=dim,
-                        education_level=lvl,
-                    )
-                )
-                inserted += 1
+                db.add(EducationObservation(**item))
 
     db.commit()
-    logger.info("Ingested %d observations from %s", inserted, csv_path.name)
-    return inserted
+    logger.info("Ingested %d observations from %s", len(payloads), csv_path.name)
+    return len(payloads)
 
 
 def import_all_datasets(db: Session, raw_dir: Path) -> Dict[str, int]:
