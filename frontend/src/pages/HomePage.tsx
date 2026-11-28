@@ -13,7 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { EduImpactLogo } from '../components/common';
 
@@ -90,7 +90,7 @@ const CAROUSEL_SLIDES = [
 export function HomePage() {
   const [quickQuery, setQuickQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [slideOffset, setSlideOffset] = useState(0);
   const navigate = useNavigate();
 
   const handleQuickExplore = (e: React.FormEvent) => {
@@ -103,13 +103,16 @@ export function HomePage() {
     navigate(`/intelligence/priorities?search=${encodeURIComponent(q)}`);
   };
 
-  const scrollCarousel = (dir: 'prev' | 'next') => {
-    if (!carouselRef.current) return;
-    const width = carouselRef.current.clientWidth;
-    carouselRef.current.scrollBy({
-      left: dir === 'next' ? width * 0.72 : -width * 0.72,
-      behavior: 'smooth',
-    });
+  const visibleSlides = [0, 1, 2].map(
+    (idx) => CAROUSEL_SLIDES[(slideOffset + idx) % CAROUSEL_SLIDES.length]
+  );
+
+  const cycleSlides = (dir: 'prev' | 'next') => {
+    setSlideOffset((prev) =>
+      dir === 'next'
+        ? (prev + 1) % CAROUSEL_SLIDES.length
+        : (prev - 1 + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length
+    );
   };
 
   return (
@@ -333,85 +336,93 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Smooth Scroll-Snap Interactive Carousel Blending Into the Rest of the App */}
-        <section className="animate-fade-up stagger-3 mt-14">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-                • Guided Carousel
-              </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950">
-                From Diagnosis to Resource Plan
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollCarousel('prev')}
-                aria-label="Previous slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollCarousel('next')}
-                aria-label="Next slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <Link
-                to="/overview"
-                className="ml-2 inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
-              >
-                Explore Cockpit <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+        {/* Staggered Soft-Fade Editorial Showcase Matching Uploaded Reference */}
+        <section className="animate-fade-up stagger-3 mt-20">
+          <div className="mx-auto mb-12 max-w-xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+              From Diagnosis to{' '}
+              <span className="block sm:inline">Resource Plan!</span>
+            </h2>
+            <p className="mt-2.5 text-sm text-slate-600">
+              Transformative education &amp; SDG 12 insights across every stage of the workflow
+            </p>
           </div>
 
-          <div className="relative">
-            <div
-              ref={carouselRef}
-              className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {CAROUSEL_SLIDES.map((card) => (
+          <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-3">
+            {visibleSlides.map((card, index) => {
+              const isCenter = index === 1;
+              return (
                 <Link
                   key={card.title}
                   to={card.to}
-                  className="bento-card group min-w-[290px] flex-1 snap-start overflow-hidden sm:min-w-[330px]"
+                  className={`group overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-15px_rgba(15,23,42,0.14)] ${
+                    isCenter ? 'md:-translate-y-5' : ''
+                  }`}
                 >
-                  <div className="h-48 overflow-hidden">
+                  {/* Top natural photograph dissolving smoothly into pure white */}
+                  <div className={`relative overflow-hidden ${isCenter ? 'h-60' : 'h-52'}`}>
                     <img
                       src={card.image}
                       alt={card.title}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/85 to-transparent"
+                    />
                   </div>
-                  <div className="p-6">
-                    <span className="text-[11px] font-bold tracking-wider text-emerald-900 uppercase">
-                      {card.tag}
+
+                  {/* Clean white editorial body */}
+                  <div className="relative z-10 -mt-3 px-6 pb-6">
+                    <span className="text-lg font-extrabold tracking-tight text-slate-950">
+                      {card.tag.split('·')[0].trim()}
                     </span>
-                    <h3 className="mt-1.5 text-lg font-bold tracking-tight text-slate-950">
+                    <h3 className="mt-1 text-base font-bold tracking-tight text-slate-950">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                       {card.description}
                     </p>
-                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-950">
-                      {card.cta}
-                      <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                    </div>
+                    <p className="mt-5 text-right text-xs font-medium text-slate-500 transition group-hover:text-slate-950">
+                      — {card.cta}
+                    </p>
                   </div>
                 </Link>
+              );
+            })}
+          </div>
+
+          {/* Minimal centered carousel controls */}
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => cycleSlides('prev')}
+              aria-label="Previous slide"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <div className="flex items-center gap-1.5">
+              {CAROUSEL_SLIDES.map((s, idx) => (
+                <button
+                  key={s.tag}
+                  type="button"
+                  onClick={() => setSlideOffset(idx)}
+                  aria-label={`Show ${s.title}`}
+                  className={`h-2 rounded-full transition-all ${
+                    slideOffset === idx ? 'w-6 bg-slate-950' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                  }`}
+                />
               ))}
             </div>
-            {/* Soft right-edge fade hinting horizontal scroll */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-0 bottom-4 hidden w-12 bg-gradient-to-l from-[#FAFAFC] to-transparent md:block"
-            />
+            <button
+              type="button"
+              onClick={() => cycleSlides('next')}
+              aria-label="Next slide"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </section>
 
