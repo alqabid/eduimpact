@@ -162,14 +162,14 @@ export function LearningQualityPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 15, right: 20, bottom: 15, left: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.09)" />
                 <XAxis
                   type="number"
                   dataKey="enrolment"
                   name="Primary NER"
                   domain={[55, 100]}
                   unit="%"
-                  tick={{ fontSize: 11, fill: '#D4D4D4' }}
+                  tick={{ fontSize: 11, fill: '#475569' }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -179,7 +179,7 @@ export function LearningQualityPage() {
                   name="LAYS"
                   domain={[3, 13]}
                   unit="y"
-                  tick={{ fontSize: 11, fill: '#A3A3A3' }}
+                  tick={{ fontSize: 11, fill: '#475569' }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -202,7 +202,7 @@ export function LearningQualityPage() {
                     );
                   }}
                 />
-                <Scatter name="Countries" data={scatterData} fill="#2DD4BF" />
+                <Scatter name="Countries" data={scatterData} fill="#047857" />
               </ScatterChart>
             </ResponsiveContainer>
           </div>
@@ -219,21 +219,21 @@ export function LearningQualityPage() {
                 layout="vertical"
                 margin={{ top: 5, right: 20, left: 20, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" horizontal={false} />
-                <XAxis type="number" domain={[0, 14]} unit="y" tick={{ fontSize: 11, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.09)" horizontal={false} />
+                <XAxis type="number" domain={[0, 14]} unit="y" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
                 <YAxis
                   type="category"
                   dataKey="region"
                   width={145}
-                  tick={{ fontSize: 11, fill: '#E5E5E5' }}
+                  tick={{ fontSize: 11, fill: '#475569' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   formatter={(value) => [formatYears(Number(value)), 'Regional Mean LAYS']}
-                  contentStyle={{ backgroundColor: '#121315', borderColor: 'rgba(255,255,255,0.18)', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                  contentStyle={{ backgroundColor: 'rgba(255,255,255,0.97)', borderColor: 'rgba(15,23,42,0.12)', borderRadius: 10, fontSize: 12, color: '#0F172A' }}
                 />
-                <Bar dataKey="averageLays" fill="#FFFFFF" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="averageLays" fill="#0F172A" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -248,19 +248,19 @@ export function LearningQualityPage() {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data.trends} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-                <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#D4D4D4' }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 15]} unit="y" tick={{ fontSize: 11, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.09)" />
+                <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#475569' }} axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 15]} unit="y" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(value) => [formatYears(Number(value))]}
-                  contentStyle={{ backgroundColor: '#121315', borderColor: 'rgba(255,255,255,0.18)', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                  contentStyle={{ backgroundColor: 'rgba(255,255,255,0.97)', borderColor: 'rgba(15,23,42,0.12)', borderRadius: 10, fontSize: 12, color: '#0F172A' }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12, color: '#E5E5E5' }} />
                 <Line
                   type="monotone"
                   dataKey="expectedYears"
                   name="Expected Years of Schooling"
-                  stroke="#FFFFFF"
+                  stroke="#0F172A"
                   strokeWidth={2}
                   dot={{ r: 3, fill: '#FFFFFF' }}
                 />
@@ -268,7 +268,7 @@ export function LearningQualityPage() {
                   type="monotone"
                   dataKey="lays"
                   name="Learning-Adjusted Years (LAYS)"
-                  stroke="#2DD4BF"
+                  stroke="#047857"
                   strokeWidth={2.5}
                   dot={{ r: 3.5, fill: '#2DD4BF' }}
                 />
@@ -289,4 +289,5 @@ export function LearningQualityPage() {
     </div>
   );
 }
+
 

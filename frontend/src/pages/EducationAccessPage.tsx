@@ -2,9 +2,12 @@
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   Legend,
   Line,
   LineChart,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -167,24 +170,24 @@ export function EducationAccessPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data.trends} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-                <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#D4D4D4' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.09)" />
+                <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#475569' }} axisLine={false} tickLine={false} />
                 <YAxis
                   tickFormatter={(v) => formatCount(v, true)}
-                  tick={{ fontSize: 11, fill: '#A3A3A3' }}
+                  tick={{ fontSize: 11, fill: '#475569' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   formatter={(value) => [formatCount(Number(value))]}
-                  contentStyle={{ backgroundColor: '#121315', borderColor: 'rgba(255,255,255,0.18)', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                  contentStyle={{ backgroundColor: 'rgba(255,255,255,0.97)', borderColor: 'rgba(15,23,42,0.12)', borderRadius: 10, fontSize: 12, color: '#0F172A' }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12, color: '#E5E5E5' }} />
                 <Line
                   type="monotone"
                   dataKey="totalCount"
                   name="Total (Count)"
-                  stroke="#FFFFFF"
+                  stroke="#0F172A"
                   strokeWidth={2.5}
                   dot={{ r: 3.5, fill: '#FFFFFF' }}
                 />
@@ -192,7 +195,7 @@ export function EducationAccessPage() {
                   type="monotone"
                   dataKey="femaleCount"
                   name="Female (Count)"
-                  stroke="#2DD4BF"
+                  stroke="#047857"
                   strokeWidth={2}
                   dot={{ r: 3, fill: '#2DD4BF' }}
                 />
@@ -200,10 +203,10 @@ export function EducationAccessPage() {
                   type="monotone"
                   dataKey="maleCount"
                   name="Male (Count)"
-                  stroke="#A3A3A3"
+                  stroke="#64748B"
                   strokeWidth={2}
                   strokeDasharray="4 4"
-                  dot={{ r: 3, fill: '#A3A3A3' }}
+                  dot={{ r: 3, fill: '#475569' }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -217,26 +220,73 @@ export function EducationAccessPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={topCountries} margin={{ top: 10, right: 16, left: 10, bottom: 15 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" vertical={false} />
-                <XAxis dataKey="iso3" tick={{ fontSize: 11, fill: '#D4D4D4' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.09)" vertical={false} />
+                <XAxis dataKey="iso3" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
                 <YAxis
                   tickFormatter={(v) => formatCount(v, true)}
-                  tick={{ fontSize: 11, fill: '#A3A3A3' }}
+                  tick={{ fontSize: 11, fill: '#475569' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   formatter={(value) => [formatCount(Number(value))]}
-                  contentStyle={{ backgroundColor: '#121315', borderColor: 'rgba(255,255,255,0.18)', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                  contentStyle={{ backgroundColor: 'rgba(255,255,255,0.97)', borderColor: 'rgba(15,23,42,0.12)', borderRadius: 10, fontSize: 12, color: '#0F172A' }}
                 />
-                <Legend wrapperStyle={{ fontSize: 12, color: '#E5E5E5' }} />
-                <Bar dataKey="femaleCount" name="Female (Count)" stackId="a" fill="#2DD4BF" />
-                <Bar dataKey="maleCount" name="Male (Count)" stackId="a" fill="#FFFFFF" radius={[4, 4, 0, 0]} />
+                <Legend wrapperStyle={{ fontSize: 12, color: '#334155' }} />
+                <Bar dataKey="femaleCount" name="Female (Count)" stackId="a" fill="#065F46" />
+                <Bar dataKey="maleCount" name="Male (Count)" stackId="a" fill="#0F172A" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </ChartContainer>
       </div>
+
+      <ChartContainer
+        title="Out-of-School Population Share by Gender"
+        subtitle={`Aggregate share across reported countries (${selectedYear})`}
+      >
+        <div className="h-64 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={[
+                  {
+                    name: 'Female Out-of-School',
+                    value: data.records.reduce((s, r) => s + (r.femaleCount ?? 0), 0),
+                    fill: '#065F46',
+                  },
+                  {
+                    name: 'Male Out-of-School',
+                    value: data.records.reduce((s, r) => s + (r.maleCount ?? 0), 0),
+                    fill: '#0F172A',
+                  },
+                ].filter((d) => d.value > 0)}
+                dataKey="value"
+                nameKey="name"
+                cx="50%"
+                cy="48%"
+                innerRadius={52}
+                outerRadius={84}
+                paddingAngle={3}
+              >
+                <Cell fill="#065F46" />
+                <Cell fill="#0F172A" />
+              </Pie>
+              <Tooltip
+                formatter={(value) => [formatCount(Number(value))]}
+                contentStyle={{
+                  backgroundColor: 'rgba(255,255,255,0.97)',
+                  borderColor: 'rgba(15,23,42,0.12)',
+                  borderRadius: 10,
+                  fontSize: 12,
+                  color: '#0F172A',
+                }}
+              />
+              <Legend wrapperStyle={{ fontSize: 12, color: '#334155' }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+      </ChartContainer>
 
       <ChartContainer
         title="Country-Level Out-of-School Breakdown"
@@ -252,4 +302,5 @@ export function EducationAccessPage() {
     </div>
   );
 }
+
 

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import {
-  Bar,
-  BarChart,
   CartesianGrid,
   Cell,
+  Legend,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Scatter,
   ScatterChart,
@@ -29,12 +30,12 @@ import type { CountryInterventionProfile, FailureArchetype } from '../types';
 import { formatCount } from '../utils/formatters';
 
 const ARCHETYPE_COLORS: Record<FailureArchetype, string> = {
-  ACCESS_GAP: '#f43f5e',
-  RETENTION_LEAK: '#f59e0b',
-  QUALITY_TRAP: '#38bdf8',
-  GENDER_BARRIER: '#a78bfa',
-  READY_TO_SCALE: '#34d399',
-  INSUFFICIENT_DATA: '#737373',
+  ACCESS_GAP: '#9F1239',
+  RETENTION_LEAK: '#B45309',
+  QUALITY_TRAP: '#1D4ED8',
+  GENDER_BARRIER: '#6D28D9',
+  READY_TO_SCALE: '#065F46',
+  INSUFFICIENT_DATA: '#64748B',
 };
 
 const ARCHETYPE_BADGE: Record<FailureArchetype, string> = {
@@ -315,39 +316,43 @@ export function WhereToActPage() {
             </ChartContainer>
 
             <ChartContainer
-              title="Bottleneck Distribution Across Analysed Countries"
+              title="Bottleneck Share Across Analysed Countries"
               subtitle="Different bottlenecks require different SDG 12 interventions to avoid wasted spending."
             >
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={archetypeBars} margin={{ top: 12, right: 16, bottom: 12, left: 0 }}>
-                    <CartesianGrid stroke="rgba(15,23,42,0.08)" vertical={false} />
-                    <XAxis
-                      dataKey="label"
-                      tick={{ fill: '#475569', fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <YAxis
-                      tick={{ fill: '#64748b', fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
+                  <PieChart>
+                    <Pie
+                      data={archetypeBars.filter((b) => b.count > 0)}
+                      dataKey="count"
+                      nameKey="label"
+                      cx="50%"
+                      cy="48%"
+                      innerRadius={56}
+                      outerRadius={92}
+                      paddingAngle={3}
+                    >
+                      {archetypeBars
+                        .filter((b) => b.count > 0)
+                        .map((b) => (
+                          <Cell key={b.archetype} fill={b.fill} />
+                        ))}
+                    </Pie>
                     <Tooltip
+                      formatter={(val: unknown, name: unknown) => [
+                        `${String(val ?? 0)} countries`,
+                        String(name ?? ''),
+                      ]}
                       contentStyle={{
-                        backgroundColor: 'rgba(255,255,255,0.96)',
-                        border: '1px solid rgba(15,23,42,0.1)',
+                        backgroundColor: 'rgba(255,255,255,0.97)',
+                        border: '1px solid rgba(15,23,42,0.12)',
                         borderRadius: '12px',
                         color: '#0f172a',
                         fontSize: '12px',
                       }}
                     />
-                    <Bar dataKey="count" name="Countries" radius={[8, 8, 0, 0]}>
-                      {archetypeBars.map((b) => (
-                        <Cell key={b.archetype} fill={b.fill} />
-                      ))}
-                    </Bar>
-                  </BarChart>
+                    <Legend wrapperStyle={{ fontSize: '12px', color: '#334155' }} />
+                  </PieChart>
                 </ResponsiveContainer>
               </div>
             </ChartContainer>

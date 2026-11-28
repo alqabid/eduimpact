@@ -83,8 +83,8 @@ export function GlobalOverviewPage() {
               <div className="h-22 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.laysComparison.slice(0, 8)}>
-                    <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
-                    <XAxis dataKey="iso3" tick={{ fontSize: 10, fill: '#E5E5E5' }} axisLine={false} tickLine={false} />
+                    <CartesianGrid stroke="rgba(15,23,42,0.08)" vertical={false} />
+                    <XAxis dataKey="iso3" tick={{ fontSize: 10, fill: '#475569' }} axisLine={false} tickLine={false} />
                     <YAxis hide domain={[0, 14]} />
                     <Tooltip
                       formatter={(v) => [formatYears(Number(v)), 'LAYS']}
@@ -93,10 +93,10 @@ export function GlobalOverviewPage() {
                         borderColor: '#404040',
                         borderRadius: 10,
                         fontSize: 11,
-                        color: '#fff',
+                        color: '#0F172A',
                       }}
                     />
-                    <Bar dataKey="lays" fill="#FFFFFF" radius={[5, 5, 0, 0]} />
+                    <Bar dataKey="lays" fill="#0F172A" radius={[5, 5, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -275,25 +275,25 @@ export function GlobalOverviewPage() {
                   <div className="h-24 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={data.regionalOutOfSchool.slice(0, 4)} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" vertical={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                         <XAxis
                           dataKey="region"
                           tickFormatter={(v: string) => v.split(' ')[0]}
-                          tick={{ fontSize: 10, fill: '#D4D4D4' }}
+                          tick={{ fontSize: 10, fill: '#475569' }}
                           axisLine={false}
                           tickLine={false}
                         />
                         <Tooltip
                           formatter={(v) => [formatCount(Number(v), true), 'Headcount']}
                           contentStyle={{
-                            backgroundColor: '#121315',
-                            borderColor: 'rgba(255,255,255,0.18)',
+                            backgroundColor: 'rgba(255,255,255,0.97)',
+                            borderColor: 'rgba(15,23,42,0.12)',
                             borderRadius: 10,
                             fontSize: 11,
-                            color: '#fff',
+                            color: '#0F172A',
                           }}
                         />
-                        <Bar dataKey="totalCount" fill="#FFFFFF" radius={[5, 5, 0, 0]} />
+                        <Bar dataKey="totalCount" fill="#0F172A" radius={[5, 5, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -341,11 +341,11 @@ export function GlobalOverviewPage() {
                   <div className="h-24 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={data.genderOverview} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" vertical={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                         <XAxis
                           dataKey="level"
                           tickFormatter={(v: string) => v.split(' ')[0]}
-                          tick={{ fontSize: 10, fill: '#D4D4D4' }}
+                          tick={{ fontSize: 10, fill: '#475569' }}
                           axisLine={false}
                           tickLine={false}
                         />
@@ -353,15 +353,15 @@ export function GlobalOverviewPage() {
                         <Tooltip
                           formatter={(v) => [`${Number(v).toFixed(1)}%`]}
                           contentStyle={{
-                            backgroundColor: '#121315',
-                            borderColor: 'rgba(255,255,255,0.18)',
+                            backgroundColor: 'rgba(255,255,255,0.97)',
+                            borderColor: 'rgba(15,23,42,0.12)',
                             borderRadius: 10,
                             fontSize: 11,
-                            color: '#fff',
+                            color: '#0F172A',
                           }}
                         />
-                        <Bar dataKey="female" name="Female %" fill="#2DD4BF" radius={[5, 5, 0, 0]} />
-                        <Bar dataKey="male" name="Male %" fill="#FFFFFF" radius={[5, 5, 0, 0]} />
+                        <Bar dataKey="female" name="Female %" fill="#047857" radius={[5, 5, 0, 0]} />
+                        <Bar dataKey="male" name="Male %" fill="#0F172A" radius={[5, 5, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -409,10 +409,10 @@ export function GlobalOverviewPage() {
                   <div className="h-24 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={data.formalEducationTrends} margin={{ top: 6, right: 8, left: 8, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" vertical={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                         <XAxis
                           dataKey="year"
-                          tick={{ fontSize: 10, fill: '#D4D4D4' }}
+                          tick={{ fontSize: 10, fill: '#475569' }}
                           axisLine={false}
                           tickLine={false}
                         />
@@ -420,17 +420,17 @@ export function GlobalOverviewPage() {
                         <Tooltip
                           formatter={(v) => [`${Number(v).toFixed(1)}%`, 'Formal Share']}
                           contentStyle={{
-                            backgroundColor: '#121315',
-                            borderColor: 'rgba(255,255,255,0.18)',
+                            backgroundColor: 'rgba(255,255,255,0.97)',
+                            borderColor: 'rgba(15,23,42,0.12)',
                             borderRadius: 10,
                             fontSize: 11,
-                            color: '#fff',
+                            color: '#0F172A',
                           }}
                         />
                         <Line
                           type="monotone"
                           dataKey="formalSharePercent"
-                          stroke="#FFFFFF"
+                          stroke="#0F172A"
                           strokeWidth={2.5}
                           dot={{ r: 3.5, fill: '#2DD4BF', strokeWidth: 0 }}
                           activeDot={{ r: 5 }}
@@ -518,7 +518,7 @@ export function GlobalOverviewPage() {
             <div className="mt-3 h-20 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.formalEducationTrends} margin={{ top: 5, right: 6, left: 6, bottom: 0 }}>
-                  <XAxis dataKey="year" tick={{ fontSize: 10, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
+                  <XAxis dataKey="year" tick={{ fontSize: 10, fill: '#475569' }} axisLine={false} tickLine={false} />
                   <YAxis hide domain={['dataMin - 2', 'dataMax + 2']} />
                   <Tooltip
                     formatter={(v) => [`${Number(v).toFixed(1)}%`, 'Formal Share']}
@@ -527,13 +527,13 @@ export function GlobalOverviewPage() {
                       borderColor: '#404040',
                       borderRadius: 10,
                       fontSize: 11,
-                      color: '#fff',
+                      color: '#0F172A',
                     }}
                   />
                   <Line
                     type="monotone"
                     dataKey="formalSharePercent"
-                    stroke="#FFFFFF"
+                    stroke="#0F172A"
                     strokeWidth={2.5}
                     dot={{ r: 3.5, fill: '#2DD4BF', strokeWidth: 0 }}
                     activeDot={{ r: 5 }}
@@ -674,5 +674,6 @@ export function GlobalOverviewPage() {
     </div>
   );
 }
+
 
 

@@ -236,16 +236,16 @@ export function GenderEqualityPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartRecords} margin={{ top: 10, right: 16, left: 0, bottom: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" vertical={false} />
-                <XAxis dataKey="iso3" tick={{ fontSize: 11, fill: '#D4D4D4' }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 11, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.09)" vertical={false} />
+                <XAxis dataKey="iso3" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(value) => [`${Number(value).toFixed(1)}%`]}
-                  contentStyle={{ backgroundColor: '#121315', borderColor: 'rgba(255,255,255,0.18)', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                  contentStyle={{ backgroundColor: 'rgba(255,255,255,0.97)', borderColor: 'rgba(15,23,42,0.12)', borderRadius: 10, fontSize: 12, color: '#0F172A' }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12, color: '#E5E5E5' }} />
-                <Bar dataKey="female" name="Female (%)" fill="#2DD4BF" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="male" name="Male (%)" fill="#FFFFFF" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="female" name="Female (%)" fill="#047857" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="male" name="Male (%)" fill="#0F172A" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -259,19 +259,19 @@ export function GenderEqualityPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data.trends} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-                <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#D4D4D4' }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0.8, 1.1]} tick={{ fontSize: 11, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.09)" />
+                <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#475569' }} axisLine={false} tickLine={false} />
+                <YAxis domain={[0.8, 1.1]} tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(value) => [formatRatio(Number(value)), 'Primary GPI']}
-                  contentStyle={{ backgroundColor: '#121315', borderColor: 'rgba(255,255,255,0.18)', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                  contentStyle={{ backgroundColor: 'rgba(255,255,255,0.97)', borderColor: 'rgba(15,23,42,0.12)', borderRadius: 10, fontSize: 12, color: '#0F172A' }}
                 />
-                <ReferenceLine y={1.0} stroke="#34D399" strokeDasharray="4 4" label={{ value: 'Parity (1.00)', position: 'insideTopRight', fontSize: 11, fill: '#34D399' }} />
+                <ReferenceLine y={1.0} stroke="#065F46" strokeDasharray="4 4" label={{ value: 'Parity (1.00)', position: 'insideTopRight', fontSize: 11, fill: '#065F46' }} />
                 <Line
                   type="monotone"
                   dataKey="primaryGpi"
                   name="Primary GPI"
-                  stroke="#2DD4BF"
+                  stroke="#047857"
                   strokeWidth={2.5}
                   dot={{ r: 4, fill: '#2DD4BF' }}
                 />
@@ -296,4 +296,5 @@ export function GenderEqualityPage() {
     </div>
   );
 }
+
 
