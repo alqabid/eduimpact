@@ -1,0 +1,21 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment Variables & Secrets
+.env
+*.env.local
+
+# Build Outputs
+frontend/dist/
+frontend/dist-ssr/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+*.log

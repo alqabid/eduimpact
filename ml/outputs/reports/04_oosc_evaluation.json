@@ -1,0 +1,50 @@
+{
+  "model_key": "out_of_school_forecast",
+  "train_rows": 815,
+  "test_rows": 766,
+  "training_cutoff_year": 2009,
+  "test_years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "selected_algorithm": "Linear Regression",
+  "metrics_comparison": {
+    "Persistence Baseline (lag_1)": {
+      "mae": 32443.83,
+      "rmse": 103534.21,
+      "r2": 0.9893
+    },
+    "Linear Regression": {
+      "mae": 35979.28,
+      "rmse": 105934.04,
+      "r2": 0.9888
+    },
+    "Random Forest": {
+      "mae": 43514.84,
+      "rmse": 149725.7,
+      "r2": 0.9776
+    },
+    "Gradient Boosting": {
+      "mae": 41993.99,
+      "rmse": 149989.54,
+      "r2": 0.9775
+    }
+  },
+  "best_metrics": {
+    "mae": 35979.28,
+    "rmse": 105934.04,
+    "r2": 0.9888
+  },
+  "features": [
+    "Year",
+    "oosc_lag_1"
+  ]
+}

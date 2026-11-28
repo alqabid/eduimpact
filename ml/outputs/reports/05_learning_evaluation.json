@@ -1,0 +1,43 @@
+{
+  "model_key": "learning_outcome_experimental",
+  "common_lays_gender_rows": 465,
+  "complete_6_feature_rows": 96,
+  "complete_4_ner_feature_rows": 116,
+  "train_rows": 86,
+  "test_rows": 30,
+  "selected_algorithm": "Linear Regression",
+  "metrics_comparison": {
+    "Mean Baseline": {
+      "mae": 2.558,
+      "rmse": 2.871,
+      "r2": -0.093
+    },
+    "Linear Regression": {
+      "mae": 0.751,
+      "rmse": 0.871,
+      "r2": 0.8993
+    },
+    "Random Forest": {
+      "mae": 0.817,
+      "rmse": 1.016,
+      "r2": 0.8631
+    },
+    "Gradient Boosting": {
+      "mae": 0.875,
+      "rmse": 1.026,
+      "r2": 0.8605
+    }
+  },
+  "best_metrics": {
+    "mae": 0.751,
+    "rmse": 0.871,
+    "r2": 0.8993
+  },
+  "validated_for_export": true,
+  "features": [
+    "ner_primary_female",
+    "ner_primary_male",
+    "ner_secondary_female",
+    "ner_secondary_male"
+  ]
+}

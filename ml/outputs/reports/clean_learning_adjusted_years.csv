@@ -1,0 +1,638 @@
+Entity,Code,Year,lays,entity_type
+Afghanistan,AFG,2017,4.87,country
+Afghanistan,AFG,2018,4.9497876,country
+Afghanistan,AFG,2020,5.0528383,country
+Africa,,2017,4.931378,region
+Africa,,2018,5.1239038,region
+Africa,,2020,5.12062,region
+Albania,ALB,2010,7.3824778,country
+Albania,ALB,2017,8.92,country
+Albania,ALB,2018,8.851396,country
+Albania,ALB,2020,8.953018,country
+Algeria,DZA,2010,7.2022004,country
+Algeria,DZA,2017,6.84,country
+Algeria,DZA,2018,7.0480285,country
+Algeria,DZA,2020,7.0915527,country
+Angola,AGO,2017,4.11,country
+Angola,AGO,2018,4.2349777,country
+Angola,AGO,2020,4.2349777,country
+Antigua and Barbuda,ATG,2018,8.093484,country
+Antigua and Barbuda,ATG,2020,8.444422,country
+Argentina,ARG,2010,8.238216,country
+Argentina,ARG,2017,8.87,country
+Argentina,ARG,2018,8.739134,country
+Argentina,ARG,2020,8.41131,country
+Armenia,ARM,2017,7.86,country
+Armenia,ARM,2018,8.07041,country
+Armenia,ARM,2020,7.994621,country
+Asia,,2017,7.8252707,region
+Asia,,2018,8.02626,region
+Asia,,2020,8.04233,region
+Australia,AUS,2010,11.056325,country
+Australia,AUS,2017,11.55,country
+Australia,AUS,2018,11.40922,country
+Australia,AUS,2020,11.222505,country
+Austria,AUT,2010,10.845024,country
+Austria,AUT,2017,11.67,country
+Austria,AUT,2018,11.275588,country
+Austria,AUT,2020,10.906205,country
+Azerbaijan,AZE,2010,6.878968,country
+Azerbaijan,AZE,2017,8.75,country
+Azerbaijan,AZE,2018,9.373489,country
+Azerbaijan,AZE,2020,8.281513,country
+Bahrain,BHR,2010,8.422845,country
+Bahrain,BHR,2017,9.6,country
+Bahrain,BHR,2018,9.518841,country
+Bahrain,BHR,2020,9.286839,country
+Bangladesh,BGD,2017,6.5,country
+Bangladesh,BGD,2018,5.9978147,country
+Bangladesh,BGD,2020,5.989421,country
+Belarus,BLR,2020,10.784273,country
+Belgium,BEL,2010,11.161227,country
+Belgium,BEL,2017,11.14,country
+Belgium,BEL,2018,11.240353,country
+Belgium,BEL,2020,11.183289,country
+Benin,BEN,2010,4.9740124,country
+Benin,BEN,2017,5.73,country
+Benin,BEN,2018,5.64372,country
+Benin,BEN,2020,5.6664166,country
+Bhutan,BTN,2020,6.3267903,country
+Bosnia and Herzegovina,BIH,2017,8.64,country
+Bosnia and Herzegovina,BIH,2018,8.638537,country
+Bosnia and Herzegovina,BIH,2020,7.801883,country
+Botswana,BWA,2010,5.109524,country
+Botswana,BWA,2017,5.27,country
+Botswana,BWA,2018,5.074523,country
+Botswana,BWA,2020,5.0830455,country
+Brazil,BRA,2010,7.648079,country
+Brazil,BRA,2017,7.63,country
+Brazil,BRA,2018,7.774814,country
+Brazil,BRA,2020,7.8728395,country
+Brunei,BRN,2020,9.218924,country
+Bulgaria,BGR,2010,9.222812,country
+Bulgaria,BGR,2017,10.29,country
+Bulgaria,BGR,2018,9.80042,country
+Bulgaria,BGR,2020,8.687309,country
+Burkina Faso,BFA,2010,3.1555173,country
+Burkina Faso,BFA,2017,4.2,country
+Burkina Faso,BFA,2018,4.3516855,country
+Burkina Faso,BFA,2020,4.5330615,country
+Burundi,BDI,2010,4.3617525,country
+Burundi,BDI,2017,5.08,country
+Burundi,BDI,2018,5.3796825,country
+Burundi,BDI,2020,5.1646743,country
+Cambodia,KHM,2017,6.9,country
+Cambodia,KHM,2018,6.8543167,country
+Cambodia,KHM,2020,6.8439803,country
+Cameroon,CMR,2010,5.451394,country
+Cameroon,CMR,2017,5.5,country
+Cameroon,CMR,2018,5.2889247,country
+Cameroon,CMR,2020,5.2868743,country
+Canada,CAN,2010,11.427462,country
+Canada,CAN,2017,11.74,country
+Canada,CAN,2018,11.784588,country
+Canada,CAN,2020,11.724046,country
+Central African Republic,CAF,2020,2.6961548,aggregate
+Chad,TCD,2010,2.7752626,country
+Chad,TCD,2017,2.64,country
+Chad,TCD,2018,2.872748,country
+Chad,TCD,2020,2.830429,country
+Chile,CHL,2010,9.021066,country
+Chile,CHL,2017,9.57,country
+Chile,CHL,2018,9.688812,country
+Chile,CHL,2020,9.40743,country
+China,CHN,2017,9.67,country
+China,CHN,2018,9.171392,country
+China,CHN,2020,9.270027,country
+Colombia,COL,2010,8.228467,country
+Colombia,COL,2017,8.46,country
+Colombia,COL,2018,8.520751,country
+Colombia,COL,2020,8.622162,country
+Comoros,COM,2017,5.3,country
+Comoros,COM,2018,5.0643597,country
+Comoros,COM,2020,5.12939,country
+Congo,COG,2010,5.595566,country
+Congo,COG,2017,5.22,country
+Congo,COG,2018,5.2851167,country
+Congo,COG,2020,5.2851167,country
+Costa Rica,CRI,2010,8.448671,country
+Costa Rica,CRI,2017,8.58,country
+Costa Rica,CRI,2018,8.500433,country
+Costa Rica,CRI,2020,8.993311,country
+Cote d'Ivoire,CIV,2010,3.0248766,country
+Cote d'Ivoire,CIV,2017,4.21,country
+Cote d'Ivoire,CIV,2018,4.55083,country
+Cote d'Ivoire,CIV,2020,4.811591,country
+Croatia,HRV,2010,10.321753,country
+Croatia,HRV,2017,10.75,country
+Croatia,HRV,2018,10.809689,country
+Croatia,HRV,2020,10.446162,country
+Cyprus,CYP,2010,9.809347,country
+Cyprus,CYP,2017,10.87,country
+Cyprus,CYP,2018,10.91709,country
+Cyprus,CYP,2020,10.91709,country
+Czechia,CZE,2010,10.843941,country
+Czechia,CZE,2017,11.65,country
+Czechia,CZE,2018,11.33578,country
+Czechia,CZE,2020,11.116524,country
+Democratic Republic of Congo,COD,2017,4.67,country
+Democratic Republic of Congo,COD,2018,4.5322757,country
+Democratic Republic of Congo,COD,2020,4.5322757,country
+Denmark,DNK,2010,11.091454,country
+Denmark,DNK,2017,11.42,country
+Denmark,DNK,2018,11.37422,country
+Denmark,DNK,2020,11.098828,country
+Dominica,DMA,2018,8.159858,country
+Dominica,DMA,2020,8.008872,country
+Dominican Republic,DOM,2017,6.33,country
+Dominican Republic,DOM,2018,6.6819587,country
+Dominican Republic,DOM,2020,6.558533,country
+East Timor,TLS,2010,5.5983944,country
+East Timor,TLS,2017,5.86,country
+East Timor,TLS,2018,6.2931814,country
+East Timor,TLS,2020,6.292721,country
+Ecuador,ECU,2010,7.336009,country
+Ecuador,ECU,2017,8.86,country
+Ecuador,ECU,2018,8.754255,country
+Ecuador,ECU,2020,8.69649,country
+Egypt,EGY,2010,6.486408,country
+Egypt,EGY,2017,6.34,country
+Egypt,EGY,2018,6.504568,country
+Egypt,EGY,2020,6.5293627,country
+El Salvador,SLV,2017,6.55,country
+El Salvador,SLV,2018,7.6339335,country
+El Salvador,SLV,2020,7.6372886,country
+Estonia,EST,2010,11.240217,country
+Estonia,EST,2017,11.36,country
+Estonia,EST,2018,11.6930065,country
+Estonia,EST,2020,11.719313,country
+Eswatini,SWZ,2010,4.089244,country
+Eswatini,SWZ,2017,5.74,country
+Eswatini,SWZ,2018,4.5254297,country
+Eswatini,SWZ,2020,4.5254297,country
+Ethiopia,ETH,2017,4.51,country
+Ethiopia,ETH,2018,4.4886994,country
+Ethiopia,ETH,2020,4.3491125,country
+Europe,,2010,10.595933,region
+Europe,,2017,11.227396,region
+Europe,,2018,11.104548,region
+Europe,,2020,10.7801485,region
+European Union (27),,2010,10.847823,region
+European Union (27),,2017,11.171384,region
+European Union (27),,2018,11.0168705,region
+European Union (27),,2020,10.806525,region
+Fiji,FJI,2020,6.951136,country
+Finland,FIN,2010,12.208893,country
+Finland,FIN,2017,12.05,country
+Finland,FIN,2018,12.047586,country
+Finland,FIN,2020,11.738752,country
+France,FRA,2010,11.24583,country
+France,FRA,2017,11.3,country
+France,FRA,2018,11.17285,country
+France,FRA,2020,11.2687235,country
+Gabon,GAB,2017,6.03,country
+Gabon,GAB,2018,6.024927,country
+Gabon,GAB,2020,6.024927,country
+Gambia,GMB,2010,4.263064,country
+Gambia,GMB,2017,4.84,country
+Gambia,GMB,2018,5.003186,country
+Gambia,GMB,2020,5.3754196,country
+Georgia,GEO,2010,7.8855686,country
+Georgia,GEO,2017,8.88,country
+Georgia,GEO,2018,9.153195,country
+Georgia,GEO,2020,8.273992,country
+Germany,DEU,2010,11.262253,country
+Germany,DEU,2017,11.74,country
+Germany,DEU,2018,11.264978,country
+Germany,DEU,2020,11.03309,country
+Ghana,GHA,2017,5.7,country
+Ghana,GHA,2018,5.826932,country
+Ghana,GHA,2020,5.9587283,country
+Greece,GRC,2010,10.464372,country
+Greece,GRC,2017,9.77,country
+Greece,GRC,2018,10.073087,country
+Greece,GRC,2020,9.964251,country
+Grenada,GRD,2018,7.741019,country
+Grenada,GRD,2020,8.273588,country
+Guatemala,GTM,2010,6.0727935,country
+Guatemala,GTM,2017,6.29,country
+Guatemala,GTM,2018,6.2009287,country
+Guatemala,GTM,2020,6.29769,country
+Guinea,GIN,2017,4.54,country
+Guinea,GIN,2018,4.6119046,country
+Guinea,GIN,2020,4.56822,country
+Guyana,GUY,2017,6.69,country
+Guyana,GUY,2018,6.7632494,country
+Guyana,GUY,2020,6.7632494,country
+Haiti,HTI,2017,6.29,country
+Haiti,HTI,2018,6.1498604,country
+Haiti,HTI,2020,6.1498604,country
+High-income countries,,2010,10.798922,aggregate
+High-income countries,,2017,11.209903,aggregate
+High-income countries,,2018,11.049602,aggregate
+High-income countries,,2020,10.811929,aggregate
+Honduras,HND,2017,6.38,country
+Honduras,HND,2018,6.133804,country
+Honduras,HND,2020,6.133804,country
+Hong Kong,HKG,2010,11.556189,country
+Hong Kong,HKG,2017,12.07,country
+Hong Kong,HKG,2018,12.043218,country
+Hong Kong,HKG,2020,11.886783,country
+Hungary,HUN,2010,10.68446,country
+Hungary,HUN,2017,10.74,country
+Hungary,HUN,2018,10.6924305,country
+Hungary,HUN,2020,10.271568,country
+Iceland,ISL,2010,10.965888,country
+Iceland,ISL,2017,10.65,country
+Iceland,ISL,2018,10.705074,country
+Iceland,ISL,2020,10.718311,country
+India,IND,2017,5.78,country
+India,IND,2018,6.9247475,country
+India,IND,2020,7.1021705,country
+Indonesia,IDN,2010,7.230374,country
+Indonesia,IDN,2017,7.93,country
+Indonesia,IDN,2018,7.93458,country
+Indonesia,IDN,2020,7.8277683,country
+Iran,IRN,2010,7.9503584,country
+Iran,IRN,2017,8.07,country
+Iran,IRN,2018,8.192462,country
+Iran,IRN,2020,8.192462,country
+Iraq,IRQ,2017,4.0,country
+Iraq,IRQ,2018,4.004375,country
+Iraq,IRQ,2020,4.0308604,country
+Ireland,IRL,2010,11.299463,country
+Ireland,IRL,2017,11.8,country
+Ireland,IRL,2018,11.959568,country
+Ireland,IRL,2020,11.594797,country
+Israel,ISR,2010,10.416695,country
+Israel,ISR,2017,11.08,country
+Israel,ISR,2018,11.087428,country
+Israel,ISR,2020,10.586509,country
+Italy,ITA,2010,10.928949,country
+Italy,ITA,2017,11.16,country
+Italy,ITA,2018,10.890854,country
+Italy,ITA,2020,10.451879,country
+Jamaica,JAM,2017,7.25,country
+Jamaica,JAM,2018,7.1720037,country
+Jamaica,JAM,2020,7.057986,country
+Japan,JPN,2010,12.002888,country
+Japan,JPN,2017,12.29,country
+Japan,JPN,2018,12.294594,country
+Japan,JPN,2020,11.735149,country
+Jordan,JOR,2010,7.877404,country
+Jordan,JOR,2017,7.61,country
+Jordan,JOR,2018,7.5474086,country
+Jordan,JOR,2020,7.6661263,country
+Kazakhstan,KAZ,2010,8.998002,country
+Kazakhstan,KAZ,2017,11.47,country
+Kazakhstan,KAZ,2018,11.797472,country
+Kazakhstan,KAZ,2020,9.127437,country
+Kenya,KEN,2017,7.79,country
+Kenya,KEN,2018,8.413991,country
+Kenya,KEN,2020,8.469239,country
+Kiribati,KIR,2017,7.09,country
+Kiribati,KIR,2018,6.872484,country
+Kiribati,KIR,2020,7.381945,country
+Kosovo,OWID_KOS,2017,7.7,region
+Kosovo,OWID_KOS,2018,7.9088855,region
+Kosovo,OWID_KOS,2020,7.8708215,region
+Kuwait,KWT,2010,7.7299128,country
+Kuwait,KWT,2017,7.63,country
+Kuwait,KWT,2018,7.432086,country
+Kuwait,KWT,2020,7.382034,country
+Kyrgyzstan,KGZ,2017,8.44,country
+Kyrgyzstan,KGZ,2018,8.637445,country
+Kyrgyzstan,KGZ,2020,8.652101,country
+Laos,LAO,2017,6.39,country
+Laos,LAO,2018,6.309405,country
+Laos,LAO,2020,6.252321,country
+Latvia,LVA,2010,10.714331,country
+Latvia,LVA,2017,11.27,country
+Latvia,LVA,2018,11.557375,country
+Latvia,LVA,2020,10.978801,country
+Lebanon,LBN,2017,6.83,country
+Lebanon,LBN,2018,6.579643,country
+Lebanon,LBN,2020,6.3352394,country
+Lesotho,LSO,2010,5.3775744,country
+Lesotho,LSO,2017,5.5,country
+Lesotho,LSO,2018,6.314051,country
+Lesotho,LSO,2020,6.314051,country
+Liberia,LBR,2017,2.34,country
+Liberia,LBR,2018,2.2065024,country
+Liberia,LBR,2020,2.2065024,country
+Lithuania,LTU,2010,10.953849,country
+Lithuania,LTU,2017,11.17,country
+Lithuania,LTU,2018,11.367647,country
+Lithuania,LTU,2020,10.975232,country
+Low-income countries,,2017,4.3151164,aggregate
+Low-income countries,,2018,4.336187,aggregate
+Low-income countries,,2020,4.3092637,aggregate
+Lower-middle-income countries,,2017,6.2626147,aggregate
+Lower-middle-income countries,,2018,6.8243856,aggregate
+Lower-middle-income countries,,2020,6.882163,aggregate
+Luxembourg,LUX,2010,10.184711,country
+Luxembourg,LUX,2017,9.91,country
+Luxembourg,LUX,2018,9.929836,country
+Luxembourg,LUX,2020,9.795577,country
+Macao,MAC,2010,9.175985,country
+Macao,MAC,2017,11.0,country
+Macao,MAC,2018,11.072586,country
+Macao,MAC,2020,11.573814,country
+Madagascar,MDG,2010,5.1180897,country
+Madagascar,MDG,2017,4.19,country
+Madagascar,MDG,2018,4.713441,country
+Madagascar,MDG,2020,4.713441,country
+Malawi,MWI,2010,5.1356025,country
+Malawi,MWI,2017,5.39,country
+Malawi,MWI,2018,5.5110817,country
+Malawi,MWI,2020,5.5056524,country
+Malaysia,MYS,2010,8.286579,country
+Malaysia,MYS,2017,9.11,country
+Malaysia,MYS,2018,9.335915,country
+Malaysia,MYS,2020,8.889285,country
+Mali,MLI,2017,2.74,country
+Mali,MLI,2018,2.860348,country
+Mali,MLI,2020,2.5783932,country
+Malta,MLT,2010,9.726167,country
+Malta,MLT,2017,10.08,country
+Malta,MLT,2018,10.193724,country
+Malta,MLT,2020,10.193024,country
+Marshall Islands,MHL,2018,5.0962,country
+Marshall Islands,MHL,2020,5.659488,country
+Mauritania,MRT,2017,3.42,country
+Mauritania,MRT,2018,4.025404,country
+Mauritania,MRT,2020,4.2314367,country
+Mauritius,MUS,2010,9.054855,country
+Mauritius,MUS,2017,9.46,country
+Mauritius,MUS,2018,9.447635,country
+Mauritius,MUS,2020,9.405725,country
+Mexico,MEX,2010,8.503864,country
+Mexico,MEX,2017,8.64,country
+Mexico,MEX,2018,8.812746,country
+Mexico,MEX,2020,8.824254,country
+Micronesia (country),FSM,2018,6.2033944,country
+Micronesia (country),FSM,2020,7.186352,country
+Moldova,MDA,2010,7.9066463,country
+Moldova,MDA,2017,8.21,country
+Moldova,MDA,2018,8.250541,country
+Moldova,MDA,2020,8.288821,country
+Mongolia,MNG,2017,9.45,country
+Mongolia,MNG,2018,9.193137,country
+Mongolia,MNG,2020,9.153257,country
+Montenegro,MNE,2010,8.023244,country
+Montenegro,MNE,2017,8.55,country
+Montenegro,MNE,2018,8.71593,country
+Montenegro,MNE,2020,8.9080925,country
+Morocco,MAR,2010,5.7517395,country
+Morocco,MAR,2017,6.23,country
+Morocco,MAR,2018,6.0500154,country
+Morocco,MAR,2020,6.3176813,country
+Mozambique,MOZ,2017,4.39,country
+Mozambique,MOZ,2018,4.318279,country
+Mozambique,MOZ,2020,4.471788,country
+Myanmar,MMR,2017,6.7,country
+Myanmar,MMR,2018,6.673929,country
+Myanmar,MMR,2020,6.787967,country
+Namibia,NAM,2010,5.4058714,country
+Namibia,NAM,2017,5.82,country
+Namibia,NAM,2018,6.134818,country
+Namibia,NAM,2020,6.106065,country
+Nauru,NRU,2020,6.5116167,country
+Nepal,NPL,2017,6.89,country
+Nepal,NPL,2018,7.1095786,country
+Nepal,NPL,2020,7.226661,country
+Netherlands,NLD,2010,11.739408,country
+Netherlands,NLD,2017,11.71,country
+Netherlands,NLD,2018,11.760834,country
+Netherlands,NLD,2020,11.539022,country
+New Zealand,NZL,2010,11.5202,country
+New Zealand,NZL,2017,11.25,country
+New Zealand,NZL,2018,11.333543,country
+New Zealand,NZL,2020,11.390235,country
+Nicaragua,NIC,2017,7.26,country
+Nicaragua,NIC,2018,6.747723,country
+Nicaragua,NIC,2020,6.747723,country
+Niger,NER,2017,2.61,country
+Niger,NER,2018,2.69209,country
+Niger,NER,2020,2.682462,country
+Nigeria,NGA,2017,4.25,country
+Nigeria,NGA,2018,5.0383425,country
+Nigeria,NGA,2020,5.0383425,country
+North America,,2018,9.877383,region
+North America,,2020,9.7428,region
+North Macedonia,MKD,2010,7.052856,country
+North Macedonia,MKD,2017,6.82,country
+North Macedonia,MKD,2018,6.816772,country
+North Macedonia,MKD,2020,7.296405,country
+Norway,NOR,2010,11.301275,country
+Norway,NOR,2017,11.24,country
+Norway,NOR,2018,11.209513,country
+Norway,NOR,2020,11.233873,country
+Oceania,,2018,9.918344,region
+Oceania,,2020,9.761175,region
+Oman,OMN,2010,7.4834166,country
+Oman,OMN,2017,8.9,country
+Oman,OMN,2018,8.733114,country
+Oman,OMN,2020,8.644991,country
+Pakistan,PAK,2017,4.78,country
+Pakistan,PAK,2018,5.0658207,country
+Pakistan,PAK,2020,5.079235,country
+Palau,PLW,2018,8.249453,country
+Palau,PLW,2020,8.692236,country
+Palestine,PSE,2017,7.5,country
+Palestine,PSE,2018,7.88784,country
+Palestine,PSE,2020,8.047291,country
+Panama,PAN,2010,6.9109573,country
+Panama,PAN,2017,7.19,country
+Panama,PAN,2018,6.811759,country
+Panama,PAN,2020,6.4808674,country
+Papua New Guinea,PNG,2017,4.71,country
+Papua New Guinea,PNG,2018,5.9078517,country
+Papua New Guinea,PNG,2020,5.9989457,country
+Paraguay,PRY,2010,6.9451528,country
+Paraguay,PRY,2017,7.1,country
+Paraguay,PRY,2018,6.976486,country
+Paraguay,PRY,2020,6.976486,country
+Peru,PER,2010,7.7179785,country
+Peru,PER,2017,8.28,country
+Peru,PER,2018,8.447705,country
+Peru,PER,2020,8.632247,country
+Philippines,PHL,2017,8.37,country
+Philippines,PHL,2018,8.34696,country
+Philippines,PHL,2020,7.492334,country
+Poland,POL,2010,10.688769,country
+Poland,POL,2017,11.34,country
+Poland,POL,2018,11.517844,country
+Poland,POL,2020,11.374183,country
+Portugal,PRT,2010,11.013366,country
+Portugal,PRT,2017,11.46,country
+Portugal,PRT,2018,11.563686,country
+Portugal,PRT,2020,11.310053,country
+Qatar,QAT,2010,7.963889,country
+Qatar,QAT,2017,8.5,country
+Qatar,QAT,2018,8.734696,country
+Qatar,QAT,2020,8.77822,country
+Romania,ROU,2010,8.935521,country
+Romania,ROU,2017,8.81,country
+Romania,ROU,2018,8.613272,country
+Romania,ROU,2020,8.369189,country
+Russia,RUS,2010,9.808328,country
+Russia,RUS,2017,11.9,country
+Russia,RUS,2018,11.776281,country
+Russia,RUS,2020,10.898087,country
+Rwanda,RWA,2017,3.75,country
+Rwanda,RWA,2018,3.8871112,country
+Rwanda,RWA,2020,3.9257712,country
+Saint Kitts and Nevis,KNA,2018,8.18676,country
+Saint Kitts and Nevis,KNA,2020,8.477751,country
+Saint Lucia,LCA,2018,8.201881,country
+Saint Lucia,LCA,2020,8.4803295,country
+Saint Vincent and the Grenadines,VCT,2018,7.798963,country
+Saint Vincent and the Grenadines,VCT,2020,7.71073,country
+Samoa,WSM,2018,6.6519566,country
+Samoa,WSM,2020,7.2451687,country
+Saudi Arabia,SAU,2010,7.4291887,country
+Saudi Arabia,SAU,2017,8.1,country
+Saudi Arabia,SAU,2018,8.0062895,country
+Saudi Arabia,SAU,2020,7.8881774,country
+Senegal,SEN,2010,4.5150957,country
+Senegal,SEN,2017,4.78,country
+Senegal,SEN,2018,4.8641224,country
+Senegal,SEN,2020,4.838319,country
+Serbia,SRB,2010,9.430452,country
+Serbia,SRB,2017,11.15,country
+Serbia,SRB,2018,11.210345,country
+Serbia,SRB,2020,9.752607,country
+Seychelles,SYC,2010,8.550605,country
+Seychelles,SYC,2017,10.14,country
+Seychelles,SYC,2018,9.674071,country
+Seychelles,SYC,2020,9.700825,country
+Sierra Leone,SLE,2017,4.52,country
+Sierra Leone,SLE,2018,4.6573877,country
+Sierra Leone,SLE,2020,4.8547077,country
+Singapore,SGP,2010,12.450817,country
+Singapore,SGP,2017,12.9,country
+Singapore,SGP,2018,12.937873,country
+Singapore,SGP,2020,12.81329,country
+Slovakia,SVK,2010,10.243245,country
+Slovakia,SVK,2017,10.38,country
+Slovakia,SVK,2018,10.101996,country
+Slovakia,SVK,2020,9.799783,country
+Slovenia,SVN,2010,11.185949,country
+Slovenia,SVN,2017,11.61,country
+Slovenia,SVN,2018,11.61505,country
+Slovenia,SVN,2020,11.370939,country
+Solomon Islands,SLB,2017,5.34,country
+Solomon Islands,SLB,2018,5.015643,country
+Solomon Islands,SLB,2020,4.675106,country
+South Africa,ZAF,2010,6.2357073,aggregate
+South Africa,ZAF,2017,5.11,aggregate
+South Africa,ZAF,2018,5.570013,aggregate
+South Africa,ZAF,2020,5.603404,aggregate
+South America,,2010,7.8458357,region
+South America,,2017,8.0794735,region
+South America,,2018,8.169077,region
+South America,,2020,8.199132,region
+South Korea,KOR,2010,12.246545,country
+South Korea,KOR,2017,12.24,country
+South Korea,KOR,2018,12.247689,country
+South Korea,KOR,2020,11.684028,country
+South Sudan,SSD,2017,2.28,country
+South Sudan,SSD,2018,2.5113463,country
+South Sudan,SSD,2020,2.5113463,country
+Spain,ESP,2010,10.266474,country
+Spain,ESP,2017,10.78,country
+Spain,ESP,2018,10.662965,country
+Spain,ESP,2020,10.514696,country
+Sri Lanka,LKA,2017,8.3,country
+Sri Lanka,LKA,2018,8.374124,country
+Sri Lanka,LKA,2020,8.462184,country
+Sudan,SDN,2017,4.42,country
+Sudan,SDN,2018,4.299639,country
+Sudan,SDN,2020,4.301438,country
+Sweden,SWE,2010,11.119785,country
+Sweden,SWE,2017,11.67,country
+Sweden,SWE,2018,11.709058,country
+Sweden,SWE,2020,11.580874,country
+Switzerland,CHE,2010,11.223486,country
+Switzerland,CHE,2017,11.13,country
+Switzerland,CHE,2018,11.112429,country
+Switzerland,CHE,2020,10.933773,country
+Tajikistan,TJK,2017,7.67,country
+Tajikistan,TJK,2018,7.721502,country
+Tajikistan,TJK,2020,6.785475,country
+Tanzania,TZA,2017,4.82,country
+Tanzania,TZA,2018,4.474151,country
+Tanzania,TZA,2020,4.4849176,country
+Thailand,THA,2010,8.45008,country
+Thailand,THA,2017,8.64,country
+Thailand,THA,2018,8.855771,country
+Thailand,THA,2020,8.68309,country
+Togo,TGO,2010,4.5438156,country
+Togo,TGO,2017,5.57,country
+Togo,TGO,2018,5.709833,country
+Togo,TGO,2020,5.9727387,country
+Tonga,TON,2017,6.55,country
+Tonga,TON,2018,6.845385,country
+Tonga,TON,2020,7.1402106,country
+Trinidad and Tobago,TTO,2010,8.134325,country
+Trinidad and Tobago,TTO,2017,9.13,country
+Trinidad and Tobago,TTO,2018,9.115808,country
+Trinidad and Tobago,TTO,2020,9.115808,country
+Tunisia,TUN,2010,6.803711,country
+Tunisia,TUN,2017,6.27,country
+Tunisia,TUN,2018,6.368259,country
+Tunisia,TUN,2020,6.494052,country
+Turkey,TUR,2010,9.119613,country
+Turkey,TUR,2017,8.9,country
+Turkey,TUR,2018,8.864876,country
+Turkey,TUR,2020,9.227495,country
+Tuvalu,TUV,2017,7.36,country
+Tuvalu,TUV,2018,5.8087997,country
+Tuvalu,TUV,2020,5.9977837,country
+Uganda,UGA,2010,3.9197464,country
+Uganda,UGA,2017,4.45,country
+Uganda,UGA,2018,4.3321576,country
+Uganda,UGA,2020,4.335872,country
+Ukraine,UKR,2010,10.271507,country
+Ukraine,UKR,2017,10.2,country
+Ukraine,UKR,2018,10.121033,country
+Ukraine,UKR,2020,9.874516,country
+United Arab Emirates,ARE,2010,8.794636,country
+United Arab Emirates,ARE,2017,9.49,country
+United Arab Emirates,ARE,2018,9.717064,country
+United Arab Emirates,ARE,2020,9.645997,country
+United Kingdom,GBR,2010,11.32212,country
+United Kingdom,GBR,2017,11.48,country
+United Kingdom,GBR,2018,11.457277,country
+United Kingdom,GBR,2020,11.538006,country
+United States,USA,2010,10.35244,country
+United States,USA,2017,11.14,country
+United States,USA,2018,10.779745,country
+United States,USA,2020,10.55677,country
+Upper-middle-income countries,,2010,8.286774,aggregate
+Upper-middle-income countries,,2017,9.186381,aggregate
+Upper-middle-income countries,,2018,8.931116,aggregate
+Upper-middle-income countries,,2020,8.91147,aggregate
+Uruguay,URY,2010,8.48609,country
+Uruguay,URY,2017,8.38,country
+Uruguay,URY,2018,8.650635,country
+Uruguay,URY,2020,8.551203,country
+Uzbekistan,UZB,2020,9.133364,country
+Vanuatu,VUT,2017,6.06,country
+Vanuatu,VUT,2018,5.37012,country
+Vanuatu,VUT,2020,5.6242585,country
+Vietnam,VNM,2010,10.082015,country
+Vietnam,VNM,2017,10.21,country
+Vietnam,VNM,2018,10.643042,country
+Vietnam,VNM,2020,10.680542,country
+Yemen,YEM,2017,4.13,country
+Yemen,YEM,2018,4.1787615,country
+Yemen,YEM,2020,4.1787615,country
+Zambia,ZMB,2017,5.25,country
+Zambia,ZMB,2018,5.022243,country
+Zambia,ZMB,2020,5.036293,country
+Zimbabwe,ZWE,2010,6.8357744,country
+Zimbabwe,ZWE,2017,6.35,country
+Zimbabwe,ZWE,2018,7.0066104,country
+Zimbabwe,ZWE,2020,7.0066104,country

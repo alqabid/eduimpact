@@ -1,0 +1,56 @@
+from fastapi.testclient import TestClient
+
+
+def test_health_and_metadata_endpoints(client: TestClient):
+    res = client.get("/api/v1/health")
+    assert res.status_code == 200
+    assert res.json()["databaseConnected"] is True
+
+    cov = client.get("/api/v1/meta/coverage")
+    assert cov.status_code == 200
+    assert cov.json()["data"]["countries"] == 2
+
+    countries = client.get("/api/v1/countries")
+    assert countries.status_code == 200
+    assert len(countries.json()["data"]) == 2
+
+
+def test_overview_and_education_endpoints(client: TestClient):
+    ov = client.get("/api/v1/overview?year=2020")
+    assert ov.status_code == 200
+    payload = ov.json()
+    assert payload["data"]["summary"]["referenceYear"] == 2020
+    assert payload["data"]["summary"]["countriesAnalysed"] == 2
+
+    acc = client.get("/api/v1/education/access?country=KEN&year=2020")
+    assert acc.status_code == 200
+    assert acc.json()["data"]["records"][0]["totalCount"] == 840000
+
+    gen = client.get("/api/v1/education/gender?country=NGA&year=2020")
+    assert gen.status_code == 200
+    assert gen.json()["data"]["records"][0]["secondaryGpi"] == 0.8
+
+    lrn = client.get("/api/v1/education/learning?country=KEN&year=2020")
+    assert lrn.status_code == 200
+    assert lrn.json()["data"]["records"][0]["lays"] == 8.5
+
+
+def test_unavailable_datasets_and_predictions_endpoints(client: TestClient):
+    ret = client.get("/api/v1/education/retention")
+    assert ret.status_code == 200
+    assert ret.json()["data"]["datasetAvailable"] is False
+
+    sust = client.get("/api/v1/sustainability/education")
+    assert sust.status_code == 200
+    assert sust.json()["data"]["datasetAvailable"] is False
+
+    models = client.get("/api/v1/predictions/models")
+    assert models.status_code == 200
+    assert len(models.json()["data"]) == 3
+
+    pred = client.post(
+        "/api/v1/predictions/out-of-school",
+        json={"iso3": "KEN", "modelType": "education_vulnerability", "horizonYears": 3},
+    )
+    assert pred.status_code == 200
+    assert len(pred.json()["data"]["vulnerabilityRankings"]) >= 1

@@ -1,0 +1,469 @@
+Entity,Code,Year,no_formal_edu_share,formal_edu_share,entity_type
+Albania,ALB,2015,2.0,98.0,country
+Albania,ALB,2020,1.0,99.0,country
+Algeria,DZA,2015,16.0,84.0,country
+Algeria,DZA,2020,13.0,87.0,country
+Argentina,ARG,2015,2.0,98.0,country
+Argentina,ARG,2020,2.0,98.0,country
+Armenia,ARM,2015,1.0,99.0,country
+Armenia,ARM,2020,0.0,100.0,country
+Aruba,ABW,2015,6.0,94.0,country
+Aruba,ABW,2020,5.0,95.0,country
+Australia,AUS,2015,1.0,99.0,country
+Australia,AUS,2020,0.0,100.0,country
+Austria,AUT,2015,0.0,100.0,country
+Austria,AUT,2020,0.0,100.0,country
+Azerbaijan,AZE,2015,1.0,99.0,country
+Azerbaijan,AZE,2020,1.0,99.0,country
+Bahamas,BHS,2015,1.0,99.0,country
+Bahamas,BHS,2020,1.0,99.0,country
+Bahrain,BHR,2015,6.0,94.0,country
+Bahrain,BHR,2020,5.0,95.0,country
+Bangladesh,BGD,2015,28.0,72.0,country
+Bangladesh,BGD,2020,25.0,75.0,country
+Belarus,BLR,2015,0.0,100.0,country
+Belarus,BLR,2020,0.0,100.0,country
+Belgium,BEL,2015,3.0,97.0,country
+Belgium,BEL,2020,2.0,98.0,country
+Belize,BLZ,2015,6.0,94.0,country
+Belize,BLZ,2020,5.0,95.0,country
+Benin,BEN,2015,45.0,55.0,country
+Benin,BEN,2020,41.0,59.0,country
+Bhutan,BTN,2015,44.0,56.0,country
+Bhutan,BTN,2020,39.0,61.0,country
+Bolivia,BOL,2015,6.0,94.0,country
+Bolivia,BOL,2020,5.0,95.0,country
+Bosnia and Herzegovina,BIH,2015,6.0,94.0,country
+Bosnia and Herzegovina,BIH,2020,4.0,96.0,country
+Brazil,BRA,2015,8.0,92.0,country
+Brazil,BRA,2020,6.0,94.0,country
+Bulgaria,BGR,2015,1.0,99.0,country
+Bulgaria,BGR,2020,1.0,99.0,country
+Burkina Faso,BFA,2015,69.0,31.0,country
+Burkina Faso,BFA,2020,64.0,36.0,country
+Burundi,BDI,2015,37.0,63.0,country
+Burundi,BDI,2020,34.0,66.0,country
+Cambodia,KHM,2015,20.0,80.0,country
+Cambodia,KHM,2020,17.0,83.0,country
+Cameroon,CMR,2015,16.0,84.0,country
+Cameroon,CMR,2020,12.0,88.0,country
+Canada,CAN,2015,1.0,99.0,country
+Canada,CAN,2020,1.0,99.0,country
+Cape Verde,CPV,2015,11.0,89.0,country
+Cape Verde,CPV,2020,9.0,91.0,country
+Central African Republic,CAF,2015,25.0,75.0,aggregate
+Central African Republic,CAF,2020,21.0,79.0,aggregate
+Chad,TCD,2015,58.999996,41.000004,country
+Chad,TCD,2020,56.0,44.0,country
+Chile,CHL,2015,2.0,98.0,country
+Chile,CHL,2020,2.0,98.0,country
+China,CHN,2015,7.0,93.0,country
+China,CHN,2020,5.0,95.0,country
+Colombia,COL,2015,6.0,94.0,country
+Colombia,COL,2020,5.0,95.0,country
+Comoros,COM,2015,24.0,76.0,country
+Comoros,COM,2020,19.0,81.0,country
+Congo,COG,2015,7.0,93.0,country
+Congo,COG,2020,4.0,96.0,country
+Costa Rica,CRI,2015,3.0,97.0,country
+Costa Rica,CRI,2020,2.0,98.0,country
+Cote d'Ivoire,CIV,2015,40.0,60.0,country
+Cote d'Ivoire,CIV,2020,35.0,65.0,country
+Croatia,HRV,2015,1.0,99.0,country
+Croatia,HRV,2020,1.0,99.0,country
+Cuba,CUB,2015,1.0,99.0,country
+Cuba,CUB,2020,1.0,99.0,country
+Cyprus,CYP,2015,1.0,99.0,country
+Cyprus,CYP,2020,0.0,100.0,country
+Czechia,CZE,2015,0.0,100.0,country
+Czechia,CZE,2020,0.0,100.0,country
+Democratic Republic of Congo,COD,2015,12.0,88.0,country
+Democratic Republic of Congo,COD,2020,10.0,90.0,country
+Denmark,DNK,2015,0.0,100.0,country
+Denmark,DNK,2020,0.0,100.0,country
+Dominican Republic,DOM,2015,1.0,99.0,country
+Dominican Republic,DOM,2020,1.0,99.0,country
+East Asia (OECD),,1870,75.7,24.3,aggregate
+East Asia (OECD),,1880,74.4,25.6,aggregate
+East Asia (OECD),,1890,72.4,27.6,aggregate
+East Asia (OECD),,1900,69.8,30.2,aggregate
+East Asia (OECD),,1910,67.2,32.8,aggregate
+East Asia (OECD),,1920,64.1,35.9,aggregate
+East Asia (OECD),,1930,62.1,37.9,aggregate
+East Asia (OECD),,1940,57.9,42.1,aggregate
+East Asia (OECD),,1950,54.2,45.8,aggregate
+East Asia (OECD),,1960,43.8,56.2,aggregate
+East Asia (OECD),,1970,28.2,71.8,aggregate
+East Asia (OECD),,1980,27.6,72.4,aggregate
+East Asia (OECD),,1990,20.0,80.0,aggregate
+East Asia (OECD),,2000,10.2,89.8,aggregate
+East Asia (OECD),,2010,12.9,87.1,aggregate
+East Timor,TLS,2015,27.000002,73.0,country
+East Timor,TLS,2020,21.0,79.0,country
+Eastern Europe (OECD),,1870,74.9,25.1,aggregate
+Eastern Europe (OECD),,1880,72.6,27.4,aggregate
+Eastern Europe (OECD),,1890,69.2,30.8,aggregate
+Eastern Europe (OECD),,1900,66.1,33.9,aggregate
+Eastern Europe (OECD),,1910,63.9,36.1,aggregate
+Eastern Europe (OECD),,1920,50.9,49.1,aggregate
+Eastern Europe (OECD),,1930,35.6,64.4,aggregate
+Eastern Europe (OECD),,1940,7.2,92.8,aggregate
+Eastern Europe (OECD),,1950,2.9,97.1,aggregate
+Eastern Europe (OECD),,1960,1.5,98.5,aggregate
+Eastern Europe (OECD),,1970,1.5,98.5,aggregate
+Eastern Europe (OECD),,1980,1.5,98.5,aggregate
+Eastern Europe (OECD),,1990,0.3,99.7,aggregate
+Ecuador,ECU,2015,6.0,94.0,country
+Ecuador,ECU,2020,5.0,95.0,country
+Egypt,EGY,2015,27.000002,73.0,country
+Egypt,EGY,2020,23.0,77.0,country
+El Salvador,SLV,2015,14.0,86.0,country
+El Salvador,SLV,2020,12.0,88.0,country
+Equatorial Guinea,GNQ,2015,7.0,93.0,country
+Equatorial Guinea,GNQ,2020,6.0,94.0,country
+Estonia,EST,2015,0.0,100.0,country
+Estonia,EST,2020,0.0,100.0,country
+Eswatini,SWZ,2015,8.0,92.0,country
+Eswatini,SWZ,2020,6.0,94.0,country
+Ethiopia,ETH,2015,43.0,57.0,country
+Ethiopia,ETH,2020,38.0,62.0,country
+Finland,FIN,2015,0.0,100.0,country
+Finland,FIN,2020,0.0,100.0,country
+France,FRA,2015,2.0,98.0,country
+France,FRA,2020,1.0,99.0,country
+French Polynesia,PYF,2015,3.0,97.0,country
+French Polynesia,PYF,2020,2.0,98.0,country
+Gabon,GAB,2015,7.0,93.0,country
+Gabon,GAB,2020,5.0,95.0,country
+Gambia,GMB,2015,35.0,65.0,country
+Gambia,GMB,2020,31.0,69.0,country
+Georgia,GEO,2015,0.0,100.0,country
+Georgia,GEO,2020,0.0,100.0,country
+Germany,DEU,2015,1.0,99.0,country
+Germany,DEU,2020,1.0,99.0,country
+Ghana,GHA,2015,33.0,67.0,country
+Ghana,GHA,2020,29.0,71.0,country
+Greece,GRC,2015,2.0,98.0,country
+Greece,GRC,2020,1.0,99.0,country
+Guatemala,GTM,2015,21.0,79.0,country
+Guatemala,GTM,2020,19.0,81.0,country
+Guinea,GIN,2015,63.0,37.0,country
+Guinea,GIN,2020,58.0,42.0,country
+Guinea-Bissau,GNB,2015,46.0,54.0,country
+Guinea-Bissau,GNB,2020,41.0,59.0,country
+Guyana,GUY,2015,2.0,98.0,country
+Guyana,GUY,2020,2.0,98.0,country
+Haiti,HTI,2015,20.0,80.0,country
+Haiti,HTI,2020,16.0,84.0,country
+Honduras,HND,2015,13.0,87.0,country
+Honduras,HND,2020,11.0,89.0,country
+Hong Kong,HKG,2015,4.0,96.0,country
+Hong Kong,HKG,2020,3.0,97.0,country
+Hungary,HUN,2015,0.0,100.0,country
+Hungary,HUN,2020,0.0,100.0,country
+Iceland,ISL,2015,0.0,100.0,country
+Iceland,ISL,2020,0.0,100.0,country
+India,IND,2015,30.000002,70.0,country
+India,IND,2020,27.000002,73.0,country
+Indonesia,IDN,2015,7.0,93.0,country
+Indonesia,IDN,2020,5.0,95.0,country
+Iran,IRN,2015,15.000001,85.0,country
+Iran,IRN,2020,12.0,88.0,country
+Iraq,IRQ,2015,13.0,87.0,country
+Iraq,IRQ,2020,10.0,90.0,country
+Ireland,IRL,2015,0.0,100.0,country
+Ireland,IRL,2020,0.0,100.0,country
+Israel,ISR,2015,2.0,98.0,country
+Israel,ISR,2020,1.0,99.0,country
+Italy,ITA,2015,1.0,99.0,country
+Italy,ITA,2020,1.0,99.0,country
+Jamaica,JAM,2015,1.0,99.0,country
+Jamaica,JAM,2020,1.0,99.0,country
+Japan,JPN,2015,0.0,100.0,country
+Japan,JPN,2020,0.0,100.0,country
+Jordan,JOR,2015,9.0,91.0,country
+Jordan,JOR,2020,6.0,94.0,country
+Kazakhstan,KAZ,2015,0.0,100.0,country
+Kazakhstan,KAZ,2020,0.0,100.0,country
+Kenya,KEN,2015,9.0,91.0,country
+Kenya,KEN,2020,6.0,94.0,country
+Kuwait,KWT,2015,10.0,90.0,country
+Kuwait,KWT,2020,8.0,92.0,country
+Kyrgyzstan,KGZ,2015,0.0,100.0,country
+Kyrgyzstan,KGZ,2020,0.0,100.0,country
+Laos,LAO,2015,20.0,80.0,country
+Laos,LAO,2020,17.0,83.0,country
+Latin America and Caribbean (OECD),,1870,86.5,13.5,aggregate
+Latin America and Caribbean (OECD),,1880,83.8,16.2,aggregate
+Latin America and Caribbean (OECD),,1890,80.5,19.5,aggregate
+Latin America and Caribbean (OECD),,1900,77.0,23.0,aggregate
+Latin America and Caribbean (OECD),,1910,73.3,26.7,aggregate
+Latin America and Caribbean (OECD),,1920,68.0,32.0,aggregate
+Latin America and Caribbean (OECD),,1930,64.3,35.7,aggregate
+Latin America and Caribbean (OECD),,1940,57.3,42.7,aggregate
+Latin America and Caribbean (OECD),,1950,46.0,54.0,aggregate
+Latin America and Caribbean (OECD),,1960,44.5,55.5,aggregate
+Latin America and Caribbean (OECD),,1970,34.6,65.4,aggregate
+Latin America and Caribbean (OECD),,1980,28.5,71.5,aggregate
+Latin America and Caribbean (OECD),,1990,16.7,83.3,aggregate
+Latin America and Caribbean (OECD),,2000,6.5,93.5,aggregate
+Latin America and Caribbean (OECD),,2010,10.0,90.0,aggregate
+Latvia,LVA,2015,0.0,100.0,country
+Latvia,LVA,2020,0.0,100.0,country
+Lebanon,LBN,2015,7.0,93.0,country
+Lebanon,LBN,2020,5.0,95.0,country
+Lesotho,LSO,2015,8.0,92.0,country
+Lesotho,LSO,2020,6.0,94.0,country
+Liberia,LBR,2015,69.0,31.0,country
+Liberia,LBR,2020,65.0,35.0,country
+Lithuania,LTU,2015,0.0,100.0,country
+Lithuania,LTU,2020,0.0,100.0,country
+Luxembourg,LUX,2015,5.0,95.0,country
+Luxembourg,LUX,2020,4.0,96.0,country
+Macao,MAC,2015,2.0,98.0,country
+Macao,MAC,2020,2.0,98.0,country
+Madagascar,MDG,2015,21.0,79.0,country
+Madagascar,MDG,2020,19.0,81.0,country
+Malawi,MWI,2015,21.0,79.0,country
+Malawi,MWI,2020,18.0,82.0,country
+Malaysia,MYS,2015,6.0,94.0,country
+Malaysia,MYS,2020,5.0,95.0,country
+Maldives,MDV,2015,12.0,88.0,country
+Maldives,MDV,2020,10.0,90.0,country
+Mali,MLI,2015,73.0,27.0,country
+Mali,MLI,2020,70.0,30.0,country
+Malta,MLT,2015,1.0,99.0,country
+Malta,MLT,2020,0.0,100.0,country
+Mauritius,MUS,2015,5.0,95.0,country
+Mauritius,MUS,2020,4.0,96.0,country
+Mexico,MEX,2015,6.0,94.0,country
+Mexico,MEX,2020,5.0,95.0,country
+Middle East and North Africa (OECD),,1870,95.8,4.2,aggregate
+Middle East and North Africa (OECD),,1880,95.3,4.7,aggregate
+Middle East and North Africa (OECD),,1890,94.7,5.3,aggregate
+Middle East and North Africa (OECD),,1900,94.2,5.8,aggregate
+Middle East and North Africa (OECD),,1910,92.9,7.1,aggregate
+Middle East and North Africa (OECD),,1920,92.5,7.5,aggregate
+Middle East and North Africa (OECD),,1930,91.3,8.7,aggregate
+Middle East and North Africa (OECD),,1940,89.5,10.5,aggregate
+Middle East and North Africa (OECD),,1950,86.0,14.0,aggregate
+Middle East and North Africa (OECD),,1960,78.9,21.1,aggregate
+Middle East and North Africa (OECD),,1970,71.2,28.8,aggregate
+Middle East and North Africa (OECD),,1980,60.6,39.4,aggregate
+Middle East and North Africa (OECD),,1990,44.8,55.2,aggregate
+Middle East and North Africa (OECD),,2000,26.2,73.8,aggregate
+Middle East and North Africa (OECD),,2010,33.7,66.3,aggregate
+Moldova,MDA,2015,0.0,100.0,country
+Moldova,MDA,2020,0.0,100.0,country
+Mongolia,MNG,2015,1.0,99.0,country
+Mongolia,MNG,2020,1.0,99.0,country
+Montenegro,MNE,2015,2.0,98.0,country
+Montenegro,MNE,2020,1.0,99.0,country
+Morocco,MAR,2015,39.0,61.0,country
+Morocco,MAR,2020,34.0,66.0,country
+Mozambique,MOZ,2015,58.0,42.0,country
+Mozambique,MOZ,2020,54.000004,45.999996,country
+Myanmar,MMR,2015,7.0,93.0,country
+Myanmar,MMR,2020,6.0,94.0,country
+Namibia,NAM,2015,8.0,92.0,country
+Namibia,NAM,2020,7.0,93.0,country
+Nepal,NPL,2015,38.0,62.0,country
+Nepal,NPL,2020,33.0,67.0,country
+Netherlands,NLD,2015,3.0,97.0,country
+Netherlands,NLD,2020,3.0,97.0,country
+New Caledonia,NCL,2015,4.0,96.0,country
+New Caledonia,NCL,2020,3.0,97.0,country
+New Zealand,NZL,2015,0.0,100.0,country
+New Zealand,NZL,2020,0.0,100.0,country
+Nicaragua,NIC,2015,17.0,83.0,country
+Nicaragua,NIC,2020,15.000001,85.0,country
+Niger,NER,2015,72.0,28.0,country
+Niger,NER,2020,67.0,33.0,country
+Nigeria,NGA,2015,28.0,72.0,country
+Nigeria,NGA,2020,23.0,77.0,country
+North Macedonia,MKD,2015,3.0,97.0,country
+North Macedonia,MKD,2020,2.0,98.0,country
+Norway,NOR,2015,0.0,100.0,country
+Norway,NOR,2020,0.0,100.0,country
+Pakistan,PAK,2015,47.0,53.0,country
+Pakistan,PAK,2020,43.0,57.0,country
+Palestine,PSE,2015,7.0,93.0,country
+Palestine,PSE,2020,5.0,95.0,country
+Panama,PAN,2015,5.0,95.0,country
+Panama,PAN,2020,4.0,96.0,country
+Paraguay,PRY,2015,4.0,96.0,country
+Paraguay,PRY,2020,3.0,97.0,country
+Peru,PER,2015,5.0,95.0,country
+Peru,PER,2020,4.0,96.0,country
+Philippines,PHL,2015,2.0,98.0,country
+Philippines,PHL,2020,1.0,99.0,country
+Poland,POL,2015,1.0,99.0,country
+Poland,POL,2020,0.0,100.0,country
+Portugal,PRT,2015,4.0,96.0,country
+Portugal,PRT,2020,3.0,97.0,country
+Puerto Rico,PRI,2015,2.0,98.0,country
+Puerto Rico,PRI,2020,2.0,98.0,country
+Qatar,QAT,2015,4.0,96.0,country
+Qatar,QAT,2020,3.0,97.0,country
+Romania,ROU,2015,2.0,98.0,country
+Romania,ROU,2020,1.0,99.0,country
+Russia,RUS,2015,0.0,100.0,country
+Russia,RUS,2020,0.0,100.0,country
+Rwanda,RWA,2015,24.0,76.0,country
+Rwanda,RWA,2020,20.0,80.0,country
+Saint Lucia,LCA,2015,2.0,98.0,country
+Saint Lucia,LCA,2020,1.0,99.0,country
+Saint Vincent and the Grenadines,VCT,2015,1.0,99.0,country
+Saint Vincent and the Grenadines,VCT,2020,1.0,99.0,country
+Samoa,WSM,2015,0.0,100.0,country
+Samoa,WSM,2020,0.0,100.0,country
+Sao Tome and Principe,STP,2015,9.0,91.0,country
+Sao Tome and Principe,STP,2020,7.0,93.0,country
+Saudi Arabia,SAU,2015,10.0,90.0,country
+Saudi Arabia,SAU,2020,8.0,92.0,country
+Senegal,SEN,2015,52.0,48.0,country
+Senegal,SEN,2020,47.0,53.0,country
+Serbia,SRB,2015,1.0,99.0,country
+Serbia,SRB,2020,1.0,99.0,country
+Sierra Leone,SLE,2015,52.0,48.0,country
+Sierra Leone,SLE,2020,49.0,51.0,country
+Singapore,SGP,2015,4.0,96.0,country
+Singapore,SGP,2020,3.0,97.0,country
+Slovakia,SVK,2015,0.0,100.0,country
+Slovakia,SVK,2020,0.0,100.0,country
+Slovenia,SVN,2015,0.0,100.0,country
+Slovenia,SVN,2020,0.0,100.0,country
+Somalia,SOM,2015,48.0,52.0,country
+Somalia,SOM,2020,43.0,57.0,country
+South Africa,ZAF,2015,5.0,95.0,aggregate
+South Africa,ZAF,2020,4.0,96.0,aggregate
+South Korea,KOR,2015,3.0,97.0,country
+South Korea,KOR,2020,2.0,98.0,country
+South and South-East Asia (OECD),,1870,98.2,1.8,aggregate
+South and South-East Asia (OECD),,1880,97.8,2.2,aggregate
+South and South-East Asia (OECD),,1890,97.5,2.5,aggregate
+South and South-East Asia (OECD),,1900,95.0,5.0,aggregate
+South and South-East Asia (OECD),,1910,93.7,6.3,aggregate
+South and South-East Asia (OECD),,1920,91.4,8.6,aggregate
+South and South-East Asia (OECD),,1930,88.5,11.5,aggregate
+South and South-East Asia (OECD),,1940,84.8,15.2,aggregate
+South and South-East Asia (OECD),,1950,80.3,19.7,aggregate
+South and South-East Asia (OECD),,1960,74.4,25.6,aggregate
+South and South-East Asia (OECD),,1970,65.6,34.4,aggregate
+South and South-East Asia (OECD),,1980,59.5,40.5,aggregate
+South and South-East Asia (OECD),,1990,46.3,53.7,aggregate
+South and South-East Asia (OECD),,2000,29.7,70.3,aggregate
+South and South-East Asia (OECD),,2010,34.1,65.9,aggregate
+Spain,ESP,2015,1.0,99.0,country
+Spain,ESP,2020,1.0,99.0,country
+Sub-Sahara Africa (OECD),,1870,98.2,1.8,aggregate
+Sub-Sahara Africa (OECD),,1880,98.0,2.0,aggregate
+Sub-Sahara Africa (OECD),,1890,97.6,2.4,aggregate
+Sub-Sahara Africa (OECD),,1900,97.1,2.9,aggregate
+Sub-Sahara Africa (OECD),,1910,96.4,3.6,aggregate
+Sub-Sahara Africa (OECD),,1920,95.6,4.4,aggregate
+Sub-Sahara Africa (OECD),,1930,93.7,6.3,aggregate
+Sub-Sahara Africa (OECD),,1940,90.5,9.5,aggregate
+Sub-Sahara Africa (OECD),,1950,86.6,13.4,aggregate
+Sub-Sahara Africa (OECD),,1960,79.6,20.4,aggregate
+Sub-Sahara Africa (OECD),,1970,74.9,25.1,aggregate
+Sub-Sahara Africa (OECD),,1980,67.9,32.1,aggregate
+Sub-Sahara Africa (OECD),,1990,54.8,45.2,aggregate
+Sub-Sahara Africa (OECD),,2000,34.6,65.4,aggregate
+Sub-Sahara Africa (OECD),,2010,41.6,58.4,aggregate
+Sudan,SDN,2015,56.0,44.0,country
+Sudan,SDN,2020,50.0,50.0,country
+Suriname,SUR,2015,0.0,100.0,country
+Suriname,SUR,2020,0.0,100.0,country
+Sweden,SWE,2015,0.0,100.0,country
+Sweden,SWE,2020,0.0,100.0,country
+Switzerland,CHE,2015,0.0,100.0,country
+Switzerland,CHE,2020,0.0,100.0,country
+Syria,SYR,2015,15.000001,85.0,country
+Syria,SYR,2020,12.0,88.0,country
+Tajikistan,TJK,2015,2.0,98.0,country
+Tajikistan,TJK,2020,2.0,98.0,country
+Tanzania,TZA,2015,15.000001,85.0,country
+Tanzania,TZA,2020,12.0,88.0,country
+Thailand,THA,2015,4.0,96.0,country
+Thailand,THA,2020,3.0,97.0,country
+Tonga,TON,2015,1.0,99.0,country
+Tonga,TON,2020,1.0,99.0,country
+Trinidad and Tobago,TTO,2015,1.0,99.0,country
+Trinidad and Tobago,TTO,2020,1.0,99.0,country
+Tunisia,TUN,2015,19.0,81.0,country
+Tunisia,TUN,2020,16.0,84.0,country
+Turkey,TUR,2015,7.0,93.0,country
+Turkey,TUR,2020,5.0,95.0,country
+Turkmenistan,TKM,2015,0.0,100.0,country
+Turkmenistan,TKM,2020,0.0,100.0,country
+Uganda,UGA,2015,17.0,83.0,country
+Uganda,UGA,2020,15.000001,85.0,country
+Ukraine,UKR,2015,0.0,100.0,country
+Ukraine,UKR,2020,0.0,100.0,country
+United Arab Emirates,ARE,2015,7.0,93.0,country
+United Arab Emirates,ARE,2020,6.0,94.0,country
+United Kingdom,GBR,2015,1.0,99.0,country
+United Kingdom,GBR,2020,1.0,99.0,country
+United States,USA,2015,1.0,99.0,country
+United States,USA,2020,0.0,100.0,country
+Uruguay,URY,2015,1.0,99.0,country
+Uruguay,URY,2020,1.0,99.0,country
+Vanuatu,VUT,2015,14.0,86.0,country
+Vanuatu,VUT,2020,11.0,89.0,country
+Venezuela,VEN,2015,4.0,96.0,country
+Venezuela,VEN,2020,3.0,97.0,country
+Vietnam,VNM,2015,5.0,95.0,country
+Vietnam,VNM,2020,5.0,95.0,country
+Western Europe (OECD),,1870,40.0,60.0,aggregate
+Western Europe (OECD),,1880,30.8,69.2,aggregate
+Western Europe (OECD),,1890,24.7,75.3,aggregate
+Western Europe (OECD),,1900,19.1,80.9,aggregate
+Western Europe (OECD),,1910,17.4,82.6,aggregate
+Western Europe (OECD),,1920,13.3,86.7,aggregate
+Western Europe (OECD),,1930,13.2,86.8,aggregate
+Western Europe (OECD),,1940,9.1,90.9,aggregate
+Western Europe (OECD),,1950,8.7,91.3,aggregate
+Western Europe (OECD),,1960,6.1,93.9,aggregate
+Western Europe (OECD),,1970,4.0,96.0,aggregate
+Western Europe (OECD),,1980,1.4,98.6,aggregate
+Western Europe (OECD),,1990,0.5,99.5,aggregate
+Western Europe (OECD),,2000,0.2,99.8,aggregate
+Western Europe (OECD),,2010,0.4,99.6,aggregate
+Western Offshoots (OECD),,1870,17.7,82.3,aggregate
+Western Offshoots (OECD),,1880,13.5,86.5,aggregate
+Western Offshoots (OECD),,1890,7.5,92.5,aggregate
+Western Offshoots (OECD),,1900,3.1,96.9,aggregate
+Western Offshoots (OECD),,1910,3.3,96.7,aggregate
+Western Offshoots (OECD),,1920,2.0,98.0,aggregate
+Western Offshoots (OECD),,1930,1.2,98.8,aggregate
+Western Offshoots (OECD),,1940,0.0,100.0,aggregate
+Western Offshoots (OECD),,1950,0.0,100.0,aggregate
+Western Offshoots (OECD),,1960,0.0,100.0,aggregate
+Western Offshoots (OECD),,1970,0.0,100.0,aggregate
+Western Offshoots (OECD),,1980,0.0,100.0,aggregate
+Western Offshoots (OECD),,1990,0.0,100.0,aggregate
+Western Offshoots (OECD),,2000,0.0,100.0,aggregate
+Western Offshoots (OECD),,2010,0.0,100.0,aggregate
+World,OWID_WRL,1820,82.81073,17.189274,aggregate
+World,OWID_WRL,1870,76.1,23.9,aggregate
+World,OWID_WRL,1880,73.3,26.7,aggregate
+World,OWID_WRL,1890,70.4,29.6,aggregate
+World,OWID_WRL,1900,66.8,33.2,aggregate
+World,OWID_WRL,1910,64.4,35.6,aggregate
+World,OWID_WRL,1920,61.4,38.6,aggregate
+World,OWID_WRL,1930,59.1,40.9,aggregate
+World,OWID_WRL,1940,54.1,45.9,aggregate
+World,OWID_WRL,1950,51.0,49.0,aggregate
+World,OWID_WRL,1960,46.3,53.7,aggregate
+World,OWID_WRL,1970,39.1,60.9,aggregate
+World,OWID_WRL,1980,37.0,63.0,aggregate
+World,OWID_WRL,1990,28.9,71.1,aggregate
+World,OWID_WRL,2000,18.5,81.5,aggregate
+World,OWID_WRL,2010,21.5,78.5,aggregate
+World,OWID_WRL,2015,14.0,86.0,aggregate
+World,OWID_WRL,2020,13.0,87.0,aggregate
+Zambia,ZMB,2015,6.0,94.0,country
+Zambia,ZMB,2020,5.0,95.0,country
+Zimbabwe,ZWE,2015,4.0,96.0,country
+Zimbabwe,ZWE,2020,3.0,97.0,country

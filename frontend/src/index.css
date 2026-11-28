@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F5F5F7;
+    color: #0F1115;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smoked Frosted Glass Black Surface — Global Pulse Style */
+.glass-black,
+.bento-card {
+  background: rgba(14, 15, 18, 0.80);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.5rem;
+  color: #FFFFFF;
+  box-shadow: 0 28px 60px -14px rgba(0, 0, 0, 0.45),
+              0 10px 24px -6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease,
+              background-color 0.22s ease;
+}
+
+.bento-card:hover {
+  background: rgba(18, 20, 24, 0.86);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 32px 68px -14px rgba(0, 0, 0, 0.55),
+              0 12px 28px -6px rgba(0, 0, 0, 0.30);
+}
+
+/* Leaflet map overrides */
+.leaflet-container {
+  background-color: #EFEFEF;
+  font-family: var(--font-sans);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.16);
+  border: 1px solid #E6E6EA;
+}
+
+.leaflet-tooltip {
+  background-color: rgba(12, 13, 16, 0.92);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.625rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.75rem;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-tooltip-top:before {
+  border-top-color: rgba(12, 13, 16, 0.92);
+}

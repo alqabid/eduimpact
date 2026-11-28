@@ -1,0 +1,21 @@
+from fastapi import APIRouter
+
+from app.api.v1 import (
+    education,
+    general,
+    overview,
+    predictions,
+    recommendations,
+    resources,
+    sustainability,
+)
+
+api_router = APIRouter(prefix="/api/v1")
+
+api_router.include_router(general.router)
+api_router.include_router(overview.router)
+api_router.include_router(education.router)
+api_router.include_router(predictions.router)
+api_router.include_router(recommendations.router)
+api_router.include_router(resources.router)
+api_router.include_router(sustainability.router)

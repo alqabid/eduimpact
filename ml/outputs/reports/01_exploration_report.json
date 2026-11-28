@@ -1,0 +1,133 @@
+{
+  "datasets": {
+    "basic_edu_share": {
+      "rows": 468,
+      "columns": [
+        "Entity",
+        "Code",
+        "Year",
+        "Share of population with no formal education, 1820-2020",
+        "Share of population with some formal education, 1820-2020"
+      ],
+      "dtypes": {
+        "Entity": "str",
+        "Code": "str",
+        "Year": "int64",
+        "Share of population with no formal education, 1820-2020": "float64",
+        "Share of population with some formal education, 1820-2020": "float64"
+      },
+      "missing_values": {
+        "Entity": 0,
+        "Code": 118,
+        "Year": 0,
+        "Share of population with no formal education, 1820-2020": 0,
+        "Share of population with some formal education, 1820-2020": 0
+      },
+      "duplicate_entity_code_year": 0,
+      "unique_entities": 175,
+      "unique_iso_codes": 167,
+      "year_min": 1820,
+      "year_max": 2020
+    },
+    "gender_edu_gap": {
+      "rows": 9228,
+      "columns": [
+        "Entity",
+        "Code",
+        "Year",
+        "Combined gross enrolment ratio for tertiary education, female",
+        "Combined gross enrolment ratio for tertiary education, male",
+        "Combined total net enrolment rate, secondary, male",
+        "Combined total net enrolment rate, secondary, female",
+        "Combined total net enrolment rate, primary, female",
+        "Combined total net enrolment rate, primary, male"
+      ],
+      "dtypes": {
+        "Entity": "str",
+        "Code": "str",
+        "Year": "int64",
+        "Combined gross enrolment ratio for tertiary education, female": "float64",
+        "Combined gross enrolment ratio for tertiary education, male": "float64",
+        "Combined total net enrolment rate, secondary, male": "float64",
+        "Combined total net enrolment rate, secondary, female": "float64",
+        "Combined total net enrolment rate, primary, female": "float64",
+        "Combined total net enrolment rate, primary, male": "float64"
+      },
+      "missing_values": {
+        "Entity": 0,
+        "Code": 666,
+        "Year": 0,
+        "Combined gross enrolment ratio for tertiary education, female": 977,
+        "Combined gross enrolment ratio for tertiary education, male": 977,
+        "Combined total net enrolment rate, secondary, male": 2690,
+        "Combined total net enrolment rate, secondary, female": 2690,
+        "Combined total net enrolment rate, primary, female": 2373,
+        "Combined total net enrolment rate, primary, male": 2373
+      },
+      "duplicate_entity_code_year": 0,
+      "unique_entities": 227,
+      "unique_iso_codes": 208,
+      "year_min": 1820,
+      "year_max": 2021
+    },
+    "learning_adjusted_years": {
+      "rows": 637,
+      "columns": [
+        "Entity",
+        "Code",
+        "Year",
+        "Learning-Adjusted Years of School"
+      ],
+      "dtypes": {
+        "Entity": "str",
+        "Code": "str",
+        "Year": "int64",
+        "Learning-Adjusted Years of School": "float64"
+      },
+      "missing_values": {
+        "Entity": 0,
+        "Code": 36,
+        "Year": 0,
+        "Learning-Adjusted Years of School": 0
+      },
+      "duplicate_entity_code_year": 0,
+      "unique_entities": 185,
+      "unique_iso_codes": 174,
+      "year_min": 2010,
+      "year_max": 2020
+    },
+    "out_of_school_children": {
+      "rows": 2580,
+      "columns": [
+        "Entity",
+        "Code",
+        "Year",
+        "Out-of-school children, adolescents and youth of primary and secondary school age, male (number)",
+        "Out-of-school children, adolescents and youth of primary and secondary school age, female (number)"
+      ],
+      "dtypes": {
+        "Entity": "str",
+        "Code": "str",
+        "Year": "int64",
+        "Out-of-school children, adolescents and youth of primary and secondary school age, male (number)": "float64",
+        "Out-of-school children, adolescents and youth of primary and secondary school age, female (number)": "float64"
+      },
+      "missing_values": {
+        "Entity": 0,
+        "Code": 500,
+        "Year": 0,
+        "Out-of-school children, adolescents and youth of primary and secondary school age, male (number)": 3,
+        "Out-of-school children, adolescents and youth of primary and secondary school age, female (number)": 3
+      },
+      "duplicate_entity_code_year": 0,
+      "unique_entities": 192,
+      "unique_iso_codes": 182,
+      "year_min": 1970,
+      "year_max": 2019
+    }
+  },
+  "cross_dataset_overlap": {
+    "lays_gender_common_country_years": 468,
+    "lays_gender_complete_6_features": 97
+  }
+}
