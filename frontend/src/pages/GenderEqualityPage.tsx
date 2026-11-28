@@ -103,7 +103,7 @@ export function GenderEqualityPage() {
     },
     {
       key: 'primaryGap',
-      header: 'Primary Gap (Fâˆ’M)',
+      header: 'Primary Gap (F−M)',
       align: 'right',
       sortValue: (r) => r.primaryGenderGap,
       render: (r) => (
@@ -168,12 +168,12 @@ export function GenderEqualityPage() {
     <div>
       <PageHeader
         title="Gender Equality & Parity Analysis"
-        description="Evaluate gender gaps (Female âˆ’ Male) and Gender Parity Index (Female Ã· Male) across primary, secondary, and tertiary education."
+        description="Evaluate gender gaps (Female − Male) and Gender Parity Index (Female ÷ Male) across primary, secondary, and tertiary education."
         dataSourceType={meta?.dataSourceType ?? 'DEMO_SAMPLE'}
       />
 
       <InfoBanner tone="warning" title="Methodological Integrity: NER vs. GER">
-        <strong>Primary and Secondary Net Enrolment Rates (NER)</strong> measure age-specific participation (0â€“100%). <strong>Tertiary Gross Enrolment Ratio (GER)</strong> includes students of any age divided by the 5-year post-secondary cohort and can exceed 100%. These two metrics are displayed separately and never averaged together.
+        <strong>Primary and Secondary Net Enrolment Rates (NER)</strong> measure age-specific participation (0–100%). <strong>Tertiary Gross Enrolment Ratio (GER)</strong> includes students of any age divided by the 5-year post-secondary cohort and can exceed 100%. These two metrics are displayed separately and never averaged together.
       </InfoBanner>
 
       <MetricStrip
@@ -181,13 +181,13 @@ export function GenderEqualityPage() {
           {
             label: 'Primary GPI (Mean)',
             value: formatRatio(avgPrimaryGpi),
-            badge: 'F Ã· M',
-            subtext: 'Parity band: 0.97 â€“ 1.03',
+            badge: 'F ÷ M',
+            subtext: 'Parity band: 0.97 – 1.03',
           },
           {
             label: 'Primary Gender Gap',
             value: formatSignedPoints(avgPrimaryGap),
-            badge: 'F âˆ’ M',
+            badge: 'F − M',
             subtext: 'Negative indicates female under-enrolment',
           },
           {
@@ -200,7 +200,7 @@ export function GenderEqualityPage() {
             label: 'Tertiary GPI (Mean)',
             value: formatRatio(avgTertiaryGpi),
             badge: 'GER Ratio',
-            subtext: 'Gross ratio â€” isolated from NER',
+            subtext: 'Gross ratio — isolated from NER',
           },
         ]}
       />
@@ -208,7 +208,7 @@ export function GenderEqualityPage() {
       <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ChartContainer
           title="Gender Enrolment Comparison by Level"
-          subtitle={`${levelLabel} Â· Year ${selectedYear}`}
+          subtitle={`${levelLabel} · Year ${selectedYear}`}
           rightSlot={
             <div className="inline-flex rounded-full border border-white/15 bg-black/40 p-0.5 text-xs">
               {(['primary', 'secondary', 'tertiary'] as EducationLevel[]).map((lvl) => (
@@ -253,7 +253,7 @@ export function GenderEqualityPage() {
 
         <ChartContainer
           title="Historical Primary Gender Parity Index (GPI)"
-          subtitle="Longitudinal progression toward the 0.97â€“1.03 parity band"
+          subtitle="Longitudinal progression toward the 0.97–1.03 parity band"
           footerNote="GPI < 0.97 indicates female disadvantage; GPI > 1.03 indicates male disadvantage."
         >
           <div className="h-72 w-full">

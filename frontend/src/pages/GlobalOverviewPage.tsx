@@ -71,7 +71,7 @@ export function GlobalOverviewPage() {
                 <span>{summary.countriesAnalysed} Countries</span>
               </div>
               <div className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] font-medium text-neutral-600 backdrop-blur-md">
-                {meta?.isMock ? `DEMO Â· ${summary.referenceYear}` : `LIVE Â· ${summary.referenceYear}`}
+                {meta?.isMock ? `DEMO · ${summary.referenceYear}` : `LIVE · ${summary.referenceYear}`}
               </div>
             </div>
 
@@ -153,7 +153,7 @@ export function GlobalOverviewPage() {
               {spotlightTab === 'overview' && (
                 <div className="mt-5 space-y-3">
                   <p className="text-xs font-semibold text-emerald-800">
-                    Global Education Intelligence Â· {summary.referenceYear}
+                    Global Education Intelligence · {summary.referenceYear}
                   </p>
                   <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
                     Global Access & Learning Quality Brief
@@ -167,7 +167,7 @@ export function GlobalOverviewPage() {
               {spotlightTab === 'priorities' && (
                 <div className="mt-5 space-y-3">
                   <p className="text-xs font-semibold text-rose-300">
-                    Priority Alert Â· {topPriority?.countryName ?? 'Global'}
+                    Priority Alert · {topPriority?.countryName ?? 'Global'}
                   </p>
                   <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
                     {topPriority?.challengeTitle ?? 'Priority Intervention Signals'}
@@ -182,7 +182,7 @@ export function GlobalOverviewPage() {
               {spotlightTab === 'sdg12' && (
                 <div className="mt-5 space-y-3">
                   <p className="text-xs font-semibold text-emerald-800">
-                    SDG 12 Â· Responsible Consumption
+                    SDG 12 · Responsible Consumption
                   </p>
                   <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
                     Circular Textbook & Resource Allocation
@@ -197,7 +197,7 @@ export function GlobalOverviewPage() {
             {/* Bottom Attribution & Action */}
             <div className="mt-6 flex items-center justify-between border-t border-neutral-200/80 pt-4">
               <div className="flex items-center gap-2.5">
-                <EduImpactLogo variant="light" className="h-6 w-auto" />
+                <EduImpactLogo variant="dark" className="h-6 w-auto" />
               </div>
               <Link
                 to={
@@ -235,29 +235,24 @@ export function GlobalOverviewPage() {
               to="/info/data-sources"
               className="text-xs font-semibold text-emerald-800 hover:underline"
             >
-              Data Sources â†’
+              Data Sources →
             </Link>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {/* Card 1: Education Access â€” Smoked Frosted Glass Card (Onda style) */}
+            {/* Card 1: Education Access — Smoked Frosted Glass Card (Onda style) */}
             <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-neutral-950 transition-all duration-300 hover:-translate-y-1">
-              {/* Top Rounded Photo Window with Floating Glass Pills */}
-              <div className="relative h-36 overflow-hidden rounded-2xl">
+              {/* Top Rounded Photo Window with Soft White Fade */}
+              <div className="relative h-40 overflow-hidden rounded-2xl">
                 <img
-                  src="/images/edu-access.jpg"
+                  src="/images/slide-access.jpg"
                   alt="Education Access"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
-                <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1.5">
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
-                    Counts Only
-                  </span>
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
-                    {summary.countriesAnalysed} Countries
-                  </span>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/95 via-white/60 to-transparent"
+                />
               </div>
 
               {/* Clean Hairline Info + Crisp White Mini Chart */}
@@ -301,30 +296,25 @@ export function GlobalOverviewPage() {
 
                 <Link
                   to="/education/access"
-                  className="block w-full rounded-full bg-white py-2.5 text-center text-xs font-bold text-neutral-950 shadow-md transition-transform hover:scale-[1.02] hover:bg-neutral-100"
+                  className="block w-full rounded-full bg-slate-950 py-2.5 text-center text-xs font-bold text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-slate-800"
                 >
                   Explore Access
                 </Link>
               </div>
             </div>
 
-            {/* Card 2: Gender Parity â€” Smoked Frosted Glass Card (Onda style) */}
+            {/* Card 2: Gender Parity — Smoked Frosted Glass Card (Onda style) */}
             <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-neutral-950 transition-all duration-300 hover:-translate-y-1">
-              <div className="relative h-36 overflow-hidden rounded-2xl">
+              <div className="relative h-40 overflow-hidden rounded-2xl">
                 <img
-                  src="/images/edu-parity.jpg"
+                  src="/images/slide-retention.jpg"
                   alt="Gender Parity"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
-                <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1.5">
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
-                    Primary NER
-                  </span>
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
-                    0.97â€“1.03 Band
-                  </span>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/95 via-white/60 to-transparent"
+                />
               </div>
 
               <div className="mt-4 space-y-3 px-1">
@@ -369,30 +359,25 @@ export function GlobalOverviewPage() {
 
                 <Link
                   to="/education/gender"
-                  className="block w-full rounded-full bg-white py-2.5 text-center text-xs font-bold text-neutral-950 shadow-md transition-transform hover:scale-[1.02] hover:bg-neutral-100"
+                  className="block w-full rounded-full bg-slate-950 py-2.5 text-center text-xs font-bold text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-slate-800"
                 >
                   Explore Parity
                 </Link>
               </div>
             </div>
 
-            {/* Card 3: Learning Quality â€” Smoked Frosted Glass Card (Onda style) */}
+            {/* Card 3: Learning Quality — Smoked Frosted Glass Card (Onda style) */}
             <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-neutral-950 transition-all duration-300 hover:-translate-y-1">
-              <div className="relative h-36 overflow-hidden rounded-2xl">
+              <div className="relative h-40 overflow-hidden rounded-2xl">
                 <img
-                  src="/images/edu-learning.jpg"
+                  src="/images/slide-matched.jpg"
                   alt="Learning Quality"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
-                <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1.5">
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
-                    LAYS Index
-                  </span>
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
-                    5yr Trend
-                  </span>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/95 via-white/60 to-transparent"
+                />
               </div>
 
               <div className="mt-4 space-y-3 px-1">
@@ -442,7 +427,7 @@ export function GlobalOverviewPage() {
 
                 <Link
                   to="/education/learning"
-                  className="block w-full rounded-full bg-white py-2.5 text-center text-xs font-bold text-neutral-950 shadow-md transition-transform hover:scale-[1.02] hover:bg-neutral-100"
+                  className="block w-full rounded-full bg-slate-950 py-2.5 text-center text-xs font-bold text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-slate-800"
                 >
                   Explore Quality
                 </Link>
@@ -478,37 +463,37 @@ export function GlobalOverviewPage() {
           <div className="mt-3 flex flex-wrap gap-1.5">
             <Link
               to="/education/access"
-              className="rounded-full border border-neutral-200/70 bg-neutral-50/80 px-2.5 py-1 text-[10px] font-semibold text-neutral-700 hover:bg-neutral-200/70"
+              className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"
             >
-              â€¢ Access
+              Access
             </Link>
             <Link
               to="/education/learning"
-              className="rounded-full border border-neutral-200/70 bg-neutral-50/80 px-2.5 py-1 text-[10px] font-semibold text-neutral-700 hover:bg-neutral-200/70"
+              className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"
             >
-              â€¢ LAYS
+              LAYS
             </Link>
             <Link
               to="/education/gender"
-              className="rounded-full border border-neutral-200/70 bg-neutral-50/80 px-2.5 py-1 text-[10px] font-semibold text-neutral-700 hover:bg-neutral-200/70"
+              className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"
             >
-              â€¢ GPI
+              GPI
             </Link>
             <Link
               to="/sustainability/resources"
-              className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800 hover:bg-emerald-100"
+              className="rounded-full border border-slate-300 bg-slate-950 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-slate-800"
             >
-              + SDG 12
+              SDG 12
             </Link>
           </div>
 
-          {/* Inner Dark Sparkline Metric Box */}
+          {/* Inner Sparkline Metric Box */}
           <div className="mt-4 rounded-2xl border border-neutral-200/80 bg-neutral-50/90 p-4 backdrop-blur-md">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold text-neutral-700">
                 Formal Education Share
               </span>
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-900">
+              <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-800">
                 5yr Trend
               </span>
             </div>
@@ -622,7 +607,7 @@ export function GlobalOverviewPage() {
                 to="/intelligence/priorities"
                 className="block pt-1 text-center text-xs font-semibold text-emerald-800 hover:underline"
               >
-                View All Priority Signals â†’
+                View All Priority Signals →
               </Link>
             </div>
           ) : (

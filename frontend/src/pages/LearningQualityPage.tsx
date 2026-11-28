@@ -119,7 +119,7 @@ export function LearningQualityPage() {
       />
 
       <InfoBanner tone="teal" title="Attendance vs. Learning Outcomes">
-        <strong>School attendance and actual learning outcomes are distinct concepts.</strong> A country can achieve high primary enrolment (&gt;90%) while students only acquire 5â€“6 learning-adjusted years of schooling due to instructional quality gaps.
+        <strong>School attendance and actual learning outcomes are distinct concepts.</strong> A country can achieve high primary enrolment (&gt;90%) while students only acquire 5–6 learning-adjusted years of schooling due to instructional quality gaps.
       </InfoBanner>
 
       <MetricStrip
@@ -243,7 +243,7 @@ export function LearningQualityPage() {
       <div className="mb-6">
         <ChartContainer
           title="Historical Trajectory: Expected Schooling vs. LAYS"
-          subtitle="Gap between total expected years and learning-adjusted years (2019â€“2023)"
+          subtitle="Gap between total expected years and learning-adjusted years (2019–2023)"
         >
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
