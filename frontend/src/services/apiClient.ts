@@ -8,7 +8,7 @@ export const USE_MOCK_BY_DEFAULT =
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 12000,
+  timeout: 65000,
   headers: {
     'Content-Type': 'application/json',
   },
