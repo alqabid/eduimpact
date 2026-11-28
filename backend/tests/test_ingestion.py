@@ -62,3 +62,26 @@ def test_csv_validation_and_import_preserves_nulls(tmp_path: Path, db_session: S
     )
     assert oosc_female is not None
     assert oosc_female.value is None
+
+
+def test_skip_loaded_resumes_partial_ingestion(tmp_path: Path, db_session: Session):
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    (raw_dir / "basic_edu_share.csv").write_text(
+        'Entity,Code,Year,"Share of population with no formal education, 1820-2020","Share of population with some formal education, 1820-2020"\n'
+        "Ghana,GHA,2020,12.5,87.5\n",
+        encoding="utf-8",
+    )
+    (raw_dir / "learning_adjusted_years.csv").write_text(
+        "Entity,Code,Year,Learning-Adjusted Years of School\nGhana,GHA,2020,6.0\n",
+        encoding="utf-8",
+    )
+
+    # Simulate an interrupted run: only basic_edu_share.csv was loaded previously.
+    first = import_all_datasets(db_session, raw_dir, skip_loaded=True)
+    assert first["basic_edu_share.csv"] == 2
+    assert first["learning_adjusted_years.csv"] == 1
+
+    second = import_all_datasets(db_session, raw_dir, skip_loaded=True)
+    assert second["basic_edu_share.csv"] == 0
+    assert second["learning_adjusted_years.csv"] == 0

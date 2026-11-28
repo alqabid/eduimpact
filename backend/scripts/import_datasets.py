@@ -162,7 +162,7 @@ def ingest_csv_file(
     return len(payloads)
 
 
-def import_all_datasets(db: Session, raw_dir: Path) -> Dict[str, int]:
+def import_all_datasets(db: Session, raw_dir: Path, skip_loaded: bool = False) -> Dict[str, int]:
     indicators = ensure_indicators(db)
     entity_cache: Dict[str, Entity] = {}
     for ent in db.scalars(select(Entity)).all():
@@ -176,8 +176,23 @@ def import_all_datasets(db: Session, raw_dir: Path) -> Dict[str, int]:
         "learning_adjusted_years.csv",
         "out_of_school_children.csv",
     ):
+        if skip_loaded and dataset_already_loaded(db, fname):
+            logger.info("Skipping %s: observations already present", fname)
+            counts[fname] = 0
+            continue
         counts[fname] = ingest_csv_file(db, raw_dir / fname, indicators, entity_cache)
     return counts
+
+
+def dataset_already_loaded(db: Session, source_file: str) -> bool:
+    return (
+        db.scalar(
+            select(EducationObservation.id)
+            .where(EducationObservation.source_dataset == source_file)
+            .limit(1)
+        )
+        is not None
+    )
 
 
 if __name__ == "__main__":
@@ -185,8 +200,13 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Import EduImpact CSV datasets into PostgreSQL")
     parser.add_argument("--data-dir", type=Path, default=Path("./data/raw"))
+    parser.add_argument(
+        "--skip-loaded",
+        action="store_true",
+        help="Skip CSV files whose observations already exist (fast, safe on every deploy).",
+    )
     args = parser.parse_args()
 
     with SessionLocal() as session:
-        summary = import_all_datasets(session, args.data_dir)
+        summary = import_all_datasets(session, args.data_dir, skip_loaded=args.skip_loaded)
         print("Ingestion summary:", summary)
