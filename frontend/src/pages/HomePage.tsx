@@ -206,8 +206,7 @@ export function HomePage() {
       <main className="relative z-10 mx-auto max-w-6xl px-6 pt-4 pb-20">
         <section className="relative grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="animate-fade-up pb-8 lg:col-span-7 lg:pb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-slate-900" />
+            <div className="inline-flex items-center rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs">
               SDG 4 Education Quality &amp; SDG 12 Resource Efficiency
             </div>
 
