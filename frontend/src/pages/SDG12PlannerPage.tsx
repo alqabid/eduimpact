@@ -55,8 +55,8 @@ export function SDG12PlannerPage() {
       sortValue: (r) => r.countryName,
       render: (r) => (
         <div>
-          <span className="font-medium text-white">{r.countryName}</span>
-          <span className="ml-1.5 text-xs text-neutral-400">{r.iso3}</span>
+          <span className="font-semibold text-neutral-950">{r.countryName}</span>
+          <span className="ml-1.5 text-xs text-neutral-500">{r.iso3}</span>
         </div>
       ),
     },
@@ -64,7 +64,7 @@ export function SDG12PlannerPage() {
       key: 'failureLabel',
       header: 'Bottleneck',
       sortValue: (r) => r.failureLabel,
-      render: (r) => <span className="text-xs text-neutral-200">{r.failureLabel}</span>,
+      render: (r) => <span className="text-xs text-neutral-700">{r.failureLabel}</span>,
     },
     {
       key: 'efficiencyScore',
@@ -87,7 +87,7 @@ export function SDG12PlannerPage() {
       align: 'right',
       sortValue: (r) => r.allocatedKits,
       render: (r) => (
-        <span className="font-semibold text-emerald-300">
+        <span className="font-semibold text-emerald-700">
           {r.allocatedKits.toLocaleString()}
         </span>
       ),
@@ -99,11 +99,11 @@ export function SDG12PlannerPage() {
       sortValue: (r) => (r.curriculumGrantAssigned ? 1 : 0),
       render: (r) =>
         r.curriculumGrantAssigned ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
+          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
             <Leaf className="h-3 w-3" /> Assigned
           </span>
         ) : (
-          <span className="text-xs text-neutral-500">—</span>
+          <span className="text-xs text-neutral-400">—</span>
         ),
     },
     {
@@ -124,10 +124,10 @@ export function SDG12PlannerPage() {
         badgeText="Scenario Planner (Stated Assumptions)"
       />
 
-      <div className="bento-card p-5">
+      <div className="bento-card animate-fade-up p-5">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-neutral-300">
+            <label className="mb-1.5 block text-xs font-semibold text-neutral-700">
               Reusable Learning Kits
             </label>
             <input
@@ -137,12 +137,12 @@ export function SDG12PlannerPage() {
               step={5000}
               value={reusableKits}
               onChange={(e) => setReusableKits(Math.max(100, Number(e.target.value) || 100))}
-              className="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-sm text-white focus:outline-none"
+              className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-950 focus:border-neutral-900 focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-neutral-300">
+            <label className="mb-1.5 block text-xs font-semibold text-neutral-700">
               Sustainability Curricula Grants
             </label>
             <input
@@ -151,37 +151,37 @@ export function SDG12PlannerPage() {
               max={200}
               value={curriculaGrants}
               onChange={(e) => setCurriculaGrants(Math.max(1, Number(e.target.value) || 1))}
-              className="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-sm text-white focus:outline-none"
+              className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-950 focus:border-neutral-900 focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-neutral-300">
+            <label className="mb-1.5 block text-xs font-semibold text-neutral-700">
               Focus Region
             </label>
             <select
               value={focusRegion}
               onChange={(e) => setFocusRegion(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-sm text-white focus:outline-none"
+              className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-950 focus:border-neutral-900 focus:outline-none"
             >
               <option value="ALL">All Regions</option>
               <option value="Sub-Saharan Africa">Sub-Saharan Africa</option>
               <option value="South Asia">South Asia</option>
-              <option value="Middle East & North Africa">Middle East & North Africa</option>
-              <option value="Latin America & Caribbean">Latin America & Caribbean</option>
-              <option value="East Asia & Pacific">East Asia & Pacific</option>
-              <option value="Europe & Central Asia">Europe & Central Asia</option>
+              <option value="Middle East & North Africa">Middle East &amp; North Africa</option>
+              <option value="Latin America & Caribbean">Latin America &amp; Caribbean</option>
+              <option value="East Asia & Pacific">East Asia &amp; Pacific</option>
+              <option value="Europe & Central Asia">Europe &amp; Central Asia</option>
             </select>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-neutral-300">
+            <label className="mb-1.5 block text-xs font-semibold text-neutral-700">
               Target Bottleneck
             </label>
             <select
               value={targetArchetype}
               onChange={(e) => setTargetArchetype(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-sm text-white focus:outline-none"
+              className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-950 focus:border-neutral-900 focus:outline-none"
             >
               <option value="ALL">All Bottlenecks</option>
               <option value="QUALITY_TRAP">Quality Trap</option>
@@ -193,19 +193,19 @@ export function SDG12PlannerPage() {
           </div>
 
           <div className="flex flex-col justify-between gap-2">
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-neutral-200">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-neutral-700">
               <input
                 type="checkbox"
                 checked={prioritizeClimate}
                 onChange={(e) => setPrioritizeClimate(e.target.checked)}
-                className="h-4 w-4 accent-emerald-400"
+                className="h-4 w-4 accent-emerald-600"
               />
               Prioritize ND-GAIN climate risk
             </label>
             <button
               type="button"
               onClick={() => void runPlan()}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-neutral-950 transition hover:bg-neutral-200"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-neutral-800"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Run Allocation Plan

@@ -67,7 +67,7 @@ export function LearningQualityPage() {
       sortValue: (r) => r.countryName,
       render: (r) => (
         <div>
-          <span className="font-semibold text-white">{r.countryName}</span>
+          <span className="font-semibold text-neutral-950">{r.countryName}</span>
           <span className="ml-1.5 font-mono text-xs text-neutral-400">{r.iso3}</span>
         </div>
       ),
@@ -194,7 +194,7 @@ export function LearningQualityPage() {
                       lays: number;
                     };
                     return (
-                      <div className="rounded-xl border border-white/15 bg-[#121315] p-2.5 text-xs text-white shadow-lg">
+                      <div className="rounded-xl border border-neutral-200 bg-white/95 p-2.5 text-xs text-neutral-950 shadow-lg">
                         <p className="font-semibold">{p.name}</p>
                         <p className="text-neutral-300">Primary NER: {p.enrolment.toFixed(1)}%</p>
                         <p className="font-medium text-teal-300">LAYS: {p.lays.toFixed(1)} yrs</p>

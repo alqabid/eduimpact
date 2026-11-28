@@ -38,12 +38,12 @@ const ARCHETYPE_COLORS: Record<FailureArchetype, string> = {
 };
 
 const ARCHETYPE_BADGE: Record<FailureArchetype, string> = {
-  ACCESS_GAP: 'border-rose-500/40 bg-rose-500/15 text-rose-200',
-  RETENTION_LEAK: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
-  QUALITY_TRAP: 'border-sky-500/40 bg-sky-500/15 text-sky-200',
-  GENDER_BARRIER: 'border-violet-500/40 bg-violet-500/15 text-violet-200',
-  READY_TO_SCALE: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200',
-  INSUFFICIENT_DATA: 'border-white/15 bg-white/5 text-neutral-400',
+  ACCESS_GAP: 'border-rose-200 bg-rose-50 text-rose-800',
+  RETENTION_LEAK: 'border-amber-200 bg-amber-50 text-amber-800',
+  QUALITY_TRAP: 'border-sky-200 bg-sky-50 text-sky-800',
+  GENDER_BARRIER: 'border-violet-200 bg-violet-50 text-violet-800',
+  READY_TO_SCALE: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+  INSUFFICIENT_DATA: 'border-neutral-200 bg-neutral-100 text-neutral-600',
 };
 
 export function WhereToActPage() {
@@ -114,8 +114,8 @@ export function WhereToActPage() {
           onClick={() => setSelectedProfile(r)}
           className="text-left hover:underline"
         >
-          <span className="font-medium text-white">{r.countryName}</span>
-          <span className="ml-1.5 text-xs text-neutral-400">{r.iso3}</span>
+          <span className="font-semibold text-neutral-950">{r.countryName}</span>
+          <span className="ml-1.5 text-xs text-neutral-500">{r.iso3}</span>
         </button>
       ),
     },
@@ -126,9 +126,9 @@ export function WhereToActPage() {
       sortValue: (r) => r.efficiencyScore ?? -1,
       render: (r) =>
         r.efficiencyScore !== null ? (
-          <span className="font-semibold text-white">{r.efficiencyScore.toFixed(1)}</span>
+          <span className="font-semibold text-neutral-950">{r.efficiencyScore.toFixed(1)}</span>
         ) : (
-          <span className="text-neutral-500">—</span>
+          <span className="text-neutral-400">—</span>
         ),
     },
     {
@@ -171,8 +171,8 @@ export function WhereToActPage() {
       header: 'Matched SDG 12 Action',
       render: (r) => (
         <div className="max-w-xs">
-          <p className="text-xs font-medium text-emerald-300">{r.matchedInterventionTitle}</p>
-          <p className="mt-0.5 line-clamp-2 text-[11px] text-neutral-400">
+          <p className="text-xs font-semibold text-emerald-700">{r.matchedInterventionTitle}</p>
+          <p className="mt-0.5 line-clamp-2 text-[11px] text-neutral-500">
             {r.whyThisPreventsWaste}
           </p>
         </div>
@@ -242,10 +242,10 @@ export function WhereToActPage() {
                 key={key}
                 type="button"
                 onClick={() => setArchetypeFilter(key)}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                   archetypeFilter === key
-                    ? 'border-white/35 bg-white text-neutral-950'
-                    : 'border-white/10 bg-black/50 text-neutral-300 hover:bg-white/10'
+                    ? 'border-neutral-950 bg-neutral-950 text-white shadow-sm'
+                    : 'border-neutral-200 bg-white/85 text-neutral-600 hover:border-neutral-300 hover:bg-white hover:text-neutral-950'
                 }`}
               >
                 {label}
@@ -261,18 +261,18 @@ export function WhereToActPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <ScatterChart margin={{ top: 12, right: 16, bottom: 12, left: 0 }}>
-                    <CartesianGrid stroke="rgba(255,255,255,0.08)" />
+                    <CartesianGrid stroke="rgba(15,23,42,0.08)" />
                     <XAxis
                       type="number"
                       dataKey="efficiencyScore"
                       name="Efficiency Priority"
                       domain={[0, 100]}
-                      tick={{ fill: '#a3a3a3', fontSize: 11 }}
+                      tick={{ fill: '#64748b', fontSize: 11 }}
                       label={{
                         value: 'Education Efficiency Priority (0–100)',
                         position: 'insideBottom',
                         offset: -4,
-                        fill: '#a3a3a3',
+                        fill: '#64748b',
                         fontSize: 11,
                       }}
                     />
@@ -281,16 +281,16 @@ export function WhereToActPage() {
                       dataKey="climateUrgencyScore"
                       name="Climate Urgency"
                       domain={[0, 100]}
-                      tick={{ fill: '#a3a3a3', fontSize: 11 }}
+                      tick={{ fill: '#64748b', fontSize: 11 }}
                     />
                     <ZAxis type="number" dataKey="oosc" range={[40, 240]} />
                     <Tooltip
                       cursor={{ strokeDasharray: '3 3' }}
                       contentStyle={{
-                        backgroundColor: 'rgba(10,10,12,0.92)',
-                        border: '1px solid rgba(255,255,255,0.15)',
+                        backgroundColor: 'rgba(255,255,255,0.96)',
+                        border: '1px solid rgba(15,23,42,0.1)',
                         borderRadius: '12px',
-                        color: '#fff',
+                        color: '#0f172a',
                         fontSize: '12px',
                       }}
                       formatter={(val: unknown, name: unknown) => [
@@ -321,24 +321,24 @@ export function WhereToActPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={archetypeBars} margin={{ top: 12, right: 16, bottom: 12, left: 0 }}>
-                    <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
+                    <CartesianGrid stroke="rgba(15,23,42,0.08)" vertical={false} />
                     <XAxis
                       dataKey="label"
-                      tick={{ fill: '#d4d4d4', fontSize: 11 }}
+                      tick={{ fill: '#475569', fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
-                      tick={{ fill: '#a3a3a3', fontSize: 11 }}
+                      tick={{ fill: '#64748b', fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: 'rgba(10,10,12,0.92)',
-                        border: '1px solid rgba(255,255,255,0.15)',
+                        backgroundColor: 'rgba(255,255,255,0.96)',
+                        border: '1px solid rgba(15,23,42,0.1)',
                         borderRadius: '12px',
-                        color: '#fff',
+                        color: '#0f172a',
                         fontSize: '12px',
                       }}
                     />
@@ -362,43 +362,43 @@ export function WhereToActPage() {
                   >
                     {activeDetail.failureLabel}
                   </span>
-                  <h3 className="mt-2 text-lg font-semibold text-white">
+                  <h3 className="mt-2 text-lg font-semibold text-neutral-950">
                     {activeDetail.countryName} ({activeDetail.iso3}) —{' '}
                     {activeDetail.matchedInterventionTitle}
                   </h3>
-                  <p className="mt-1 text-sm text-neutral-300">
+                  <p className="mt-1 text-sm text-neutral-600">
                     {activeDetail.matchedInterventionSummary}
                   </p>
-                  <p className="mt-2 text-xs text-emerald-300">
+                  <p className="mt-2 text-xs text-emerald-700">
                     <strong>Why this prevents waste:</strong> {activeDetail.whyThisPreventsWaste}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-right sm:grid-cols-4">
-                  <div className="rounded-xl border border-white/10 bg-black/40 px-3 py-2">
-                    <div className="text-[11px] text-neutral-400">OOSC</div>
-                    <div className="text-sm font-semibold text-white">
+                  <div className="rounded-xl border border-neutral-200/80 bg-neutral-50/90 px-3 py-2">
+                    <div className="text-[11px] text-neutral-500">OOSC</div>
+                    <div className="text-sm font-semibold text-neutral-950">
                       {activeDetail.ooscTotal !== null
                         ? formatCount(activeDetail.ooscTotal, true)
                         : '—'}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/10 bg-black/40 px-3 py-2">
-                    <div className="text-[11px] text-neutral-400">Drop-off Proxy</div>
-                    <div className="text-sm font-semibold text-white">
+                  <div className="rounded-xl border border-neutral-200/80 bg-neutral-50/90 px-3 py-2">
+                    <div className="text-[11px] text-neutral-500">Drop-off Proxy</div>
+                    <div className="text-sm font-semibold text-neutral-950">
                       {activeDetail.retentionDropOffPp !== null
                         ? `${activeDetail.retentionDropOffPp.toFixed(1)} pp`
                         : '—'}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/10 bg-black/40 px-3 py-2">
-                    <div className="text-[11px] text-neutral-400">LAYS</div>
-                    <div className="text-sm font-semibold text-white">
+                  <div className="rounded-xl border border-neutral-200/80 bg-neutral-50/90 px-3 py-2">
+                    <div className="text-[11px] text-neutral-500">LAYS</div>
+                    <div className="text-sm font-semibold text-neutral-950">
                       {activeDetail.lays !== null ? `${activeDetail.lays.toFixed(1)}y` : '—'}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/10 bg-black/40 px-3 py-2">
-                    <div className="text-[11px] text-neutral-400">ND-GAIN Vuln.</div>
-                    <div className="text-sm font-semibold text-white">
+                  <div className="rounded-xl border border-neutral-200/80 bg-neutral-50/90 px-3 py-2">
+                    <div className="text-[11px] text-neutral-500">ND-GAIN Vuln.</div>
+                    <div className="text-sm font-semibold text-neutral-950">
                       {activeDetail.climateVulnerability !== null
                         ? activeDetail.climateVulnerability.toFixed(3)
                         : '—'}

@@ -66,9 +66,9 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/25">
-      <table className="min-w-full divide-y divide-white/10 text-sm">
-        <thead className="bg-white/5">
+    <div className="bento-card animate-fade-up overflow-x-auto">
+      <table className="min-w-full divide-y divide-neutral-200/70 text-sm">
+        <thead className="bg-neutral-50/90">
           <tr>
             {columns.map((col) => {
               const sortable = Boolean(col.sortValue);
@@ -77,7 +77,7 @@ export function DataTable<T>({
                 <th
                   key={col.key}
                   scope="col"
-                  className={`px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-300 ${
+                  className={`px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500 ${
                     col.align === 'right'
                       ? 'text-right'
                       : col.align === 'center'
@@ -89,17 +89,17 @@ export function DataTable<T>({
                     <button
                       type="button"
                       onClick={() => handleSort(col.key)}
-                      className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                      className="inline-flex items-center gap-1 transition-colors hover:text-neutral-950"
                     >
                       <span>{col.header}</span>
                       {isSorted ? (
                         sortDir === 'asc' ? (
-                          <ArrowUp className="h-3 w-3 text-teal-300" />
+                          <ArrowUp className="h-3 w-3 text-emerald-600" />
                         ) : (
-                          <ArrowDown className="h-3 w-3 text-teal-300" />
+                          <ArrowDown className="h-3 w-3 text-emerald-600" />
                         )
                       ) : (
-                        <ArrowUpDown className="h-3 w-3 text-neutral-500" />
+                        <ArrowUpDown className="h-3 w-3 text-neutral-400" />
                       )}
                     </button>
                   ) : (
@@ -110,13 +110,13 @@ export function DataTable<T>({
             })}
           </tr>
         </thead>
-        <tbody className="divide-y divide-white/10">
+        <tbody className="divide-y divide-neutral-100">
           {sortedData.map((row) => (
-            <tr key={rowKey(row)} className="transition-colors hover:bg-white/5">
+            <tr key={rowKey(row)} className="transition-colors hover:bg-neutral-50/90">
               {columns.map((col) => (
                 <td
                   key={col.key}
-                  className={`whitespace-nowrap px-4 py-3 text-neutral-200 ${
+                  className={`whitespace-nowrap px-4 py-3 text-neutral-700 ${
                     col.align === 'right'
                       ? 'font-mono-num text-right'
                       : col.align === 'center'

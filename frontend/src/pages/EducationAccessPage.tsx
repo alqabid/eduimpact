@@ -54,7 +54,7 @@ export function EducationAccessPage() {
       sortValue: (r) => r.countryName,
       render: (r) => (
         <div>
-          <span className="font-semibold text-white">{r.countryName}</span>
+          <span className="font-semibold text-neutral-950">{r.countryName}</span>
           <span className="ml-1.5 font-mono text-xs text-neutral-400">{r.iso3}</span>
         </div>
       ),
@@ -71,7 +71,7 @@ export function EducationAccessPage() {
       align: 'right',
       sortValue: (r) => r.totalCount,
       render: (r) => (
-        <span className="font-semibold text-white">{formatCount(r.totalCount)}</span>
+        <span className="font-semibold text-neutral-950">{formatCount(r.totalCount)}</span>
       ),
     },
     {
@@ -99,7 +99,7 @@ export function EducationAccessPage() {
             {formatPercent(r.outOfSchoolRatePercent)}
           </span>
         ) : (
-          <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] text-neutral-300">
+          <span className="rounded-full border border-neutral-200 bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-700">
             Denominator Unavailable
           </span>
         ),

@@ -85,7 +85,7 @@ export function GenderEqualityPage() {
       sortValue: (r) => r.countryName,
       render: (r) => (
         <div>
-          <span className="font-semibold text-white">{r.countryName}</span>
+          <span className="font-semibold text-neutral-950">{r.countryName}</span>
           <span className="ml-1.5 font-mono text-xs text-neutral-400">{r.iso3}</span>
         </div>
       ),

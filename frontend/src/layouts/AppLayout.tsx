@@ -393,7 +393,7 @@ export function AppLayout() {
             className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
           >
             <div
-              className="absolute -top-32 right-[-8%] h-[520px] w-[520px] rounded-full opacity-55 blur-3xl"
+              className="animate-float-slow absolute -top-32 right-[-8%] h-[520px] w-[520px] rounded-full opacity-55 blur-3xl"
               style={{
                 background:
                   'radial-gradient(circle, rgba(216,180,254,0.40) 0%, rgba(167,243,208,0.28) 48%, rgba(250,250,252,0) 75%)',

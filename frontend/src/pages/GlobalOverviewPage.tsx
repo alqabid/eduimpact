@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArrowRight,
   BrainCircuit,
   ChevronRight,
@@ -63,21 +63,21 @@ export function GlobalOverviewPage() {
         {/* HERO SPOTLIGHT BENTO CARD */}
         <section className="bento-card grid grid-cols-1 gap-5 p-4 sm:p-5 md:grid-cols-12">
           {/* Left Glassy Black Visual Intelligence Panel */}
-          <div className="glass-black relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl p-4 text-white md:col-span-6">
+          <div className="glass-black relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl p-4 text-neutral-950 md:col-span-6">
             {/* Top Floating Badges */}
             <div className="relative z-10 flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold backdrop-blur-md">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 text-[11px] font-semibold backdrop-blur-md">
                 <Globe2 className="h-3.5 w-3.5 text-teal-300" />
                 <span>{summary.countriesAnalysed} Countries</span>
               </div>
-              <div className="rounded-full border border-white/10 bg-black/50 px-3 py-1 font-mono text-[11px] font-medium text-neutral-300 backdrop-blur-md">
-                {meta?.isMock ? `DEMO · ${summary.referenceYear}` : `LIVE · ${summary.referenceYear}`}
+              <div className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] font-medium text-neutral-600 backdrop-blur-md">
+                {meta?.isMock ? `DEMO Â· ${summary.referenceYear}` : `LIVE Â· ${summary.referenceYear}`}
               </div>
             </div>
 
             {/* Center High-Contrast Chart Visual */}
-            <div className="relative z-10 my-3 h-32 w-full rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
-              <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+            <div className="relative z-10 my-3 h-32 w-full rounded-xl border border-neutral-200/70 bg-neutral-50/80 p-2.5">
+              <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
                 Top LAYS Countries (Years)
               </p>
               <div className="h-22 w-full">
@@ -103,12 +103,12 @@ export function GlobalOverviewPage() {
             </div>
 
             {/* Bottom Dark Glass Stat + Crisp White CTA */}
-            <div className="relative z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 backdrop-blur-md">
+            <div className="relative z-10 flex items-center justify-between gap-3 rounded-2xl border border-neutral-200/70 bg-neutral-50/80 p-3 backdrop-blur-md">
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-neutral-400">
+                <p className="text-[10px] font-medium uppercase tracking-wider text-neutral-500">
                   Out-of-School (Count)
                 </p>
-                <p className="font-mono-num text-lg font-bold text-white">
+                <p className="font-mono-num text-lg font-bold text-neutral-950">
                   {formatCount(summary.totalOutOfSchoolPopulation, true)}
                 </p>
               </div>
@@ -127,7 +127,7 @@ export function GlobalOverviewPage() {
           <div className="flex flex-col justify-between md:col-span-6">
             <div>
               {/* Segmented Pill Switcher */}
-              <div className="inline-flex w-full rounded-full border border-white/15 bg-black/40 p-1">
+              <div className="inline-flex w-full rounded-full border border-neutral-200 bg-neutral-100/90 p-1">
                 {(
                   [
                     { id: 'overview', label: 'Overview' },
@@ -142,7 +142,7 @@ export function GlobalOverviewPage() {
                     className={`flex-1 rounded-full py-1.5 text-xs font-semibold transition-all ${
                       spotlightTab === t.id
                         ? 'bg-white text-neutral-950 shadow-xs'
-                        : 'text-neutral-300 hover:text-white'
+                        : 'text-neutral-600 hover:text-neutral-950'
                     }`}
                   >
                     {t.label}
@@ -153,12 +153,12 @@ export function GlobalOverviewPage() {
               {spotlightTab === 'overview' && (
                 <div className="mt-5 space-y-3">
                   <p className="text-xs font-semibold text-teal-300">
-                    Global Education Intelligence · {summary.referenceYear}
+                    Global Education Intelligence Â· {summary.referenceYear}
                   </p>
-                  <h1 className="text-2xl font-bold tracking-tight text-white">
+                  <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
                     Global Access & Learning Quality Brief
                   </h1>
-                  <p className="text-xs leading-relaxed text-neutral-300 sm:text-sm">
+                  <p className="text-xs leading-relaxed text-neutral-600 sm:text-sm">
                     Track out-of-school populations (reported headcounts), gender parity across primary and secondary NER, and Learning-Adjusted Years of Schooling (LAYS) without conflating attendance with outcomes.
                   </p>
                 </div>
@@ -167,12 +167,12 @@ export function GlobalOverviewPage() {
               {spotlightTab === 'priorities' && (
                 <div className="mt-5 space-y-3">
                   <p className="text-xs font-semibold text-rose-300">
-                    Priority Alert · {topPriority?.countryName ?? 'Global'}
+                    Priority Alert Â· {topPriority?.countryName ?? 'Global'}
                   </p>
-                  <h1 className="text-2xl font-bold tracking-tight text-white">
+                  <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
                     {topPriority?.challengeTitle ?? 'Priority Intervention Signals'}
                   </h1>
-                  <p className="text-xs leading-relaxed text-neutral-300 sm:text-sm">
+                  <p className="text-xs leading-relaxed text-neutral-600 sm:text-sm">
                     {topPriority?.evidenceNote ??
                       'Countries with high out-of-school headcounts or severe LAYS deficits are surfaced for targeted policy support.'}
                   </p>
@@ -182,12 +182,12 @@ export function GlobalOverviewPage() {
               {spotlightTab === 'sdg12' && (
                 <div className="mt-5 space-y-3">
                   <p className="text-xs font-semibold text-teal-300">
-                    SDG 12 · Responsible Consumption
+                    SDG 12 Â· Responsible Consumption
                   </p>
-                  <h1 className="text-2xl font-bold tracking-tight text-white">
+                  <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
                     Circular Textbook & Resource Allocation
                   </h1>
-                  <p className="text-xs leading-relaxed text-neutral-300 sm:text-sm">
+                  <p className="text-xs leading-relaxed text-neutral-600 sm:text-sm">
                     Simulate inter-school transfers of reusable textbooks and STEM kits from surplus districts to shortage schools to cut procurement waste (clearly labelled simulated demo data).
                   </p>
                 </div>
@@ -195,7 +195,7 @@ export function GlobalOverviewPage() {
             </div>
 
             {/* Bottom Attribution & Action */}
-            <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+            <div className="mt-6 flex items-center justify-between border-t border-neutral-200/80 pt-4">
               <div className="flex items-center gap-2.5">
                 <EduImpactLogo variant="light" className="h-6 w-auto" />
               </div>
@@ -207,7 +207,7 @@ export function GlobalOverviewPage() {
                       ? '/sustainability/resources'
                       : '/info/methodology'
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 px-3.5 py-1.5 text-xs font-semibold text-neutral-950 transition-colors hover:bg-neutral-200/80"
               >
                 <span>
                   {spotlightTab === 'priorities'
@@ -225,9 +225,9 @@ export function GlobalOverviewPage() {
         {/* 3-COLUMN ATMOSPHERIC FROSTED MODULE CARDS */}
         <div>
           <div className="glass-black mb-4 flex items-center justify-between rounded-2xl px-4 py-3">
-            <h2 className="text-base font-bold tracking-tight text-white">
+            <h2 className="text-base font-bold tracking-tight text-neutral-950">
               Core Analytical Modules{' '}
-              <span className="ml-1 text-xs font-semibold text-neutral-300">
+              <span className="ml-1 text-xs font-semibold text-neutral-600">
                 ({summary.countriesAnalysed} countries)
               </span>
             </h2>
@@ -235,13 +235,13 @@ export function GlobalOverviewPage() {
               to="/info/data-sources"
               className="text-xs font-semibold text-teal-300 hover:underline"
             >
-              Data Sources →
+              Data Sources â†’
             </Link>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {/* Card 1: Education Access — Smoked Frosted Glass Card (Onda style) */}
-            <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-white transition-all duration-300 hover:-translate-y-1">
+            {/* Card 1: Education Access â€” Smoked Frosted Glass Card (Onda style) */}
+            <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-neutral-950 transition-all duration-300 hover:-translate-y-1">
               {/* Top Rounded Photo Window with Floating Glass Pills */}
               <div className="relative h-36 overflow-hidden rounded-2xl">
                 <img
@@ -251,10 +251,10 @@ export function GlobalOverviewPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
                 <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1.5">
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
                     Counts Only
                   </span>
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
                     {summary.countriesAnalysed} Countries
                   </span>
                 </div>
@@ -262,16 +262,16 @@ export function GlobalOverviewPage() {
 
               {/* Clean Hairline Info + Crisp White Mini Chart */}
               <div className="mt-4 space-y-3 px-1">
-                <div className="flex items-center justify-between border-b border-white/15 pb-2">
-                  <h3 className="text-base font-bold tracking-tight text-white">
+                <div className="flex items-center justify-between border-b border-neutral-200/80 pb-2">
+                  <h3 className="text-base font-bold tracking-tight text-neutral-950">
                     Education Access
                   </h3>
-                  <span className="font-mono-num text-sm font-bold text-white">
+                  <span className="font-mono-num text-sm font-bold text-neutral-950">
                     {formatCount(summary.totalOutOfSchoolPopulation, true)}
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-black/30 p-2.5">
+                <div className="rounded-2xl border border-neutral-200/80 bg-neutral-50/90 p-2.5">
                   <div className="h-24 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={data.regionalOutOfSchool.slice(0, 4)} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>
@@ -308,8 +308,8 @@ export function GlobalOverviewPage() {
               </div>
             </div>
 
-            {/* Card 2: Gender Parity — Smoked Frosted Glass Card (Onda style) */}
-            <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-white transition-all duration-300 hover:-translate-y-1">
+            {/* Card 2: Gender Parity â€” Smoked Frosted Glass Card (Onda style) */}
+            <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-neutral-950 transition-all duration-300 hover:-translate-y-1">
               <div className="relative h-36 overflow-hidden rounded-2xl">
                 <img
                   src="/images/edu-parity.jpg"
@@ -318,26 +318,26 @@ export function GlobalOverviewPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
                 <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1.5">
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
                     Primary NER
                   </span>
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
-                    0.97–1.03 Band
+                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
+                    0.97â€“1.03 Band
                   </span>
                 </div>
               </div>
 
               <div className="mt-4 space-y-3 px-1">
-                <div className="flex items-center justify-between border-b border-white/15 pb-2">
-                  <h3 className="text-base font-bold tracking-tight text-white">
+                <div className="flex items-center justify-between border-b border-neutral-200/80 pb-2">
+                  <h3 className="text-base font-bold tracking-tight text-neutral-950">
                     Gender Parity
                   </h3>
-                  <span className="font-mono-num text-sm font-bold text-white">
+                  <span className="font-mono-num text-sm font-bold text-neutral-950">
                     {formatRatio(summary.averagePrimaryGpi)} GPI
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-black/30 p-2.5">
+                <div className="rounded-2xl border border-neutral-200/80 bg-neutral-50/90 p-2.5">
                   <div className="h-24 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={data.genderOverview} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>
@@ -376,8 +376,8 @@ export function GlobalOverviewPage() {
               </div>
             </div>
 
-            {/* Card 3: Learning Quality — Smoked Frosted Glass Card (Onda style) */}
-            <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-white transition-all duration-300 hover:-translate-y-1">
+            {/* Card 3: Learning Quality â€” Smoked Frosted Glass Card (Onda style) */}
+            <div className="glass-black group flex flex-col justify-between rounded-[30px] p-4 text-neutral-950 transition-all duration-300 hover:-translate-y-1">
               <div className="relative h-36 overflow-hidden rounded-2xl">
                 <img
                   src="/images/edu-learning.jpg"
@@ -386,26 +386,26 @@ export function GlobalOverviewPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
                 <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1.5">
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
                     LAYS Index
                   </span>
-                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                  <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-neutral-950 backdrop-blur-md">
                     5yr Trend
                   </span>
                 </div>
               </div>
 
               <div className="mt-4 space-y-3 px-1">
-                <div className="flex items-center justify-between border-b border-white/15 pb-2">
-                  <h3 className="text-base font-bold tracking-tight text-white">
+                <div className="flex items-center justify-between border-b border-neutral-200/80 pb-2">
+                  <h3 className="text-base font-bold tracking-tight text-neutral-950">
                     Learning Quality
                   </h3>
-                  <span className="font-mono-num text-sm font-bold text-white">
+                  <span className="font-mono-num text-sm font-bold text-neutral-950">
                     {formatYears(summary.averageLays)}
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-black/30 p-2.5">
+                <div className="rounded-2xl border border-neutral-200/80 bg-neutral-50/90 p-2.5">
                   <div className="h-24 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={data.formalEducationTrends} margin={{ top: 6, right: 8, left: 8, bottom: 0 }}>
@@ -464,12 +464,12 @@ export function GlobalOverviewPage() {
       {/* RIGHT INTELLIGENCE RAIL */}
       <aside className="space-y-6 lg:col-span-4 xl:col-span-3">
         {/* GLASSY BLACK FEATURE CARD */}
-        <div className="glass-black rounded-3xl p-5 text-white">
+        <div className="glass-black rounded-3xl p-5 text-neutral-950">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold tracking-tight">
               Global <span className="text-teal-300">Pulse</span>
             </h2>
-            <span className="rounded-full border border-white/10 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] text-neutral-300">
+            <span className="rounded-full border border-neutral-200 bg-neutral-100 px-2.5 py-0.5 font-mono text-[10px] text-neutral-600">
               {summary.referenceYear}
             </span>
           </div>
@@ -478,21 +478,21 @@ export function GlobalOverviewPage() {
           <div className="mt-3 flex flex-wrap gap-1.5">
             <Link
               to="/education/access"
-              className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-semibold text-neutral-200 hover:bg-white/15"
+              className="rounded-full border border-neutral-200/70 bg-neutral-50/80 px-2.5 py-1 text-[10px] font-semibold text-neutral-700 hover:bg-neutral-200/70"
             >
-              • Access
+              â€¢ Access
             </Link>
             <Link
               to="/education/learning"
-              className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-semibold text-neutral-200 hover:bg-white/15"
+              className="rounded-full border border-neutral-200/70 bg-neutral-50/80 px-2.5 py-1 text-[10px] font-semibold text-neutral-700 hover:bg-neutral-200/70"
             >
-              • LAYS
+              â€¢ LAYS
             </Link>
             <Link
               to="/education/gender"
-              className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-semibold text-neutral-200 hover:bg-white/15"
+              className="rounded-full border border-neutral-200/70 bg-neutral-50/80 px-2.5 py-1 text-[10px] font-semibold text-neutral-700 hover:bg-neutral-200/70"
             >
-              • GPI
+              â€¢ GPI
             </Link>
             <Link
               to="/sustainability/resources"
@@ -503,16 +503,16 @@ export function GlobalOverviewPage() {
           </div>
 
           {/* Inner Dark Sparkline Metric Box */}
-          <div className="mt-4 rounded-2xl border border-white/15 bg-black/35 p-4 backdrop-blur-md">
+          <div className="mt-4 rounded-2xl border border-neutral-200/80 bg-neutral-50/90 p-4 backdrop-blur-md">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-neutral-200">
+              <span className="text-[11px] font-semibold text-neutral-700">
                 Formal Education Share
               </span>
               <span className="rounded-full bg-teal-500/25 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-200">
                 5yr Trend
               </span>
             </div>
-            <p className="font-mono-num mt-1 text-2xl font-bold text-white">
+            <p className="font-mono-num mt-1 text-2xl font-bold text-neutral-950">
               {formatPercent(summary.averageFormalEducationShare)}
             </p>
             <div className="mt-3 h-20 w-full">
@@ -555,14 +555,14 @@ export function GlobalOverviewPage() {
         {/* CONSOLIDATED RIGHT RAIL CARD: PRIORITY COUNTRIES & QUICK SHORTCUTS */}
         <div className="bento-card p-5">
           <div className="mb-4 flex items-center justify-between gap-2">
-            <div className="inline-flex w-full rounded-full border border-white/15 bg-black/40 p-1">
+            <div className="inline-flex w-full rounded-full border border-neutral-200 bg-neutral-100/90 p-1">
               <button
                 type="button"
                 onClick={() => setRailTab('priorities')}
                 className={`flex-1 rounded-full py-1.5 text-xs font-semibold transition-all ${
                   railTab === 'priorities'
                     ? 'bg-white text-neutral-950 shadow-xs'
-                    : 'text-neutral-300 hover:text-white'
+                    : 'text-neutral-600 hover:text-neutral-950'
                 }`}
               >
                 Priorities
@@ -573,7 +573,7 @@ export function GlobalOverviewPage() {
                 className={`flex-1 rounded-full py-1.5 text-xs font-semibold transition-all ${
                   railTab === 'shortcuts'
                     ? 'bg-white text-neutral-950 shadow-xs'
-                    : 'text-neutral-300 hover:text-white'
+                    : 'text-neutral-600 hover:text-neutral-950'
                 }`}
               >
                 Modules
@@ -586,17 +586,17 @@ export function GlobalOverviewPage() {
               {data.priorityHighlights.slice(0, 4).map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/35 p-3"
+                  className="flex items-center justify-between gap-2 rounded-2xl border border-neutral-200/80 bg-neutral-50/90 p-3"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 font-mono text-[11px] font-bold text-white">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-100 font-mono text-[11px] font-bold text-neutral-950">
                       {item.iso3}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-white">
+                      <p className="truncate text-xs font-bold text-neutral-950">
                         {item.countryName}
                       </p>
-                      <p className="truncate text-[11px] text-neutral-300">
+                      <p className="truncate text-[11px] text-neutral-600">
                         {item.category}
                       </p>
                     </div>
@@ -622,50 +622,50 @@ export function GlobalOverviewPage() {
                 to="/intelligence/priorities"
                 className="block pt-1 text-center text-xs font-semibold text-teal-300 hover:underline"
               >
-                View All Priority Signals →
+                View All Priority Signals â†’
               </Link>
             </div>
           ) : (
             <div className="space-y-2.5 text-xs">
               <Link
                 to="/intelligence/predictions"
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 p-3 transition-colors hover:bg-white/10"
+                className="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50/90 p-3 transition-colors hover:bg-neutral-100"
               >
                 <div className="flex items-center gap-2.5">
                   <BrainCircuit className="h-4 w-4 text-teal-300" />
-                  <span className="font-semibold text-white">Colab ML Forecasts</span>
+                  <span className="font-semibold text-neutral-950">Colab ML Forecasts</span>
                 </div>
-                <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-neutral-500" />
               </Link>
               <Link
                 to="/intelligence/recommendations"
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 p-3 transition-colors hover:bg-white/10"
+                className="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50/90 p-3 transition-colors hover:bg-neutral-100"
               >
                 <div className="flex items-center gap-2.5">
                   <Globe2 className="h-4 w-4 text-teal-300" />
-                  <span className="font-semibold text-white">Policy Recommendations</span>
+                  <span className="font-semibold text-neutral-950">Policy Recommendations</span>
                 </div>
-                <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-neutral-500" />
               </Link>
               <Link
                 to="/sustainability/materials"
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 p-3 transition-colors hover:bg-white/10"
+                className="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50/90 p-3 transition-colors hover:bg-neutral-100"
               >
                 <div className="flex items-center gap-2.5">
                   <Recycle className="h-4 w-4 text-teal-300" />
-                  <span className="font-semibold text-white">Reusable Textbooks</span>
+                  <span className="font-semibold text-neutral-950">Reusable Textbooks</span>
                 </div>
-                <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-neutral-500" />
               </Link>
               <Link
                 to="/sustainability/education"
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 p-3 transition-colors hover:bg-white/10"
+                className="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50/90 p-3 transition-colors hover:bg-neutral-100"
               >
                 <div className="flex items-center gap-2.5">
                   <Leaf className="h-4 w-4 text-emerald-300" />
-                  <span className="font-semibold text-white">SDG 12.8.1 Readiness</span>
+                  <span className="font-semibold text-neutral-950">SDG 12.8.1 Readiness</span>
                 </div>
-                <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-neutral-500" />
               </Link>
             </div>
           )}
@@ -674,3 +674,4 @@ export function GlobalOverviewPage() {
     </div>
   );
 }
+

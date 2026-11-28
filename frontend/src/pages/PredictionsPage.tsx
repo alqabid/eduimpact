@@ -168,41 +168,41 @@ export function PredictionsPage() {
       {/* Model & Country Controls */}
       <div className="bento-card mb-6 grid grid-cols-1 gap-4 p-4 sm:grid-cols-3">
         <div>
-          <label htmlFor="pred-model" className="block text-xs font-semibold text-neutral-300">
+          <label htmlFor="pred-model" className="block text-xs font-semibold text-neutral-700">
             Analytical Model
           </label>
           <select
             id="pred-model"
             value={modelType}
             onChange={(e) => setModelType(e.target.value as PredictionModelType)}
-            className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white focus:border-teal-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-950 focus:border-neutral-900 focus:outline-none"
           >
-            <option value="out_of_school_forecast" className="bg-neutral-900">
+            <option value="out_of_school_forecast">
               1. Out-of-School Population Forecasting
             </option>
-            <option value="learning_outcome_experimental" className="bg-neutral-900">
+            <option value="learning_outcome_experimental">
               2. Learning Outcome Prediction (Experimental)
             </option>
-            <option value="education_vulnerability" className="bg-neutral-900">
+            <option value="education_vulnerability">
               3. Education Vulnerability Analysis (Statistical)
             </option>
           </select>
         </div>
 
         <div>
-          <label htmlFor="pred-country" className="block text-xs font-semibold text-neutral-300">
+          <label htmlFor="pred-country" className="block text-xs font-semibold text-neutral-700">
             Target Country
           </label>
           <select
             id="pred-country"
             value={countryIso}
             onChange={(e) => setCountryIso(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white focus:border-teal-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-950 focus:border-neutral-900 focus:outline-none"
           >
             {[...countries]
               .sort((a, b) => a.name.localeCompare(b.name))
               .map((c) => (
-                <option key={c.iso3} value={c.iso3} className="bg-neutral-900">
+                <option key={c.iso3} value={c.iso3}>
                   {c.name} ({c.iso3})
                 </option>
               ))}
@@ -210,7 +210,7 @@ export function PredictionsPage() {
         </div>
 
         <div>
-          <label htmlFor="pred-horizon" className="block text-xs font-semibold text-neutral-300">
+          <label htmlFor="pred-horizon" className="block text-xs font-semibold text-neutral-700">
             Forecast Horizon
           </label>
           <select
@@ -218,11 +218,11 @@ export function PredictionsPage() {
             value={horizonYears}
             onChange={(e) => setHorizonYears(Number(e.target.value))}
             disabled={modelType === 'education_vulnerability'}
-            className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white focus:border-teal-400 focus:outline-none disabled:opacity-40"
+            className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-950 focus:border-neutral-900 focus:outline-none disabled:opacity-40"
           >
-            <option value={2} className="bg-neutral-900">2 Years (2024–2025)</option>
-            <option value={3} className="bg-neutral-900">3 Years (2024–2026)</option>
-            <option value={5} className="bg-neutral-900">5 Years (2024–2028)</option>
+            <option value={2}>2 Years (2024–2025)</option>
+            <option value={3}>3 Years (2024–2026)</option>
+            <option value={5}>5 Years (2024–2028)</option>
           </select>
         </div>
       </div>

@@ -10,12 +10,12 @@ interface StatCardProps {
 }
 
 const TONE_ACCENT: Record<NonNullable<StatCardProps['tone']>, string> = {
-  navy: 'bg-white/10 text-white',
-  teal: 'bg-teal-500/20 text-teal-300',
-  positive: 'bg-emerald-500/20 text-emerald-300',
-  warning: 'bg-amber-500/20 text-amber-300',
-  negative: 'bg-rose-500/20 text-rose-300',
-  neutral: 'bg-white/10 text-neutral-300',
+  navy: 'bg-neutral-100 text-neutral-900 border-neutral-200',
+  teal: 'bg-teal-50 text-teal-700 border-teal-200/80',
+  positive: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+  warning: 'bg-amber-50 text-amber-700 border-amber-200/80',
+  negative: 'bg-rose-50 text-rose-700 border-rose-200/80',
+  neutral: 'bg-neutral-100 text-neutral-700 border-neutral-200',
 };
 
 export function StatCard({
@@ -27,14 +27,14 @@ export function StatCard({
   badge,
 }: StatCardProps) {
   return (
-    <div className="bento-card group flex flex-col justify-between p-5">
+    <div className="bento-card animate-fade-up group flex flex-col justify-between p-5">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-xs font-semibold text-neutral-300">
+        <span className="text-xs font-semibold text-neutral-500">
           {label}
         </span>
         {icon && (
           <div
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 transition-transform duration-200 group-hover:scale-105 ${TONE_ACCENT[tone]}`}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105 ${TONE_ACCENT[tone]}`}
           >
             {icon}
           </div>
@@ -42,18 +42,18 @@ export function StatCard({
       </div>
 
       <div className="mt-3 flex items-baseline gap-2">
-        <span className="tabular-nums text-2xl font-bold tracking-tight text-white">
+        <span className="tabular-nums text-2xl font-bold tracking-tight text-neutral-950">
           {value}
         </span>
         {badge && (
-          <span className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-teal-200">
+          <span className="rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-emerald-700">
             {badge}
           </span>
         )}
       </div>
 
       {subtext && (
-        <p className="mt-2 text-xs leading-relaxed text-neutral-400">
+        <p className="mt-2 text-xs leading-relaxed text-neutral-500">
           {subtext}
         </p>
       )}
@@ -74,24 +74,24 @@ export interface MetricStripItem {
  */
 export function MetricStrip({ items }: { items: MetricStripItem[] }) {
   return (
-    <div className="bento-card mb-6 grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+    <div className="bento-card animate-fade-up mb-6 grid grid-cols-1 divide-y divide-neutral-200/70 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
       {items.map((item) => (
         <div key={item.label} className="p-5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-neutral-300">
+            <span className="text-xs font-semibold text-neutral-500">
               {item.label}
             </span>
             {item.badge && (
-              <span className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-teal-200">
+              <span className="rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-emerald-700">
                 {item.badge}
               </span>
             )}
           </div>
-          <p className="tabular-nums mt-2.5 text-2xl font-bold tracking-tight text-white">
+          <p className="tabular-nums mt-2.5 text-2xl font-bold tracking-tight text-neutral-950">
             {item.value}
           </p>
           {item.subtext && (
-            <p className="mt-1.5 text-xs text-neutral-400">{item.subtext}</p>
+            <p className="mt-1.5 text-xs text-neutral-500">{item.subtext}</p>
           )}
         </div>
       ))}

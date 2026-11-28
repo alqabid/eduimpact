@@ -70,7 +70,7 @@ export function RetentionAnalysisPage() {
       key: 'countryName',
       header: 'Country',
       sortValue: (r) => r.countryName,
-      render: (r) => <span className="font-medium text-white">{r.countryName}</span>,
+      render: (r) => <span className="font-semibold text-neutral-950">{r.countryName}</span>,
     },
     {
       key: 'primaryCompletionRate',
@@ -116,8 +116,8 @@ export function RetentionAnalysisPage() {
       sortValue: (r) => r.countryName,
       render: (r) => (
         <div>
-          <span className="font-medium text-white">{r.countryName}</span>
-          <span className="ml-1.5 text-xs text-neutral-400">{r.iso3}</span>
+          <span className="font-semibold text-neutral-950">{r.countryName}</span>
+          <span className="ml-1.5 text-xs text-neutral-500">{r.iso3}</span>
         </div>
       ),
     },
@@ -125,7 +125,7 @@ export function RetentionAnalysisPage() {
       key: 'region',
       header: 'Region',
       sortValue: (r) => r.region,
-      render: (r) => <span className="text-xs text-neutral-300">{r.region}</span>,
+      render: (r) => <span className="text-xs text-neutral-600">{r.region}</span>,
     },
     {
       key: 'primaryNerAvg',
@@ -149,7 +149,7 @@ export function RetentionAnalysisPage() {
       render: (r) => (
         <span
           className={`font-semibold ${
-            (r.retentionDropOffPp ?? 0) >= 15 ? 'text-amber-300' : 'text-white'
+            (r.retentionDropOffPp ?? 0) >= 15 ? 'text-amber-700' : 'text-neutral-950'
           }`}
         >
           {r.retentionDropOffPp !== null ? `${r.retentionDropOffPp.toFixed(1)} pp` : '—'}
@@ -160,7 +160,7 @@ export function RetentionAnalysisPage() {
       key: 'matchedInterventionTitle',
       header: 'Recommended Transition Action',
       render: (r) => (
-        <span className="text-xs text-emerald-300">{r.matchedInterventionTitle}</span>
+        <span className="text-xs font-medium text-emerald-700">{r.matchedInterventionTitle}</span>
       ),
     },
   ];
@@ -225,25 +225,25 @@ export function RetentionAnalysisPage() {
                       data={topChartRows}
                       margin={{ top: 12, right: 16, bottom: 28, left: 0 }}
                     >
-                      <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
+                      <CartesianGrid stroke="rgba(15,23,42,0.08)" vertical={false} />
                       <XAxis
                         dataKey="iso3"
-                        tick={{ fill: '#d4d4d4', fontSize: 11 }}
+                        tick={{ fill: '#475569', fontSize: 11 }}
                         axisLine={false}
                         tickLine={false}
                       />
                       <YAxis
-                        tick={{ fill: '#a3a3a3', fontSize: 11 }}
+                        tick={{ fill: '#64748b', fontSize: 11 }}
                         axisLine={false}
                         tickLine={false}
                         unit=" pp"
                       />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: 'rgba(10,10,12,0.92)',
-                          border: '1px solid rgba(255,255,255,0.15)',
+                          backgroundColor: 'rgba(255,255,255,0.96)',
+                          border: '1px solid rgba(15,23,42,0.1)',
                           borderRadius: '12px',
-                          color: '#fff',
+                          color: '#0f172a',
                           fontSize: '12px',
                         }}
                       />
