@@ -1,6 +1,6 @@
 import type { Layer, PathOptions } from 'leaflet';
 import { useMemo, useState } from 'react';
-import { GeoJSON, MapContainer, TileLayer } from 'react-leaflet';
+import { GeoJSON, MapContainer } from 'react-leaflet';
 import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import worldAtlas from 'world-atlas/countries-110m.json';
@@ -83,10 +83,10 @@ export function GlobalEducationMap({
 
     return {
       fillColor: getColorForIndicatorValue(indicator, val),
-      weight: isSelected ? 2 : 0.7,
+      weight: isSelected ? 2 : 0.8,
       opacity: 1,
-      color: isSelected ? '#0F172A' : '#FFFFFF',
-      fillOpacity: datum ? 0.88 : 0.4,
+      color: isSelected ? '#0F172A' : '#CBD5E1',
+      fillOpacity: datum ? 0.9 : 0.55,
     };
   };
 
@@ -153,12 +153,9 @@ export function GlobalEducationMap({
           minZoom={1.5}
           maxZoom={6}
           scrollWheelZoom={false}
+          attributionControl={false}
           className="h-full w-full !bg-[#FAFAFC]"
         >
-          <TileLayer
-            attribution="&copy; OpenStreetMap"
-            url="https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png"
-          />
           <GeoJSON
             key={`${indicator}-${activeCountry?.iso3 ?? 'none'}-${data[0]?.year ?? 2023}`}
             data={geoJsonData as GeoJSON.GeoJsonObject}
