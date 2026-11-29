@@ -7,7 +7,6 @@ import {
   Globe2,
   Home,
   Leaf,
-  Lightbulb,
   Menu,
   Plus,
   RotateCcw,
@@ -86,7 +85,6 @@ const SECTION_SUBNAVS: { prefix: string; title: string; items: SubNavItem[] }[] 
     items: [
       { label: 'AI Predictions', to: '/intelligence/predictions', icon: <BrainCircuit className="h-3.5 w-3.5" /> },
       { label: 'Where to Act', to: '/intelligence/priorities', icon: <Target className="h-3.5 w-3.5" /> },
-      { label: 'Recommendations', to: '/intelligence/recommendations', icon: <Lightbulb className="h-3.5 w-3.5" /> },
     ],
   },
   {
@@ -116,8 +114,6 @@ export function AppLayout() {
     selectedCountry,
     setSelectedCountry,
     selectedYear,
-    setSelectedYear,
-    availableYears,
     countries,
     resetFilters,
   } = useFilters();
@@ -240,13 +236,13 @@ export function AppLayout() {
             )}
           </div>
 
-          {/* Country & Year Selector Pill */}
+          {/* Country Selector Pill */}
           <div className="flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs">
             <select
               aria-label="Country Filter"
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              className="max-w-[125px] truncate bg-transparent font-semibold text-neutral-950 focus:outline-none"
+              className="max-w-[155px] truncate bg-transparent font-semibold text-neutral-950 focus:outline-none"
             >
               <option value="ALL">All Countries</option>
               {sortedCountries.map((c) => (
@@ -255,24 +251,11 @@ export function AppLayout() {
                 </option>
               ))}
             </select>
-            <span className="h-3.5 w-px bg-neutral-200" />
-            <select
-              aria-label="Year Filter"
-              value={selectedYear}
-              onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="bg-transparent font-mono font-semibold text-neutral-950 focus:outline-none"
-            >
-              {availableYears.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-            {(selectedCountry !== 'ALL' || selectedYear !== 2020) && (
+            {selectedCountry !== 'ALL' && (
               <button
                 type="button"
                 onClick={resetFilters}
-                title="Reset filters"
+                title="Reset country filter"
                 className="rounded-full p-0.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-950"
               >
                 <RotateCcw className="h-3 w-3" />

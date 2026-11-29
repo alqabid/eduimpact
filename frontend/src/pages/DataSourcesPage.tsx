@@ -6,31 +6,31 @@ const CORE_DATASETS = [
     name: 'Out-of-School Population Dataset',
     indicators: 'Male, female, and total out-of-school population counts; formal education share.',
     measurement: 'Absolute headcounts (children/adolescents). Rates computed only with verified denominators.',
-    status: 'Core Schema Ready',
+    status: 'Live Dataset',
   },
   {
     name: 'Gender Enrolment & Parity Dataset',
     indicators: 'Primary NER (F/M), Secondary NER (F/M), Tertiary GER (F/M).',
     measurement: 'Net Enrolment Rate (%) for primary/secondary; Gross Enrolment Ratio (%) for tertiary.',
-    status: 'Core Schema Ready',
+    status: 'Live Dataset',
   },
   {
     name: 'Learning-Adjusted Years of Schooling (LAYS)',
     indicators: 'LAYS (years), Expected Years of Schooling, Harmonized Learning Quality Ratio.',
     measurement: 'Quality-adjusted years combining schooling quantity and learning assessment scores.',
-    status: 'Core Schema Ready',
+    status: 'Live Dataset',
   },
   {
     name: 'Country Reference & Socio-Regional Metadata',
     indicators: 'ISO-3 codes, ISO numeric map keys, region classifications, income groups.',
     measurement: 'Standardized ISO 3166-1 country registry for cross-dataset joins.',
-    status: 'Core Schema Ready',
+    status: 'Live Dataset',
   },
   {
     name: 'ND-GAIN Country Index (University of Notre Dame)',
     indicators: 'Climate Vulnerability (0–1) and Adaptation Readiness (0–1) across 1995–2024.',
     measurement: 'Joined by ISO-3 to education countries to compute climate-resilience urgency for SDG 12 targeting.',
-    status: 'Integrated Live',
+    status: 'Live Dataset',
   },
 ];
 
@@ -43,14 +43,14 @@ const SUPPLEMENTARY_DATASETS = [
   },
   {
     name: 'School Resource & Textbook Inventory Feed',
-    module: 'Sustainable Resource Allocation (SDG 12)',
-    status: 'Simulated Demo Active',
-    notes: 'Requires school-level reusable textbook counts, condition ratings, and demand deficits.',
+    module: 'SDG 12 Resource Planner',
+    status: 'Scenario Model Active',
+    notes: 'School-level inventory audits can plug directly into the planner; current allocations use transparent 3-year circular reuse assumptions.',
   },
   {
     name: 'UNESCO SDG 12.8.1 Global Reporting Dataset',
     module: 'Sustainability Education',
-    status: 'Pending Integration',
+    status: 'Optional Future Feed',
     notes: 'Covers national policies, curricula, teacher education, and student assessments for ESD/GCED.',
   },
 ];
